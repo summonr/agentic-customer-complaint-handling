@@ -2,7 +2,7 @@ import logging
 
 from agent.state import TriageState
 from agent.timeseries import detect_and_parse_timeseries, normalize_for_opentslm
-from agent.tools import analyze_behavior_in_timeseries, classify, detection
+from agent.tools import OpenTSLMTimeout, analyze_behavior_in_timeseries, classify, detection
 from utilities import mailpit
 
 logger = logging.getLogger(__name__)
@@ -60,7 +60,11 @@ def _extract_attachment(message_id: str) -> TriageState:
     # Optional: Analyze behavior via OpenTSLM if available
     subject, body = mailpit.read_complaint(message_id)
     complaint_text = f"Subject: {subject}\n\n{body}"
-    findings = analyze_behavior_in_timeseries(complaint_text, normalized)
+    try:
+        findings = analyze_behavior_in_timeseries(complaint_text, normalized)
+    except OpenTSLMTimeout as timeout:
+        result["opentslm_timeout"] = timeout.budget
+        return result
     if findings:
         result["opentslm_findings"] = findings.model_dump()
         logger.debug(f"OpenTSLM: {findings.complaint_behavior} → {findings.behavior_found}")
@@ -85,13 +89,29 @@ def format_findings(findings: dict) -> str:
     return "\n".join(lines) + "\n"
 
 
+def format_timeout_note(budget: float) -> str:
+    """Tell the support team that the attachment analysis did not finish in time."""
+    return (
+        "Automated time series analysis (OpenTSLM)\n\n"
+        f"The analysis did not finish within {budget:g} s, so this attachment was not analysed.\n"
+        "Please review the attached data manually.\n"
+    )
+
+
+def triage_note(state: TriageState) -> str | None:
+    """The note to attach to the forwarded email, if any."""
+    if findings := state.get("opentslm_findings"):
+        return format_findings(findings)
+    if (budget := state.get("opentslm_timeout")) is not None:
+        return format_timeout_note(budget)
+    return None
+
+
 def classify_complaint(state: TriageState) -> TriageState:
     """Route via Qwen based on text content."""
     return {"team": classify.invoke({"message_id": state["message_id"]})}
 
 
 def route_to_team(state: TriageState) -> TriageState:
-    findings = state.get("opentslm_findings")
-    note = format_findings(findings) if findings else None
-    team, forwarded_id = mailpit.forward(state["message_id"], state["team"], note=note)
+    team, forwarded_id = mailpit.forward(state["message_id"], state["team"], note=triage_note(state))
     return {"team": team, "forwarded_id": forwarded_id}

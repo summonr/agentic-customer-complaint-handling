@@ -12,6 +12,7 @@ class TriageState(TypedDict, total=False):
     - attachment: {part_id, filename, size, mime_type}
     - timeseries_data: {label, values, metadata} from timeseries.py
     - opentslm_findings: BehaviorLocalizationResult.model_dump() with evidence locations
+    - opentslm_timeout: Time budget in seconds, set when OpenTSLM did not answer in time
 
     Flow: detect_in_central → extract_attachment → classify_complaint → route_to_team
     """
@@ -23,3 +24,4 @@ class TriageState(TypedDict, total=False):
     attachment: dict[str, Any]
     timeseries_data: dict[str, Any]
     opentslm_findings: dict[str, Any]
+    opentslm_timeout: float

@@ -3,8 +3,15 @@
 from email import policy
 from email.message import EmailMessage
 from email.parser import BytesParser
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from threading import Thread
+from time import monotonic, sleep
 
-from agent.nodes import format_findings
+import pytest
+
+from agent import nodes
+from agent.nodes import extract_attachment, format_findings, triage_note
+from agent.tools import OpenTSLMTimeout, analyze_behavior_in_timeseries
 from utilities.mailpit import append_note
 
 FINDINGS = {
@@ -36,3 +43,59 @@ def test_append_note_keeps_body_headers_and_attachments():
     attachments = {part.get_filename(): part.get_content() for part in result.iter_attachments()}
     assert attachments["hr.csv"] == "hr\n70\n71\n"
     assert attachments["triage-notes.txt"] == "Found in data: yes\n"
+
+
+TIMESERIES = {"label": "heart_rate", "values": [72.0, 75.0], "metadata": {"count": 2}}
+
+
+def test_slow_opentslm_is_skipped_after_the_time_budget(monkeypatch):
+    class SlowHandler(BaseHTTPRequestHandler):
+        def do_POST(self):
+            sleep(3)
+            self.send_response(200)
+            self.end_headers()
+
+        def log_message(self, *args):
+            pass
+
+    server = ThreadingHTTPServer(("127.0.0.1", 0), SlowHandler)
+    Thread(target=server.serve_forever, daemon=True).start()
+    monkeypatch.setenv("OPENTSLM_URL", f"http://127.0.0.1:{server.server_port}")
+    monkeypatch.setenv("OPENTSLM_TIMEOUT", "0.5")
+    try:
+        start = monotonic()
+        with pytest.raises(OpenTSLMTimeout) as raised:
+            analyze_behavior_in_timeseries("irregular heart rate", TIMESERIES)
+        assert raised.value.budget == 0.5
+        assert monotonic() - start < 2
+    finally:
+        server.shutdown()
+
+
+def test_unreachable_opentslm_is_skipped_quickly(monkeypatch):
+    monkeypatch.setenv("OPENTSLM_URL", "http://127.0.0.1:9")
+    start = monotonic()
+    assert analyze_behavior_in_timeseries("irregular heart rate", TIMESERIES) is None
+    assert monotonic() - start < 3
+
+
+def test_timeout_reaches_the_team_as_a_note(monkeypatch):
+    monkeypatch.setattr(nodes.mailpit, "read_attachment_info", lambda message_id: {
+        "part_id": "2", "filename": "hr.csv", "size": 9, "mime_type": "text/csv",
+    })
+    monkeypatch.setattr(nodes.mailpit, "get_attachment_data", lambda message_id, part_id: b"hr\n70\n71\n")
+    monkeypatch.setattr(nodes.mailpit, "read_complaint", lambda message_id: ("Heart rate", "Odd values."))
+
+    def time_out(complaint_text, timeseries_data):
+        raise OpenTSLMTimeout(60)
+
+    monkeypatch.setattr(nodes, "analyze_behavior_in_timeseries", time_out)
+
+    state = extract_attachment({"message_id": "abc"})
+    assert state["timeseries_data"]["label"] == "hr"
+    assert state["opentslm_timeout"] == 60
+    assert "did not finish within 60 s" in triage_note(state)
+
+
+def test_no_note_without_findings_or_timeout():
+    assert triage_note({"message_id": "abc", "team": "technical"}) is None
