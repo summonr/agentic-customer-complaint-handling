@@ -157,3 +157,19 @@ def test_normalize_returns_none_for_invalid_input():
     assert normalize_for_opentslm({}) is None
     assert normalize_for_opentslm({"series": {}}) is None
     assert normalize_for_opentslm({"series": {"values": []}}) is None
+
+
+def test_parse_json_rejects_mixed_types():
+    """A list with a non-numeric item is not a time series and must not crash."""
+    assert parse_json_timeseries(b'[1, "a", 3]') is None
+    assert parse_json_timeseries(b'{"hr": [1, "a", 3]}') is None
+    assert parse_json_timeseries(b"[true, false]") is None
+
+
+def test_parse_json_keeps_only_fully_numeric_arrays():
+    result = parse_json_timeseries(b'{"hr": [70, 71], "notes": [1, "x"]}')
+    assert list(result["series"]) == ["hr"]
+
+
+def test_normalize_returns_none_for_non_numeric_values():
+    assert normalize_for_opentslm({"series": {"values": [1, "a", 3]}}) is None

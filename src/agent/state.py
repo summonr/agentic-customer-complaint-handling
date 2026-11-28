@@ -9,9 +9,9 @@ class TriageState(TypedDict, total=False):
     - team: Routing decision (billing, orders, technical, review)
     - forwarded_id: Destination inbox Mailpit ID
 
-    - attachment: {id, filename, size, mime_type}
+    - attachment: {part_id, filename, size, mime_type}
     - timeseries_data: {label, values, metadata} from timeseries.py
-    - opentslm_findings: BehaviorLocalizationResult with evidence locations
+    - opentslm_findings: BehaviorLocalizationResult.model_dump() with evidence locations
 
     Flow: detect_in_central → extract_attachment → classify_complaint → route_to_team
     """

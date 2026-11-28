@@ -35,18 +35,27 @@ def parse_csv_timeseries(data: bytes) -> dict[str, Any] | None:
         return None
 
 
+def _is_numeric_series(value: Any) -> bool:
+    """True for a non-empty list whose items are all numbers (booleans excluded)."""
+    return (
+        isinstance(value, list)
+        and bool(value)
+        and all(isinstance(v, (int, float)) and not isinstance(v, bool) for v in value)
+    )
+
+
 def parse_json_timeseries(data: bytes) -> dict[str, Any] | None:
     """Parse JSON data as time series. Handles arrays or objects with numeric arrays."""
     try:
         obj = json.loads(data.decode("utf-8"))
 
-        if isinstance(obj, list) and obj and isinstance(obj[0], (int, float)):
+        if _is_numeric_series(obj):
             return {"format": "json", "series": {"values": obj}, "length": len(obj)}
 
         if isinstance(obj, dict):
             numeric_arrays = {}
             for key, val in obj.items():
-                if isinstance(val, list) and val and isinstance(val[0], (int, float)):
+                if _is_numeric_series(val):
                     numeric_arrays[key] = val
 
             return {"format": "json", "series": numeric_arrays, "length": len(next(iter(numeric_arrays.values())))} if numeric_arrays else None
@@ -95,7 +104,7 @@ def normalize_for_opentslm(ts_data: dict[str, Any], signal_name: str | None = No
     try:
         mean = statistics.mean(values)
         stdev = statistics.stdev(values) if len(values) > 1 else 0.0
-    except statistics.StatisticsError:
+    except (statistics.StatisticsError, TypeError):
         return None
 
     return {

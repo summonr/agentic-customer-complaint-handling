@@ -23,16 +23,24 @@ def extract_attachment(state: TriageState) -> TriageState:
     and optionally calls OpenTSLM to locate described behavior in time series.
 
     Results stored in state for route_to_team to append to forwarded email.
+    Enrichment is optional: any failure is logged and routing continues on text alone.
     """
     message_id = state.get("message_id")
     if not message_id:
         return {}
+    try:
+        return _extract_attachment(message_id)
+    except Exception:
+        logger.exception("Could not analyse the attachment of %s. Routing on text only.", message_id)
+        return {}
 
+
+def _extract_attachment(message_id: str) -> TriageState:
     att_info = mailpit.read_attachment_info(message_id)
     if not att_info:
         return {}
 
-    att_data = mailpit.get_attachment_data(message_id)
+    att_data = mailpit.get_attachment_data(message_id, att_info["part_id"])
     if not att_data:
         return {"attachment": att_info}
 
@@ -54,10 +62,27 @@ def extract_attachment(state: TriageState) -> TriageState:
     complaint_text = f"Subject: {subject}\n\n{body}"
     findings = analyze_behavior_in_timeseries(complaint_text, normalized)
     if findings:
-        result["opentslm_findings"] = findings
+        result["opentslm_findings"] = findings.model_dump()
         logger.debug(f"OpenTSLM: {findings.complaint_behavior} → {findings.behavior_found}")
 
     return result
+
+
+def format_findings(findings: dict) -> str:
+    """Render OpenTSLM findings as a plain-text note for the support team."""
+    lines = [
+        "Automated time series analysis (OpenTSLM)",
+        "",
+        f"Described behavior: {findings['complaint_behavior']}",
+        f"Found in data: {'yes' if findings['behavior_found'] else 'no'}",
+        f"Summary: {findings['summary']}",
+    ]
+    for evidence in findings.get("evidence") or []:
+        lines.append(
+            f"- {evidence['location']}: {evidence['magnitude']} over {evidence['duration']} "
+            f"(values: {', '.join(str(v) for v in evidence['values'])})"
+        )
+    return "\n".join(lines) + "\n"
 
 
 def classify_complaint(state: TriageState) -> TriageState:
@@ -66,5 +91,7 @@ def classify_complaint(state: TriageState) -> TriageState:
 
 
 def route_to_team(state: TriageState) -> TriageState:
-    team, forwarded_id = mailpit.forward(state["message_id"], state["team"])
+    findings = state.get("opentslm_findings")
+    note = format_findings(findings) if findings else None
+    team, forwarded_id = mailpit.forward(state["message_id"], state["team"], note=note)
     return {"team": team, "forwarded_id": forwarded_id}
