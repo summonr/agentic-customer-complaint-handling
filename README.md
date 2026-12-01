@@ -13,7 +13,7 @@ The agent picks up email from the Central inbox, asks a local model which team s
    docker compose up -d --build --wait
    ```
 
-   If you already have the repo, run the last command from its root. The first run downloads the images and the local Qwen3 model.
+   If you already have the repo, run the last command from its root. The first run downloads the images and local Qwen3 and TSPulse weights.
 
 3. Send a sample complaint.
 
@@ -23,7 +23,7 @@ The agent picks up email from the Central inbox, asks a local model which team s
 
    The command prints the inbox it was routed to. Open [Central](http://localhost:8025) to see the original and the team inbox listed under How it works to see the forwarded copy. To try an email with an attachment, use `--sample attachment`. To see the run trace, open [MLflow](http://localhost:5000) and select **email-triage-starter → Traces**.
 
-Stop the stack with `docker compose down`. If startup fails, check `docker compose logs model-init app`.
+Stop the stack with `docker compose down`. If startup fails, check `docker compose logs model-init tspulse app`.
 
 ## Develop locally
 
@@ -70,7 +70,7 @@ docker compose exec -T app python -m agent.graph > triage.mmd
 Open `triage.mmd` in a Mermaid viewer or paste its contents into a
 `mermaid` code block on GitHub. It shows the graph's nodes and edges.
 
-The worker detects a pending Central email. Qwen reads its text and the first attachment’s filename. It can choose a destination immediately or ask to inspect the attachment. Inspection parses CSV or JSON time series and optionally calls OpenTSLM. Qwen gets the observation and chooses a mailbox. Each email gets at most one inspection. An invalid model decision goes to Manual Review. The destination email opens with an agent summary showing the sender’s name, the problem, whether the customer attached a file, and why Qwen chose the mailbox. The customer’s message and attachments follow.
+The worker detects a pending Central email. Qwen reads its text and the first attachment’s filename. It can choose a destination immediately or ask to inspect the attachment. Inspection parses CSV or JSON time series and sends eligible numeric series to TSPulse for anomaly scoring. Qwen gets the observation and chooses a mailbox. Each email gets at most one inspection. An invalid model decision goes to Manual Review. The destination email opens with an agent summary showing the sender’s name, the problem, whether the customer attached a file, and why Qwen chose the mailbox. The customer’s message and attachments follow.
 
 Ollama runs Qwen3 0.6B on your machine. Compose downloads the model on first use. For each complaint, Qwen3 picks Billing, Orders & Delivery, Technical Support, or Manual Review from the team descriptions in [teams.py](src/agent/teams.py).
 
@@ -87,3 +87,16 @@ Compose builds the Python environment and starts the agent, Mailpit, Ollama, and
 A trace shows the steps the agent took on one complaint, how long each step took, and where an error occurred. Send a sample, then open **email-triage-starter → Traces** and expand a `mail_triage` run to see `decide`, any `inspect_attachment` call, and `forward`.
 
 [Local MLflow UI](http://localhost:5000) · [MLflow tracing docs](https://mlflow.org/docs/latest/genai/tracing/)
+
+### TSPulse attachment analysis
+
+Compose builds IBM’s public TSPulse weights into the CPU service. The first build needs internet access. Inference runs locally without a token. Qwen reads the email and can request inspection of the first attachment. TSPulse receives only numeric values and returns the highest-scoring sample. Qwen receives that observation before routing.
+
+```bash
+docker compose up -d --build --wait
+docker compose exec app python -m utilities.send_email --sample health
+```
+
+The synthetic CSV has 2,048 readings with an injected spike at samples 1,600–1,631 (counting from 1). When Qwen chooses inspection, read the finding in the inline Problem and Routing reason fields of the delivered email. The service scores series of 1,536–16,384 readings; shorter or longer files return a size-limit observation to Qwen.
+
+[IBM TSPulse model card](https://huggingface.co/ibm-granite/granite-timeseries-tspulse-r1)

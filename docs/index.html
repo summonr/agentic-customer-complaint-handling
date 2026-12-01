@@ -153,7 +153,9 @@
             alt="A Central email enters the ReAct loop. Qwen can request attachment inspection and use the observation, or choose a mailbox and explain the handoff."
           />
           <figcaption>
-            Qwen supplies the problem summary and routing reason. The worker
+            For eligible sensor logs, TSPulse scores the readings locally and
+            returns the highest-scoring sample to Qwen. Qwen supplies the
+            problem summary and routing reason. The worker
             adds the sender’s name and attachment status, then places the
             summary above the original message in Billing, Orders &amp;
             Delivery, Technical Support, or Manual Review.

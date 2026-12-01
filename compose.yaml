@@ -1,6 +1,7 @@
 x-python-service: &python-service
   build: .
   environment:
+    TSPULSE_URL: http://tspulse:8080
     OLLAMA_URL: http://ollama:11434
     OLLAMA_MODEL: &model qwen3:0.6b
     MLFLOW_TRACKING_URI: http://mlflow:5000
@@ -21,6 +22,14 @@ x-mailpit: &mailpit
     retries: 12
 
 services:
+  tspulse:
+    build: ./services/tspulse
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://localhost:8080/ready', timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 24
+
   mailpit:
     <<: *mailpit
     environment:
@@ -142,6 +151,8 @@ services:
       - ./tests:/workspace/tests
       - ./sample_emails:/workspace/sample_emails:ro
     depends_on:
+      tspulse:
+        condition: service_healthy
       mailpit:
         condition: service_healthy
       mailpit-review:

@@ -18,13 +18,13 @@ def decide(state: TriageState) -> TriageState:
 
 
 def inspect_attachment(state: TriageState) -> TriageState:
-    observation, note = tools.inspect_attachment(state["message_id"], state["attachment"])
-    return {"observation": observation, "note": note}
+    observation = tools.inspect_attachment(state["message_id"], state["attachment"])
+    return {"observation": observation}
 
 
 def forward(state: TriageState) -> TriageState:
     team, forwarded_id = mailpit.forward(
-        state["message_id"], state["action"], note=state.get("note"),
+        state["message_id"], state["action"],
         summary={
             "Problem": state["problem"],
             "Attachment": "Yes" if state.get("attachment") else "No",

@@ -1,6 +1,7 @@
 import json
 import logging
 import os
+import re
 from typing import Literal
 
 import httpx
@@ -31,7 +32,7 @@ class Routing(BaseModel):
 
 
 class NextAction(Routing):
-    action: Literal[*mailpit.DESTINATIONS, "inspect_attachment"]
+    action: Literal["inspect_attachment", *mailpit.DESTINATIONS]
 
 
 def decide(subject: str, body: str, filename: str = "", observation: str = "") -> Routing:
@@ -41,8 +42,17 @@ def decide(subject: str, body: str, filename: str = "", observation: str = "") -
     if filename and not observation:
         schema = NextAction
         instructions += (
-            " You may choose inspect_attachment if inspecting the attached time series "
-            "would help you choose a team. Otherwise choose the destination now."
+            " Your action can also be inspect_attachment. If the customer asks you to check a sensor log, "
+            "choose inspect_attachment first so you have evidence. "
+            "For inquiries you can resolve from the email alone, choose the destination now."
+        )
+    if observation:
+        instructions += (
+            " In problem, summarize the customer's concern and cite the concrete attachment finding. "
+            "When available, include the reported sample number, value and anomaly score exactly. "
+            "In routing_reason, explain what the chosen team should investigate based on that finding. "
+            "A high score alone does not establish a device fault, diagnosis or cause. "
+            "If inspection failed or scoring was skipped, state that limitation."
         )
     evidence = {
         "subject": subject,
@@ -68,8 +78,16 @@ def decide(subject: str, body: str, filename: str = "", observation: str = "") -
     )
     response.raise_for_status()
     try:
-        return schema.model_validate_json(response.json()["message"]["content"])
+        decision = schema.model_validate_json(response.json()["message"]["content"])
     except (KeyError, TypeError, ValueError):
         logger.exception("The model returned no usable team. Sending the complaint to %s.", FALLBACK_TEAM)
         return Routing(action=FALLBACK_TEAM, problem=subject or "Unspecified inquiry",
                        routing_reason="The agent could not produce a valid routing decision.")
+
+    # Small models sometimes paraphrase away the measurements the team needs.
+    if observation:
+        numbers = re.findall(r"\d+(?:\.\d+)?", observation.partition("TSPulse ranked sample")[2])
+        summary = (decision.problem + " " + decision.routing_reason).replace(",", "")
+        if numbers and not all(re.search(rf"(?<![\d.]){re.escape(n)}(?!\d)", summary) for n in numbers):
+            decision.problem = f"{decision.problem.rstrip()} {observation}"
+    return decision

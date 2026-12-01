@@ -52,7 +52,7 @@ def main() -> None:
     if args.sample:
         rfc_message_id = send_sample(SAMPLES[args.sample])
         original = wait_for_message("central", rfc_message_id)
-        mailbox, routed = wait_for_routing(rfc_message_id)
+        mailbox, routed = wait_for_routing(rfc_message_id, timeout=330)
         print_routing(original["ID"], mailbox, routed["ID"])
         return
 

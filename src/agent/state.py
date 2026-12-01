@@ -9,6 +9,5 @@ class TriageState(TypedDict, total=False):
     routing_reason: str
     action: str
     observation: str
-    note: str | None
     team: str
     forwarded_id: str

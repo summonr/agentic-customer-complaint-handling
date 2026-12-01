@@ -25,6 +25,7 @@ def test_triage_extracts_time_series_from_csv_attachment(monkeypatch):
         result = run_triage({"rfc_message_id": rfc_message_id})
         assert result["attachment"]["filename"] == "heart_rate_log.csv"
         assert "heart_rate" in result["observation"]
+        assert "TSPulse ranked sample" in result["observation"]
         assert result["team"] in DESTINATIONS
     finally:
         for mailbox in ("central", *DESTINATIONS):
