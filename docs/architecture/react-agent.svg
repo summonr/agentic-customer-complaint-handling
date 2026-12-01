@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-labelledby="title desc">
+  <title id="title">ReAct loop for email triage</title>
+  <desc id="desc">Detection supplies a Central email to Qwen. Qwen can inspect the first attachment once and use the observation to decide again. Its answer selects a mailbox and supplies the problem and routing reason. The worker forwards the email with an inline summary. Detection ends if no email matches.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 10 5 0 10z" fill="#475569"/>
+    </marker>
+  </defs>
+  <g stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arrow)">
+    <path d="M320 76v47"/>
+    <path d="M224 207Q80 236 80 351"/>
+    <path d="M176 352Q238 311 282 247"/>
+    <path d="M393 218Q510 253 510 350" stroke-dasharray="7 5"/>
+  </g>
+  <g stroke-width="1.8">
+    <rect x="216" y="12" width="208" height="64" rx="12" fill="#eff6ff" stroke="#64748b"/>
+    <path d="M320 124 437 192 320 268 203 192Z" fill="#dcf3e8" stroke="#357059"/>
+    <rect x="16" y="353" width="220" height="86" rx="12" fill="#eff6ff" stroke="#64748b"/>
+    <rect x="380" y="353" width="248" height="108" rx="12" fill="#fff4d6" stroke="#947333"/>
+  </g>
+  <g font-family="Arial, sans-serif" text-anchor="middle" fill="#1e293b">
+    <g font-size="20" font-weight="bold">
+      <text x="320" y="39">Query</text>
+      <text x="320" y="190">Qwen decides</text>
+      <text x="126" y="390">Attachment tool</text>
+      <text x="504" y="387">Answer</text>
+    </g>
+    <g font-size="16">
+      <text x="320" y="62">Detect email in Central</text>
+      <text x="320" y="214">Inspect or route?</text>
+      <text x="126" y="417">Inspect first attachment</text>
+      <text x="504" y="414">Choose mailbox and explain</text>
+      <text x="504" y="438">Forward email with summary</text>
+    </g>
+    <g font-size="17" font-weight="bold">
+      <text x="73" y="248">Action</text>
+      <text x="301" y="322">Observation</text>
+      <text x="536" y="270">Finish</text>
+    </g>
+  </g>
+</svg>

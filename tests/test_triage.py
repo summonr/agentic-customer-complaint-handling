@@ -5,7 +5,8 @@ import mlflow
 from mlflow.entities import TraceState
 
 from agent.graph import run_triage
-from agent.tools import detection, pick_team
+from agent.model import decide
+from utilities.mailpit import detect_email
 from utilities.mailpit import ADDRESSES, DESTINATIONS, request
 from utilities.send_email import submit_to_central
 
@@ -37,7 +38,10 @@ def test_triage_preserves_attachments_and_records_the_graph():
         assert reviewed["From"] == source["From"]
         assert reviewed["To"] == source["To"]
         assert [address["Address"] for address in reviewed["Bcc"]] == [ADDRESSES[team]]
-        assert reviewed["Text"].strip() == source["Text"].strip() == body
+        assert source["Text"].strip() == body
+        assert reviewed["Text"].strip().endswith(body)
+        for field in ("Name: Not provided", "Problem:", "Attachment: Yes", "Routing reason:"):
+            assert field in reviewed["Text"]
         assert not reviewed["Tags"]
         attachment, = reviewed["Attachments"]
         assert attachment["FileName"] == "details.json"
@@ -48,13 +52,13 @@ def test_triage_preserves_attachments_and_records_the_graph():
         assert trace_id
         trace = mlflow.get_trace(trace_id)
         assert trace is not None and trace.info.state == TraceState.OK
-        assert {"mail_triage", "detection", "classify"} <= {
+        assert {"mail_triage", "detection", "decide", "forward"} <= {
             span.name for span in trace.data.spans
         }
 
         retry = run_triage({"message_id": result["message_id"]})
         assert retry["forwarded_id"] == result["forwarded_id"]
-        assert detection.invoke({}) != result["message_id"]
+        assert detect_email() != result["message_id"]
         print(f"Mailpit forwarded the triage probe and MLflow returned trace {trace_id}.")
     finally:
         for mailbox in ("central", *DESTINATIONS):
@@ -67,6 +71,6 @@ def test_classifier_tells_clear_complaints_apart():
         "orders": ("Where is my order?", "I ordered two weeks ago and the tracking page has not changed since."),
         "technical": ("App crashes when I open settings", "Since the update the app closes every time I tap Settings."),
     }
-    correct = sum(pick_team(*complaint) == team for team, complaint in complaints.items())
+    correct = sum(decide(*complaint).action == team for team, complaint in complaints.items())
     # The small model isn't reliable enough to demand all three, but a broken classifier gets at most one.
     assert correct >= 2

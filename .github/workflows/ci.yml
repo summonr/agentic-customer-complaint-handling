@@ -18,10 +18,12 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Build and start the stack
-        run: docker compose up -d --build --wait --wait-timeout 480
-      - name: Verify background routing
-        run: docker compose exec -T app pytest -q tests/test_worker.py
+      - name: Test inference and triage before starting the background worker
+        run: docker compose run --build --rm -T app pytest -q --ignore=tests/test_worker.py
+      - name: Start the worker and test background routing
+        run: |
+          docker compose up -d --wait --wait-timeout 480
+          docker compose exec -T app pytest -q tests/test_worker.py
       - name: Show service logs
         if: failure()
         run: |

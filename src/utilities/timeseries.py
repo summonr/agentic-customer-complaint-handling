@@ -80,9 +80,9 @@ def detect_and_parse_timeseries(filename: str, data: bytes) -> dict[str, Any] | 
     return None
 
 
-def normalize_for_opentslm(ts_data: dict[str, Any], signal_name: str | None = None) -> dict[str, Any] | None:
+def select_series(ts_data: dict[str, Any], signal_name: str | None = None) -> dict[str, Any] | None:
     """
-    Convert parsed time series to OpenTSLM input format.
+    Convert parsed time series to a single labelled numeric series.
 
     Returns dict with 'label', 'values', and 'metadata', or None if invalid.
     """

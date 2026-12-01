@@ -2,9 +2,9 @@
 
 import json
 
-from agent.timeseries import (
+from utilities.timeseries import (
     detect_and_parse_timeseries,
-    normalize_for_opentslm,
+    select_series,
     parse_csv_timeseries,
     parse_json_timeseries,
 )
@@ -115,7 +115,7 @@ def test_normalize_csv_data():
     """Test normalization of parsed CSV data."""
     csv_data = b"heart_rate\n72\n75\n73\n76\n78"
     parsed = parse_csv_timeseries(csv_data)
-    normalized = normalize_for_opentslm(parsed)
+    normalized = select_series(parsed)
 
     assert normalized is not None
     assert normalized["label"] == "heart_rate"
@@ -133,7 +133,7 @@ def test_normalize_with_signal_name():
         "blood_pressure": [120, 118, 122]
     }).encode()
     parsed = parse_json_timeseries(json_data)
-    normalized = normalize_for_opentslm(parsed, signal_name="blood_pressure")
+    normalized = select_series(parsed, signal_name="blood_pressure")
 
     assert normalized["label"] == "blood_pressure"
     assert normalized["values"] == [120, 118, 122]
@@ -144,7 +144,7 @@ def test_normalize_single_value_no_stdev():
     """Test normalization with single value (no standard deviation)."""
     csv_data = b"value\n42"
     parsed = parse_csv_timeseries(csv_data)
-    normalized = normalize_for_opentslm(parsed)
+    normalized = select_series(parsed)
 
     assert normalized is not None
     assert normalized["values"] == [42.0]
@@ -153,10 +153,10 @@ def test_normalize_single_value_no_stdev():
 
 def test_normalize_returns_none_for_invalid_input():
     """Test that normalization returns None for invalid data."""
-    assert normalize_for_opentslm(None) is None
-    assert normalize_for_opentslm({}) is None
-    assert normalize_for_opentslm({"series": {}}) is None
-    assert normalize_for_opentslm({"series": {"values": []}}) is None
+    assert select_series(None) is None
+    assert select_series({}) is None
+    assert select_series({"series": {}}) is None
+    assert select_series({"series": {"values": []}}) is None
 
 
 def test_parse_json_rejects_mixed_types():
@@ -172,4 +172,4 @@ def test_parse_json_keeps_only_fully_numeric_arrays():
 
 
 def test_normalize_returns_none_for_non_numeric_values():
-    assert normalize_for_opentslm({"series": {"values": [1, "a", 3]}}) is None
+    assert select_series({"series": {"values": [1, "a", 3]}}) is None

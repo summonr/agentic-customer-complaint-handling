@@ -1,36 +1,23 @@
 import mlflow
 from langgraph.graph import END, START, StateGraph
 
-from agent.nodes import classify_complaint, detect_in_central, extract_attachment, route_to_team
+from agent import nodes
 from agent.state import TriageState
 
-# Graph flow:
-#   Email → detect → extract_attachment → classify (Qwen) → route
-#
-# extract_attachment handles:
-# - Downloads attachment (if any)
-# - Parses time series data (CSV/JSON)
-# - Normalizes to OpenTSLM format
-# - (Optional) Calls OpenTSLM to analyze behavior
-# - Stores findings in state for route_to_team enrichment
-#
-# route_to_team will append findings to forwarded email
-
 builder = StateGraph(TriageState)
-builder.add_node("detect_in_central", detect_in_central)
-builder.add_node("extract_attachment", extract_attachment)
-builder.add_node("classify_complaint", classify_complaint)
-builder.add_node("route_to_team", route_to_team)
+for node in (nodes.detection, nodes.decide, nodes.inspect_attachment, nodes.forward):
+    builder.add_node(node)
 
-builder.add_edge(START, "detect_in_central")
+builder.add_edge(START, "detection")
 builder.add_conditional_edges(
-    "detect_in_central",
-    lambda state: "extract_attachment" if "message_id" in state else END,
-    ["extract_attachment", END],
+    "detection", lambda state: "decide" if state.get("message_id") else END, ["decide", END]
 )
-builder.add_edge("extract_attachment", "classify_complaint")
-builder.add_edge("classify_complaint", "route_to_team")
-builder.add_edge("route_to_team", END)
+builder.add_conditional_edges(
+    "decide", lambda state: "inspect_attachment" if state["action"] == "inspect_attachment" else "forward",
+    ["inspect_attachment", "forward"],
+)
+builder.add_edge("inspect_attachment", "decide")
+builder.add_edge("forward", END)
 graph = builder.compile()
 
 
@@ -38,3 +25,7 @@ def run_triage(state: TriageState) -> TriageState:
     mlflow.set_experiment("email-triage-starter")
     mlflow.langchain.autolog()
     return graph.invoke(state, config={"run_name": "mail_triage"})
+
+
+if __name__ == "__main__":
+    print(graph.get_graph().draw_mermaid())

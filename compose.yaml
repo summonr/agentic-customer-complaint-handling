@@ -1,8 +1,9 @@
 x-python-service: &python-service
   build: .
   environment:
+    TSPULSE_URL: http://tspulse:8080
     OLLAMA_URL: http://ollama:11434
-    OLLAMA_MODEL: qwen3:0.6b
+    OLLAMA_MODEL: &model qwen3:0.6b
     MLFLOW_TRACKING_URI: http://mlflow:5000
     MLFLOW_ENABLE_ASYNC_TRACE_LOGGING: "false"
 
@@ -21,6 +22,14 @@ x-mailpit: &mailpit
     retries: 12
 
 services:
+  tspulse:
+    build: ./services/tspulse
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://localhost:8080/ready', timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 24
+
   mailpit:
     <<: *mailpit
     environment:
@@ -122,23 +131,15 @@ services:
       retries: 12
       start_period: 20s
 
-  verify:
-    <<: *python-service
-    command: ["pytest", "-q", "-s", "tests/test_startup.py", "tests/test_triage.py"]
+  model-init:
+    image: ollama/ollama:0.13.5
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+      OLLAMA_MODEL: *model
+    entrypoint: ["/bin/sh", "-ec"]
+    command: ['ollama show "$$OLLAMA_MODEL" >/dev/null 2>&1 || ollama pull "$$OLLAMA_MODEL"']
     depends_on:
-      mailpit:
-        condition: service_healthy
-      mailpit-review:
-        condition: service_healthy
-      mailpit-team1:
-        condition: service_healthy
-      mailpit-team2:
-        condition: service_healthy
-      mailpit-team3:
-        condition: service_healthy
       ollama:
-        condition: service_healthy
-      mlflow:
         condition: service_healthy
 
   app:
@@ -150,7 +151,21 @@ services:
       - ./tests:/workspace/tests
       - ./sample_emails:/workspace/sample_emails:ro
     depends_on:
-      verify:
+      tspulse:
+        condition: service_healthy
+      mailpit:
+        condition: service_healthy
+      mailpit-review:
+        condition: service_healthy
+      mailpit-team1:
+        condition: service_healthy
+      mailpit-team2:
+        condition: service_healthy
+      mailpit-team3:
+        condition: service_healthy
+      mlflow:
+        condition: service_healthy
+      model-init:
         condition: service_completed_successfully
 
 # All services communicate on the project's default Compose network.
