@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 368" role="img" aria-labelledby="title desc">
+  <title id="title">Manual email triage before AI</title>
+  <desc id="desc">A customer emails the central inbox. Staff read the inquiry and choose a shared inbox for Billing, Orders and Delivery, or Technical Support. The assigned team replies to the customer.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 10 5 0 10z" fill="#475569"/>
+    </marker>
+  </defs>
+  <g fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M156 38H249"/>
+    <path d="M335 63Q335 90 265 106"/>
+    <path d="M185 175Q82 194 82 234"/>
+    <path d="M245 207v27"/>
+    <path d="M305 175Q408 194 408 234"/>
+    <path d="M408 297v34h106V4H78v12" stroke-dasharray="6 5"/>
+  </g>
+  <path d="M82 297v34h326m-163 -34v34" fill="none" stroke="#475569" stroke-width="2" stroke-dasharray="6 5"/>
+  <g stroke-width="1.8">
+    <g fill="#eff6ff" stroke="#64748b">
+      <rect x="10" y="17" width="146" height="44" rx="12"/>
+      <rect x="250" y="17" width="170" height="46" rx="12"/>
+    </g>
+    <path d="M245 97 350 152 245 207 140 152Z" fill="#dcf3e8" stroke="#357059"/>
+    <g fill="#fff4d6" stroke="#947333">
+      <rect x="4" y="236" width="156" height="61" rx="12"/>
+      <rect x="167" y="236" width="156" height="61" rx="12"/>
+      <rect x="330" y="236" width="156" height="61" rx="12"/>
+    </g>
+  </g>
+  <g font-family="Arial, sans-serif" fill="#1e293b" text-anchor="middle">
+    <g font-size="18" font-weight="bold">
+      <text x="83" y="46">Customer</text>
+      <text x="335" y="46">Central inbox</text>
+      <text x="245" y="150">Staff triage</text>
+      <text x="82" y="262" font-size="15">Billing</text>
+      <text x="245" y="262" font-size="15">Orders &amp; Delivery</text>
+      <text x="408" y="262" font-size="15">Technical Support</text>
+    </g>
+    <g font-size="16">
+      <text x="201" y="30">Email</text>
+      <text x="245" y="172">Choose a team</text>
+      <text x="82" y="284">Shared inbox</text>
+      <text x="245" y="284">Shared inbox</text>
+      <text x="408" y="284">Shared inbox</text>
+      <text x="254" y="356">Assigned team replies to the customer</text>
+    </g>
+  </g>
+</svg>

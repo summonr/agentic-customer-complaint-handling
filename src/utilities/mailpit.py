@@ -1,10 +1,13 @@
 """Find and forward messages through Mailpit."""
 
+import base64
+import html
 import os
 import re
 import smtplib
 from collections.abc import Iterator
 from email import policy
+from email.message import EmailMessage
 from email.parser import BytesParser
 from fcntl import LOCK_EX, flock
 from time import monotonic, sleep
@@ -147,7 +150,42 @@ def append_note(raw: bytes, filename: str, note: str) -> bytes:
     return message.as_bytes()
 
 
-def forward(message_id: str, mailbox: Mailbox = "review", note: str | None = None) -> tuple[Mailbox, str]:
+def add_inline_summary(raw: bytes, fields: dict[str, str]) -> bytes:
+    message = BytesParser(policy=policy.default).parsebytes(raw)
+    sender = message["From"]
+    name = sender.addresses[0].display_name if sender and sender.addresses else ""
+    lines = ["Agent triage summary"]
+    for label, value in {"Name": name or "Not provided", **fields}.items():
+        lines.append(f"{label}: {' '.join(value.split())}")
+    summary = "\n".join(lines)
+
+    bodies = [message.get_body((subtype,)) for subtype in ("plain", "html")]
+    if not any(bodies):
+        if message.get_content_type() != "multipart/mixed":
+            message.make_mixed()
+        part = EmailMessage()
+        part.set_content(summary)
+        message.get_payload().insert(0, part)
+    for part in bodies:
+        if part is None:
+            continue
+        content = part.get_content()
+        if part.get_content_subtype() == "html":
+            prefix = "<p>" + "<br>".join(html.escape(line) for line in lines) + "</p><hr>"
+            body_tag = re.search(r"<body\b[^>]*>", content, re.I)
+            pos = body_tag.end() if body_tag else 0
+            content = content[:pos] + prefix + content[pos:]
+        else:
+            content = summary + "\n\nOriginal email\n\n" + content
+        part.set_param("charset", "utf-8")
+        del part["Content-Transfer-Encoding"]
+        part["Content-Transfer-Encoding"] = "base64"
+        part.set_payload(base64.encodebytes(content.encode()).decode("ascii"))
+    return message.as_bytes()
+
+
+def forward(message_id: str, mailbox: Mailbox = "review", note: str | None = None,
+            *, summary: dict[str, str] | None = None) -> tuple[Mailbox, str]:
     """Copy a Central complaint and its attachments to a destination mailbox.
 
     An optional note is attached to the copy as `triage-notes.txt`.
@@ -169,6 +207,8 @@ def forward(message_id: str, mailbox: Mailbox = "review", note: str | None = Non
             routed = find_routed(rfc_message_id)
         if not routed:
             raw = request("central", "GET", f"{path}/raw").content
+            if summary:
+                raw = add_inline_summary(raw, summary)
             if note:
                 raw = append_note(raw, "triage-notes.txt", note)
             host, _, port = SMTP_SERVERS[mailbox].rpartition(":")

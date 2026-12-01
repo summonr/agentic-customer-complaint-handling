@@ -9,9 +9,9 @@ from time import monotonic, sleep
 
 import pytest
 
-from agent import nodes
-from agent.nodes import extract_attachment, format_findings, triage_note
-from agent.tools import OpenTSLMTimeout, analyze_behavior_in_timeseries
+from agent import tools
+from agent.tools import format_findings, inspect_attachment
+from utilities.opentslm import OpenTSLMTimeout, analyze_behavior_in_timeseries
 from utilities.mailpit import append_note
 
 FINDINGS = {
@@ -80,22 +80,34 @@ def test_unreachable_opentslm_is_skipped_quickly(monkeypatch):
 
 
 def test_timeout_reaches_the_team_as_a_note(monkeypatch):
-    monkeypatch.setattr(nodes.mailpit, "read_attachment_info", lambda message_id: {
-        "part_id": "2", "filename": "hr.csv", "size": 9, "mime_type": "text/csv",
-    })
-    monkeypatch.setattr(nodes.mailpit, "get_attachment_data", lambda message_id, part_id: b"hr\n70\n71\n")
-    monkeypatch.setattr(nodes.mailpit, "read_complaint", lambda message_id: ("Heart rate", "Odd values."))
+    monkeypatch.setattr(tools.mailpit, "get_attachment_data", lambda message_id, part_id: b"hr\n70\n71\n")
+    monkeypatch.setattr(tools.mailpit, "read_complaint", lambda message_id: ("Heart rate", "Odd values."))
 
     def time_out(complaint_text, timeseries_data):
         raise OpenTSLMTimeout(60)
 
-    monkeypatch.setattr(nodes, "analyze_behavior_in_timeseries", time_out)
+    monkeypatch.setattr(tools.opentslm, "analyze_behavior_in_timeseries", time_out)
 
-    state = extract_attachment({"message_id": "abc"})
-    assert state["timeseries_data"]["label"] == "hr"
-    assert state["opentslm_timeout"] == 60
-    assert "did not finish within 60 s" in triage_note(state)
+    observation, note = inspect_attachment("abc", {"part_id": "2", "filename": "hr.csv"})
+    assert observation == note
+    assert "did not finish within 60 s" in note
 
 
-def test_no_note_without_findings_or_timeout():
-    assert triage_note({"message_id": "abc", "team": "technical"}) is None
+def test_inline_summary_preserves_both_body_formats_and_attachment():
+    from utilities.mailpit import add_inline_summary
+
+    message = EmailMessage()
+    message["From"] = "Alex Morgan <alex@example.test>"
+    message["References"] = "<original@example.test>"
+    message.set_content("Original message")
+    message.add_alternative("<html><body>Original message</body></html>", subtype="html")
+    message.add_attachment(b"{}", maintype="application", subtype="json", filename="data.json")
+    fields = {"Problem": "Check <charge>", "Attachment": "Yes", "Routing reason": "Invoice dispute"}
+    result = BytesParser(policy=policy.default).parsebytes(add_inline_summary(message.as_bytes(), fields))
+    plain = result.get_body(("plain",)).get_content()
+    html = result.get_body(("html",)).get_content()
+    assert "Name: Alex Morgan" in plain and "Attachment: Yes" in plain
+    assert "Problem: Check &lt;charge&gt;" in html
+    assert "Original message" in plain and "Original message" in html
+    assert result["References"] == message["References"]
+    assert next(result.iter_attachments()).get_content() == b"{}"

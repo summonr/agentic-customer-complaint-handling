@@ -2,7 +2,7 @@
 
 import json
 
-from agent.timeseries import (
+from utilities.timeseries import (
     detect_and_parse_timeseries,
     normalize_for_opentslm,
     parse_csv_timeseries,

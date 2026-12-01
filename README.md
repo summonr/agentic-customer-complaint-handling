@@ -23,7 +23,7 @@ The agent picks up email from the Central inbox, asks a local model which team s
 
    The command prints the inbox it was routed to. Open [Central](http://localhost:8025) to see the original and the team inbox listed under How it works to see the forwarded copy. To try an email with an attachment, use `--sample attachment`. To see the run trace, open [MLflow](http://localhost:5000) and select **email-triage-starter → Traces**.
 
-Stop the stack with `docker compose down`. If startup fails, check `docker compose logs verify`.
+Stop the stack with `docker compose down`. If startup fails, check `docker compose logs model-init app`.
 
 ## Develop locally
 
@@ -60,20 +60,30 @@ Mailpit captures test emails locally so you can inspect the original and the for
 
 ### LangGraph and the local model
 
-LangGraph defines the steps the agent runs and passes the message ID between them. The worker starts the graph for each pending email. The `detection` tool finds it in Central, the `classify` tool asks the model for a team, and the last step forwards the email there.
+Export a fresh Mermaid diagram directly from the compiled graph. From the
+repo root, run this with the Compose app running.
 
-Ollama runs Qwen3 0.6B on your machine. The startup check downloads it if needed and asks it to generate a response. For each complaint, Qwen3 picks Billing, Orders & Delivery, Technical Support, or Manual Review from the team descriptions in [teams.py](src/agent/teams.py).
+```bash
+docker compose exec -T app python -m agent.graph > triage.mmd
+```
+
+Open `triage.mmd` in a Mermaid viewer or paste its contents into a
+`mermaid` code block on GitHub. It shows the graph's nodes and edges.
+
+The worker detects a pending Central email. Qwen reads its text and the first attachment’s filename. It can choose a destination immediately or ask to inspect the attachment. Inspection parses CSV or JSON time series and optionally calls OpenTSLM. Qwen gets the observation and chooses a mailbox. Each email gets at most one inspection. An invalid model decision goes to Manual Review. The destination email opens with an agent summary showing the sender’s name, the problem, whether the customer attached a file, and why Qwen chose the mailbox. The customer’s message and attachments follow.
+
+Ollama runs Qwen3 0.6B on your machine. Compose downloads the model on first use. For each complaint, Qwen3 picks Billing, Orders & Delivery, Technical Support, or Manual Review from the team descriptions in [teams.py](src/agent/teams.py).
 
 [LangGraph overview](https://docs.langchain.com/oss/python/langgraph/overview) · [Graph code](src/agent/graph.py) · [Qwen3 on Ollama](https://ollama.com/library/qwen3) · [Local model API](http://localhost:11434/api/tags)
 
 ### Docker Compose
 
-Compose builds the Python environment and starts the agent, Mailpit, Ollama, and MLflow together. The `verify` service checks the model and the mail workflow before the worker starts. Docker volumes keep inboxes, model files, and traces between normal stops and starts.
+Compose builds the Python environment and starts the agent, Mailpit, Ollama, and MLflow together. The worker starts once the services are ready and the model is installed. CI runs the inference and routing tests separately. Docker volumes keep inboxes, model files, and traces between normal stops and starts.
 
 [Compose configuration](compose.yaml) · [Docker Compose docs](https://docs.docker.com/compose/)
 
 ### MLflow
 
-A trace shows the steps the agent took on one complaint, how long each step took, and where an error occurred. Send a sample, then open **email-triage-starter → Traces** and expand a `mail_triage` run to see the `detection` and `classify` calls.
+A trace shows the steps the agent took on one complaint, how long each step took, and where an error occurred. Send a sample, then open **email-triage-starter → Traces** and expand a `mail_triage` run to see `decide`, any `inspect_attachment` call, and `forward`.
 
 [Local MLflow UI](http://localhost:5000) · [MLflow tracing docs](https://mlflow.org/docs/latest/genai/tracing/)

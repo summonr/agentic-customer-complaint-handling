@@ -11,7 +11,7 @@ from pathlib import Path
 import mlflow
 
 from agent.teams import FALLBACK_TEAM
-from agent.tools import pick_team
+from agent.model import decide
 
 COMPLAINTS = Path(__file__).with_name("complaints.jsonl")
 
@@ -21,7 +21,7 @@ def main() -> None:
     total, correct, auto_routed, misrouted = Counter(), Counter(), 0, []
     for complaint in complaints:
         expected = complaint["team"]
-        predicted = pick_team(complaint["subject"], complaint["body"])
+        predicted = decide(complaint["subject"], complaint["body"]).action
         total[expected] += 1
         auto_routed += predicted != FALLBACK_TEAM
         if predicted == expected:
