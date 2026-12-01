@@ -25,6 +25,16 @@ The agent picks up email from the Central inbox, asks a local model which team s
 
 Stop the stack with `docker compose down`. If startup fails, check `docker compose logs model-init tspulse app`.
 
+### Batch admin
+
+Open the [Mail simulator](http://localhost:8501) with the stack running.
+
+1. Choose **Config batch**. Set the interval between sends, the email count for each expected mailbox, and the percentage with attachments. For a first run, try two Technical Support emails at 50% and zero for the other mailboxes. One email will have a sensor log.
+2. Click **Apply**, then **Start**. Watch each email move from Central through Qwen to its actual destination. If Qwen inspects a sensor log, the diagram shows the request to TSPulse and the result returning to Qwen.
+3. Click **Correct** or **Wrong**, then expand a subject to read the email, compare the expected and actual mailbox, or open the delivered copy in Mailpit. **Stop** pauses new sends, **Resume** continues the batch, and **Reset** clears the view. Emails already sent continue routing.
+
+The simulator samples from 320 synthetic email versions across Billing, Orders & Delivery, Technical Support, and Manual Review. Each mailbox has 40 versions with a file and 40 without. A batch draws each version at most once. Each mailbox's attachment count rounds to the nearest whole email, with halves rounded up. The UI, scheduler, and samples live in [services/admin](services/admin).
+
 ## Develop locally
 
 Start the stack using Quick start. Open the repo in your editor and run the sample once so you know what working looks like. Then repeat this loop while you develop.
