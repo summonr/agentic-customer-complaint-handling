@@ -1,0 +1,11 @@
+[
+  {
+    "inputs": {
+      "subject": "Charged twice for one order",
+      "body": "Hello, my credit card statement shows two identical charges of 84.90 for the same order from last Tuesday. Please reverse one of them."
+    },
+    "expectations": {
+      "team": "billing"
+    }
+  }
+]
