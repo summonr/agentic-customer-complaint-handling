@@ -52,6 +52,16 @@ Start the stack using Quick start. Open the repo in your editor and run the samp
 
 Before opening a pull request, run `docker compose exec app pytest -q` with the stack running.
 
+### Run the routing evaluation
+
+With the stack running, check whether Qwen chooses Billing for a duplicate-charge inquiry.
+
+```bash
+docker compose exec app python -m evals.evals
+```
+
+The [evaluation runner](src/evals/evals.py) reads [data.json](src/evals/data.json). To add an email, copy the example object into the array, edit its subject and body under `inputs`, and set `expectations.team` to `billing`, `orders`, `technical`, or `review`. Qwen sees only the inputs. The command prints how many emails passed (predicted mailbox matched) and failed (mailboxes differed). Click the final **Open in your browser** link to inspect each prediction in MLflow.
+
 To measure routing accuracy on the labelled complaints in [complaints.jsonl](src/verification/complaints.jsonl), run `docker compose exec app python -m verification.routing_verification`. The result is logged to MLflow under **email-triage-routing**.
 
 ## How it works
