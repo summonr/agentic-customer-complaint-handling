@@ -3,6 +3,7 @@ from langgraph.graph import END, START, StateGraph
 
 from agent import nodes
 from agent.state import TriageState
+from utilities.batch_observer import invoke_with_progress
 
 builder = StateGraph(TriageState)
 for node in (nodes.detection, nodes.decide, nodes.inspect_attachment, nodes.forward):
@@ -22,9 +23,9 @@ graph = builder.compile()
 
 
 def run_triage(state: TriageState) -> TriageState:
-    mlflow.set_experiment("email-triage-starter")
+    experiment = mlflow.set_experiment("email-triage-starter")
     mlflow.langchain.autolog()
-    return graph.invoke(state, config={"run_name": "mail_triage"})
+    return invoke_with_progress(graph.invoke, state, experiment.experiment_id)
 
 
 if __name__ == "__main__":

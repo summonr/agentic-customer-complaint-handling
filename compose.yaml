@@ -1,6 +1,7 @@
 x-python-service: &python-service
   build: .
   environment:
+    BATCH_STATUS_DB: /batch/status.sqlite
     TSPULSE_URL: http://tspulse:8080
     OLLAMA_URL: http://ollama:11434
     OLLAMA_MODEL: &model qwen3:0.6b
@@ -142,11 +143,25 @@ services:
       ollama:
         condition: service_healthy
 
+  admin:
+    build: ./services/admin
+    ports:
+      - "127.0.0.1:8501:8501"
+    environment:
+      BATCH_STATUS_DB: /batch/status.sqlite
+    volumes:
+      - batch-status:/batch
+      - ./src/utilities:/workspace/src/utilities:ro
+    depends_on:
+      app:
+        condition: service_started
+
   app:
     <<: *python-service
     command: ["python", "-m", "agent.worker"]
     restart: unless-stopped
     volumes:
+      - batch-status:/batch
       - ./src:/workspace/src
       - ./tests:/workspace/tests
       - ./sample_emails:/workspace/sample_emails:ro
@@ -170,6 +185,7 @@ services:
 
 # All services communicate on the project's default Compose network.
 volumes:
+  batch-status:
   mailpit-central-data:
   mailpit-review-data:
   mailpit-team1-data:

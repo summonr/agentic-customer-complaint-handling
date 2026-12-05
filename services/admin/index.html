@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mail simulator</title>
+<style>
+* { box-sizing: border-box; }
+html, body { margin: 0; overflow: hidden; overscroll-behavior: none; }
+body {
+  height: 100vh;
+  height: 100dvh;
+  background: linear-gradient(155deg, #fff 0%, #eef6ff 90%);
+  color: #173553;
+  font: 15px Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+main {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(8px, 1.8vh, 18px);
+  max-width: 1150px;
+  height: 100%;
+  margin: auto;
+  padding: clamp(10px, 3vh, 32px) clamp(12px, 3vw, 32px);
+}
+h1 { margin: 0; font-size: clamp(28px, 5vw, 48px); font-weight: 650; letter-spacing: -.055em; }
+h2 { margin: 0; font-size: 17px; }
+.toolbar, form footer { display: flex; gap: 8px; flex-wrap: wrap; }
+button {
+  padding: 10px 16px;
+  border: 1px solid #bdcfe1;
+  border-radius: 9px;
+  background: #fff;
+  color: #21466c;
+  line-height: 1.25;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+button.primary { background: #195dc1; color: #fff; border-color: #195dc1; }
+button:disabled { opacity: .46; cursor: default; }
+:focus-visible { outline: 3px solid #77b6ff; outline-offset: 2px; }
+button span { margin-right: 6px; }
+.panel {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  flex: 1;
+  min-height: 0;
+  border: 1px solid #c6d9ed;
+  border-radius: 18px;
+  background: white;
+  box-shadow: 0 10px 40px #4075a610;
+  overflow: hidden;
+}
+.panel header, dialog header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: clamp(8px, 1.8vh, 18px) clamp(12px, 2vw, 24px);
+  border-bottom: 1px solid #dfebf6;
+}
+.status { color: #326597; font-size: 14px; }
+.canvas {
+  min-height: 0;
+  min-width: 0;
+  background: radial-gradient(#bed2e5 1px, transparent 1px) 0 0 / 18px 18px #f5faff;
+}
+.canvas svg { display: block; width: 100%; height: 100%; }
+svg text { font-family: inherit; fill: #244566; }
+.title { font-size: 18px; font-weight: 650; }
+.sub, .tool-label { font-size: 13px; fill: #456a91; }
+path.route { fill: none; stroke: #abc8e9; stroke-width: 2; }
+path.tool-route { stroke: #6999cb; stroke-dasharray: 4 4; }
+.box { fill: white; stroke: #c1d5e9; stroke-width: 1.5; }
+.active { animation: pulse 1.4s ease-in-out infinite; }
+@keyframes pulse { 50% { filter: drop-shadow(0 0 9px #5095ec); opacity: .8; } }
+@media (prefers-reduced-motion: reduce) { .active { animation: none; } }
+#current { padding: 8px clamp(12px, 2vw, 24px); color: #375a80; font-size: 14px; overflow-wrap: anywhere; }
+.metrics {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
+  padding: clamp(6px, 1.5vh, 16px) clamp(10px, 2vw, 24px);
+  border-top: 1px solid #d9e5f1;
+}
+.metrics small { margin-left: auto; color: #496784; }
+.counter { display: flex; align-items: center; gap: 6px; padding: 7px 12px; background: #f6faff; border-color: #c7daec; }
+.counter:hover { background: #e7f2ff; border-color: #82addd; }
+.counter strong { font-size: 24px; }
+.counter::after { content: "›"; color: #50779d; margin-left: 3px; }
+.hint { margin: 12px 0 0; color: #4a6787; }
+#notice { margin: 0; }
+#notice:empty, #settings-error:empty { display: none; }
+
+dialog {
+  position: fixed; inset: 0; margin: auto; padding: 0;
+  width: min(590px, calc(100% - 24px));
+  max-height: calc(100vh - 24px);
+  max-height: min(85dvh, calc(100dvh - 24px));
+  border: 1px solid #b8cfe5; border-radius: 16px;
+  color: inherit; box-shadow: 0 25px 80px #21446640; overflow: hidden;
+}
+dialog[open], #settings { display: flex; flex-direction: column; }
+dialog::backdrop { background: #15375755; }
+dialog header, dialog footer { flex: none; background: #f6faff; }
+.dialog-body { min-height: 0; overflow: auto; overscroll-behavior: contain; overflow-wrap: anywhere; }
+#settings-dialog { width: min(410px, calc(100% - 24px)); }
+#settings { min-height: 0; }
+#settings .dialog-body { padding: 12px 18px; }
+#settings footer { padding: 10px 18px; border-top: 1px solid #dfebf6; }
+#settings label { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+#settings input { width: 70px; padding: 6px 8px; border: 1px solid #aac4de; border-radius: 6px; font: inherit; }
+.config-grid { display: grid; grid-template-columns: minmax(0, 1fr) 52px 88px; gap: 8px; align-items: center; margin-top: 14px; }
+.config-grid .grid-head { color: #4a6787; font-size: 12px; }
+#settings .config-grid input { width: 100%; min-width: 0; }
+.percentage { display: flex; align-items: center; gap: 4px; }
+#settings-error { color: #884329; }
+.results-list { padding: 4px 20px 12px; }
+.results-list details { border-bottom: 1px solid #dfebf6; padding: 12px 0; }
+.results-list details:last-child { border: 0; }
+.results-list summary { cursor: pointer; line-height: 1.5; font-weight: 600; }
+.results-list dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 12px; font-size: .9rem; }
+.results-list dt { color: #4a6787; }
+.results-list dd { margin: 0; }
+.email-body { white-space: pre-wrap; line-height: 1.5; }
+.results-list a { color: #1a59a4; }
+
+@media (max-width: 540px) {
+  .toolbar { gap: 4px; }
+  .toolbar button { padding: 8px; }
+  .metrics { gap: 5px; }
+  .counter { padding: 5px 8px; gap: 3px; }
+  .counter strong { font-size: 20px; }
+}
+@media (max-height: 480px) and (min-width: 560px) {
+  main { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto minmax(0, 1fr) auto; align-items: center; gap: 5px 16px; padding: 6px 12px; }
+  h1 { font-size: 26px; }
+  .panel { align-self: stretch; grid-column: 1 / -1; }
+  #notice { grid-column: 1 / -1; }
+  .toolbar button, .counter { padding: 5px 10px; }
+  #current { padding-block: 4px; }
+  .metrics, .panel header { padding-block: 5px; }
+}
+</style>
+</head>
+<body><main><h1>Mail simulator</h1>
+<div class="toolbar">
+<button class="primary" id="start"><span aria-hidden="true">▶</span>Start</button>
+<button id="stop"><span aria-hidden="true">■</span>Stop</button>
+<button id="reset"><span aria-hidden="true">↺</span>Reset</button>
+<button id="config" aria-haspopup="dialog" aria-controls="settings-dialog"><span aria-hidden="true">⚙</span>Config batch</button>
+</div>
+<dialog id="settings-dialog" aria-labelledby="settings-title">
+  <header><h2 id="settings-title">Configure batch simulation</h2></header>
+  <form id="settings">
+    <div class="dialog-body">
+      <label>Seconds between sends<input name="seconds" type="number" min=".25" max="300" step=".25" required></label>
+      <div id="inputs" class="config-grid"><span class="grid-head">Expected mailbox</span><span class="grid-head">Emails</span><span class="grid-head">Attached (%)</span></div>
+      <p class="hint" id="attached-preview"></p>
+      <p class="hint" id="settings-error" role="alert"></p>
+    </div>
+    <footer><button class="primary">Apply</button><button type="button" id="cancel">Cancel</button></footer>
+  </form>
+</dialog>
+<section class="panel"><header><h2>Email workflow</h2><span class="status" id="status">Connecting…</span></header>
+<div class="canvas"><svg id="workflow" viewBox="0 0 980 377" role="img" aria-labelledby="diagram"><title id="diagram">Email flows from Central to Qwen. Qwen can inspect an attachment, call TSPulse for eligible sensor readings, and use its response before routing.</title>
+<defs><linearGradient id="paper" x2=".6" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#b6dbff"/></linearGradient>
+<g id="envelope" stroke="#3676bf" stroke-width="1.8" stroke-linejoin="round"><rect x="-19" y="-13" width="38" height="26" rx="5" fill="url(#paper)"/><path d="m-17 -10 17 13 17 -13m-34 20 11 -10m23 10 -11 -10" fill="none"/></g>
+<g id="envelope-attached">
+  <use href="#envelope"/>
+  <g transform="translate(17 -12)">
+    <circle r="10" fill="#245992" stroke="white" stroke-width="1.5"/>
+    <path transform="rotate(32)" d="M4 -3v6a4 4 0 0 1 -8 0v-7a2.5 2.5 0 0 1 5 0v6a1 1 0 0 1 -2 0v-5"
+          fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round"/>
+  </g>
+</g></defs>
+<path class="route" id="inbound"/><g id="routes"></g>
+<g data-portrait="translate(-5 -102)"><rect class="box" x="24" y="116" width="152" height="78" rx="15"/><use href="#envelope" transform="translate(54 155) scale(.65)"/><text x="79" y="152" class="title">Central</text><text x="79" y="173" class="sub" id="waiting">Inbox</text></g>
+<g id="agent" data-portrait="translate(-398 34)"><rect x="420" y="112" width="145" height="86" rx="19" fill="#e0efff" stroke="#81ade0" stroke-width="2"/><text x="492" y="151" text-anchor="middle" class="title">Qwen</text><text x="492" y="175" text-anchor="middle" class="sub">Triage agent</text></g>
+<path class="route tool-route" id="tool-request"/>
+<path class="route tool-route" id="tool-response"/>
+<text x="430" y="239" class="tool-label" text-anchor="end" id="request-label" data-portrait="translate(-380 39)">Send readings ↓</text>
+<text x="552" y="239" class="tool-label" id="response-label" data-portrait="translate(-401 39)">↑ Return result</text>
+<g id="tool" data-portrait="translate(-388 35)"><rect class="box" x="395" y="278" width="194" height="66" rx="13"/><text x="492" y="306" text-anchor="middle" class="title">TSPulse</text><text x="492" y="329" text-anchor="middle" class="sub">Time-series analysis</text></g>
+<g id="destinations" data-portrait="translate(-525 30)"></g><g id="tokens"></g></svg></div>
+<div id="current" aria-live="polite"></div>
+<div class="metrics"><button class="counter" id="show-correct" aria-haspopup="dialog" aria-controls="results"><strong id="correct">0</strong>Correct</button>
+<button class="counter" id="show-wrong" aria-haspopup="dialog" aria-controls="results"><strong id="wrong">0</strong>Wrong</button><small id="progress"></small></div></section>
+<dialog id="results" aria-labelledby="result-title"><header><h2 id="result-title"></h2><button id="dismiss">Close</button></header><div class="dialog-body results-list" id="result-list"></div></dialog>
+<p id="notice" class="hint" role="status"></p></main>
+<script>
+const $=id=>document.getElementById(id);
+const names={billing:"Billing",orders:"Orders & delivery",technical:"Technical support",review:"Manual review"};
+const keys=Object.keys(names), ns="http://www.w3.org/2000/svg";
+function svg(tag,attrs,parent,content){const el=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);if(content)el.textContent=content;parent.append(el);return el}
+keys.forEach((key,i)=>{
+ const y=43+i*74;
+ svg("path",{id:"to-"+key,class:"route"},$("routes"));
+ svg("rect",{x:742,y:y-26,width:206,height:52,rx:12,class:"box"},$("destinations"));
+ svg("text",{x:758,y:y+5,class:"title"},$("destinations"),names[key]);
+ svg("text",{x:934,y:y+5,"text-anchor":"end",class:"sub",id:"count-"+key},$("destinations"),"0");
+ const label=document.createElement("label");
+ label.htmlFor="qty-"+key;
+ label.textContent=names[key];
+ const qty=document.createElement("input");
+ Object.assign(qty,{id:label.htmlFor,name:key,type:"number",min:0,max:20,step:1,required:true});
+ qty.setAttribute("aria-label",names[key]+" email count");
+ const pct=document.createElement("input");
+ Object.assign(pct,{name:"pct-"+key,type:"number",min:0,max:100,step:1,required:true});
+ pct.setAttribute("aria-label",names[key]+" attachment percentage");
+ const percent=document.createElement("div");
+ percent.className="percentage";
+ percent.append(pct,"%");
+ $("inputs").append(label,qty,percent);
+});
+
+const portraitWorkflow=matchMedia("(max-width: 600px) and (orientation: portrait)");
+function layoutWorkflow(){
+ const portrait=portraitWorkflow.matches;
+ const diagram=$("workflow");
+ diagram.setAttribute("viewBox",portrait?"0 0 438 394":"0 0 980 377");
+ for(const node of diagram.querySelectorAll("[data-portrait]")){
+   if(portrait)node.setAttribute("transform",node.dataset.portrait);
+   else node.removeAttribute("transform");
+ }
+ $("inbound").setAttribute("d",portrait?"M95 92 V146":"M175 155 H420");
+ $("tool-request").setAttribute("d",portrait?"M64 232 C53 258 53 282 62 313":"M464 198 C451 224 445 247 454 277");
+ $("tool-response").setAttribute("d",portrait?"M137 313 C146 282 145 256 134 232":"M530 277 C539 247 533 224 520 198");
+ $("request-label").textContent=portrait?"Send ↓":"Send readings ↓";
+ $("response-label").textContent=portrait?"↑ Result":"↑ Return result";
+ keys.forEach((key,i)=>{
+   const y=(portrait?73:43)+74*i;
+   $("to-"+key).setAttribute("d",portrait?`M167 189 C196 189 190 ${y} 217 ${y}`:`M565 155 C645 155 654 ${y} 742 ${y}`);
+ });
+}
+portraitWorkflow.addEventListener("change",layoutWorkflow);
+layoutWorkflow();
+
+let state=null,draft=null,busy=false,batchId=null,previous=new Map();
+const processing=["Reading Central","Qwen deciding","Inspecting attachment","Forwarding"];
+const receivedByAgent=new Set([...processing,"Delivered"]);
+let commandVersion=0;
+const tails=new Map();
+const travelMs=700;
+
+function animateStep(row,pathId,kind){
+ if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ const rowId=row.id;
+ const batch=batchId;
+ const step=(tails.get(rowId)||Promise.resolve()).then(async()=>{
+   if(batch!==batchId)return;
+   let token;
+   if(kind==="email"){
+     token=svg("use",{href:row.attachment?"#envelope-attached":"#envelope"},$("tokens"));
+   }else{
+     token=svg("g",{},$("tokens"));
+     svg("circle",{r:9,fill:kind==="request"?"#3978b8":"#fff",stroke:"#3978b8","stroke-width":2},token);
+     svg("path",{d:"M-5 1h2l2 -4 2 7 2 -4h2",fill:"none",stroke:kind==="request"?"white":"#3978b8","stroke-width":1.5},token);
+   }
+   const movement=svg("animateMotion",{dur:travelMs+"ms",begin:"indefinite",fill:"freeze"},token);
+   svg("mpath",{href:"#"+pathId},movement);
+   movement.beginElement();
+   await new Promise(resolve=>setTimeout(resolve,travelMs));
+   token.remove();
+ });
+ tails.set(rowId,step);
+ step.finally(()=>{if(tails.get(rowId)===step)tails.delete(rowId)});
+}
+
+function updateWorkflow(rows,newBatch){
+ for(const row of rows){
+   const old=previous.get(row.id);
+   if(old || !newBatch){
+     if(receivedByAgent.has(row.status) && !receivedByAgent.has(old?.status))animateStep(row,"inbound","email");
+     if(row.tool_started && row.tool_started!==old?.tool_started)animateStep(row,"tool-request","request");
+     if(row.tool_finished && row.tool_finished!==old?.tool_finished)animateStep(row,"tool-response","response");
+     if(row.status==="Delivered" && old?.status!=="Delivered" && keys.includes(row.mailbox))animateStep(row,"to-"+row.mailbox,"email");
+   }
+   previous.set(row.id,row);
+ }
+ $("tool").classList.toggle("active",rows.some(row=>row.tool_started && !row.tool_finished && row.status!=="Delivered"));
+}
+function draw(s){
+ const newBatch=batchId!==s.batch;
+ if(newBatch){previous.clear();tails.clear();$("tokens").replaceChildren();batchId=s.batch; if($("results").open)$("results").close()}
+ state=s;const config=draft||s.config;const rows=s.emails,total=keys.reduce((n,k)=>n+config[k],0);
+ $("start").disabled=busy||!["ready","paused"].includes(s.mode);$("start").lastChild.textContent=s.mode==="paused"?"Resume":"Start";
+ $("stop").disabled=busy||s.mode!=="running";$("reset").disabled=busy||s.mode==="ready";$("config").disabled=busy||s.mode!=="ready";
+ $("status").textContent=({ready:"Ready",running:"Running",paused:"Sends paused",complete:"Complete"})[s.mode];
+ $("correct").textContent=s.correct;$("wrong").textContent=s.wrong;
+ $("progress").textContent=(s.correct+s.wrong)+" / "+total+" delivered"+(s.failed?" · "+s.failed+" send errors":"");
+ const queued=rows.filter(r=>r.status==="Queued").length;
+ $("waiting").textContent=queued?queued+" queued":"Inbox";
+ const working=rows.find(r=>processing.includes(r.status));
+ $("agent").classList.toggle("active",Boolean(working));
+ const current=working?(working.tool_started && !working.tool_finished?"TSPulse scoring readings":working.status)+" · "+working.subject:s.mode==="ready"?"Configured for "+total+" emails, one every "+config.seconds+" s.":s.mode==="paused"?"New sends are paused. Submitted emails continue routing.":s.mode==="complete"?"Simulation finished.":"Waiting for the next handoff…";
+ if($("current").textContent!==current)$("current").textContent=current;
+ for(const k of keys)$("count-"+k).textContent=rows.filter(r=>r.status==="Delivered"&&r.mailbox===k).length;
+ updateWorkflow(rows,newBatch);
+ if($("results").open)updateResults();
+}
+
+const ports={billing:8027,orders:8028,technical:8029,review:8026};
+let resultType, resultSignature=null;
+function element(tag,text){
+ const el=document.createElement(tag);
+ el.textContent=text;
+ return el;
+}
+function emailDetail(row){
+ const details=document.createElement("details");
+ details.dataset.email=row.id;
+ details.append(element("summary",row.subject));
+ const fields=document.createElement("dl");
+ const values=[["Expected",names[row.expected]],["Delivered to",names[row.mailbox]],["Attachment",row.attachment||"None"]];
+ if(row.tool_observation)values.push(["Tool result",row.tool_observation]);
+ for(const [label,value] of values)fields.append(element("dt",label),element("dd",value));
+ const body=element("p",row.body);
+ body.className="email-body";
+ details.append(fields,body);
+ if(ports[row.mailbox] && row.delivery){
+   const link=element("a","Open delivered email in Mailpit");
+   link.href="http://localhost:"+ports[row.mailbox]+"/view/"+encodeURIComponent(row.delivery);
+   link.target="_blank";
+   link.rel="noopener noreferrer";
+   details.append(link);
+ }
+ return details;
+}
+function updateResults(){
+ const rows=(state?.emails||[]).filter(row=>row.status==="Delivered" && (row.mailbox===row.expected)===(resultType==="correct"));
+ $("result-title").textContent=(resultType==="correct"?"Correctly":"Incorrectly")+" routed emails ("+rows.length+")";
+ const signature=JSON.stringify([resultType,...rows.map(r=>r.id)]);
+ if(signature===resultSignature)return;
+ const list=$("result-list");
+ if(resultSignature===null || !rows.length)list.replaceChildren();
+ if(!rows.length){
+   list.append(element("p","No "+(resultType==="correct"?"correctly":"incorrectly")+" routed emails yet."));
+ }else{
+   if(!list.querySelector("details"))list.replaceChildren();
+   const existing=new Set(Array.from(list.querySelectorAll("details"),d=>d.dataset.email));
+   for(const row of rows)if(!existing.has(row.id))list.append(emailDetail(row));
+ }
+ resultSignature=signature;
+}
+for(const type of ["correct","wrong"]){
+ $("show-"+type).onclick=()=>{
+   resultType=type;
+   resultSignature=null;
+   updateResults();
+   $("results").showModal();
+   $("result-list").scrollTop=0;
+ };
+}
+$("dismiss").onclick=()=>$("results").close();
+for(const dialog of document.querySelectorAll("dialog")){
+ dialog.addEventListener("click",event=>{
+   if(event.target!==dialog)return;
+   const box=dialog.getBoundingClientRect();
+   if(event.clientX<box.left||event.clientX>box.right||event.clientY<box.top||event.clientY>box.bottom)dialog.close();
+ });
+}
+async function request(path,method="GET",body){const r=await fetch("/api/"+path,{method,headers:{"Content-Type":"application/json"},body:body?JSON.stringify(body):undefined});if(!r.ok){let e=await r.json();throw Error(typeof e.detail==="string"?e.detail:"Invalid simulation settings.")}return r.json()}
+async function command(path){
+ if(busy)return;
+ busy=true;
+ commandVersion++;
+ draw(state);
+ try{
+   const s=await request(path,"POST",path==="start"?draft||state.config:null);
+   draft=null;closeForm();$("notice").textContent="";draw(s);
+ }catch(e){$("notice").textContent=e.message}
+ finally{busy=false;draw(state)}
+}
+$("start").onclick=()=>command("start");$("stop").onclick=()=>command("stop");$("reset").onclick=()=>command("reset");
+function closeForm(){$("settings-dialog").close()}
+function formConfig(){
+ const inputs=$("settings").elements;
+ const config={seconds:Number(inputs.seconds.value),attachment_percent:{}};
+ for(const key of keys){
+   config[key]=Number(inputs[key].value);
+   config.attachment_percent[key]=Number(inputs["pct-"+key].value);
+ }
+ return config;
+}
+function preview(){
+ const c=formConfig();
+ const attached=keys.reduce((sum,k)=>sum+Math.round(c[k]*c.attachment_percent[k]/100),0);
+ const total=keys.reduce((sum,k)=>sum+c[k],0);
+ $("attached-preview").textContent=attached+" of "+total+" emails will include attachments.";
+}
+$("config").onclick=()=>{
+ const config=draft||state.config;
+ const inputs=$("settings").elements;
+ inputs.seconds.value=config.seconds;
+ for(const key of keys){
+   inputs[key].value=config[key];
+   inputs["pct-"+key].value=config.attachment_percent?.[key]??50;
+ }
+ preview();
+ $("settings-error").textContent="";
+ $("settings-dialog").showModal();
+ inputs.seconds.focus();
+};
+$("settings").oninput=()=>{$("settings-error").textContent="";preview()};
+$("settings").onsubmit=e=>{
+ e.preventDefault();
+ const config=formConfig();
+ if(!keys.some(k=>config[k])){$("settings-error").textContent="Choose at least one email.";return}
+ draft=config;closeForm();$("notice").textContent="";draw(state);$("start").focus();
+};
+$("cancel").onclick=closeForm;
+async function poll(){
+ if(!busy){
+   const version=commandVersion;
+   try{
+     const s=await request("state");
+     if(version===commandVersion)draw(s);
+   }catch(e){
+     if(version===commandVersion)$("notice").textContent="Connection unavailable. Retrying…";
+   }
+ }
+ setTimeout(poll,700);
+}
+for(const id of ["start","stop","reset","config"])$(id).disabled=true;
+poll();
+</script></body></html>
