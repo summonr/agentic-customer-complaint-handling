@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>AI-Assisted Triage for Customer Inquiries</title>
+    <title>Agentic customer complaint handling</title>
     <style>
       body {
         margin: 0;
@@ -46,6 +46,20 @@
       figcaption {
         margin-top: 0.75rem;
       }
+      .manual-triage-caption {
+        text-align: center;
+      }
+      .document-links {
+        list-style: none;
+        padding-inline-start: 0;
+      }
+      .author-credit {
+        margin-inline-start: 0.2em;
+      }
+      .contribution-note {
+        font-size: 0.875rem;
+        color: #475569;
+      }
       a {
         color: #075985;
       }
@@ -53,118 +67,383 @@
   </head>
   <body>
     <main>
-      <h1>AI-Assisted Triage for Inquiries</h1>
+      <h1>Agentic customer complaint handling</h1>
       <p>
-        Can an AI agent get routine emails to the right team faster while
-        sending unclear cases to a person?
+        <span id="author-1">Jhony Prada<sup>1</sup></span
+        >, <span id="author-2">Mathias Achermann<sup>2</sup></span
+        >, <span id="author-3">Jannik Siller<sup>3</sup></span
+        >,
+        <span id="author-4">Fernando Garcia<sup>4</sup></span>
+      </p>
+      <p class="contribution-note">
+        We cite each author where they contributed most. If the Agentic Lab has
+        any questions, they can contact the credited author directly.
       </p>
 
       <section aria-labelledby="industry-problem">
-        <h2 id="industry-problem">The industry problem</h2>
+        <h2 id="industry-problem">Industry problem and opportunity</h2>
         <p>
-          Customers email companies about bills, subscriptions, orders, and
-          technical issues. When those messages land in a shared inbox, someone
-          has to read each one and decide who should handle it. A wrong handoff
-          adds rework and delays the response.
+          A customer emails a company because they were charged twice, an order
+          never arrived, or a device stopped working. Those messages can reach
+          the same shared inbox, even though teams such as Billing, Orders &amp;
+          Delivery, and Technical Support each handle different problems. Before
+          anyone can act, someone has to open the email, work out what the
+          customer needs, and forward it with enough context for the receiving
+          team.<sup class="author-credit"
+            ><a href="#author-1" aria-label="Jhony Prada">1</a>,<a
+              href="#author-2"
+              aria-label="Mathias Achermann"
+              >2</a
+            >,<a href="#author-3" aria-label="Jannik Siller">3</a>,<a
+              href="#author-4"
+              aria-label="Fernando Garcia"
+              >4</a
+            ></sup
+          >
         </p>
         <p>
-          McKinsey's 2026 customer care survey describes support teams facing
-          limited budgets and rising customer expectations. It also describes a
-          shift toward always-on service, with AI helping handle routine tasks
-          such as email responses and people handling more complex cases.
-        </p>
-        <p>
-          AI could change the workload in both directions. Customers may send
-          more inquiries if AI makes them easier to draft and follow up on,
-          while better self-service could resolve some issues before an email is
-          sent. Our proof of concept will test whether automated triage can
-          maintain fast, accurate handoffs as volume rises.
-        </p>
-        <p>
-          <a href="mckinsey.pdf" target="_blank" rel="noopener noreferrer">
-            Read the McKinsey report (PDF, opens in a new tab)
-          </a>
-        </p>
-      </section>
-
-      <section aria-labelledby="use-case">
-        <h2 id="use-case">Use case</h2>
-        <p>
-          Customer inquiries arrive in a central mailbox. A staff member reads
-          each email and forwards it to the team that can help.
+          That first handoff is where the delay starts. The email can sit
+          waiting to be read. A vague subject line or a message that mentions
+          both a missing order and a refund can make the owner unclear. A device
+          complaint may arrive with a sensor log that takes time to interpret.
+          If the email lands in the wrong mailbox, another team has to read it
+          and send it on. Each transfer adds staff work and time before the
+          customer gets help.
         </p>
         <figure>
           <a href="architecture/manual-triage.svg">
             <img
               class="architecture-diagram"
               src="architecture/manual-triage.svg"
-              alt="Manual triage from the central mailbox to three shared team inboxes."
+              alt="A staff member routes emails from the central mailbox to three shared team inboxes."
               loading="lazy"
             />
           </a>
-          <figcaption>
-            Before AI, staff choose the destination for every inquiry.
+          <figcaption class="manual-triage-caption">
+            In the manual workflow, staff read each email and choose which team
+            receives it.
           </figcaption>
         </figure>
-      </section>
-
-      <section aria-labelledby="business-case">
-        <h2 id="business-case">The business case</h2>
         <p>
-          Faster handoffs could reduce the time inquiries spend waiting, and
-          fewer incorrect assignments could reduce staff rework. To estimate the
-          value, apply measured staff time savings to the pilot team's inbox
-          volume and compare it with setup and ongoing operating costs.
+          The opportunity is to shorten the time from email arrival to a usable
+          handoff. We propose an AI agent with a time-series model that sends
+          clear cases to the relevant team, forwards ambiguous ones to Manual
+          Review, and gives the recipient a short summary alongside the original
+          email and attachments. Support staff then investigate and respond to
+          the customer. Our MVP focuses on leveraging small language models and
+          small time-series models to support in the triage of complaints.
         </p>
-        <h3 id="kpis">Proposed KPIs</h3>
-        <ul>
+        <p>
+          McKinsey's 2026 customer care survey describes rising service
+          expectations and pressure on support budgets.<sup
+            class="author-credit"
+            ><a href="#author-1" aria-label="Jhony Prada">1</a></sup
+          >
+          The Zürich market analysis identified five discovery prospects from
+          seven industrial companies, including Burckhardt Compression and HAPA,
+          based on their use of equipment telemetry or remote diagnostics. A
+          pilot would establish how often customers actually email usable
+          technical evidence and how much staff time it takes to triage.<sup
+            class="author-credit"
+            ><a href="#author-4" aria-label="Fernando Garcia">4</a></sup
+          >
+        </p>
+        <ul class="document-links" role="list">
           <li>
-            <strong>Time to handoff:</strong> time from email arrival to
-            delivery to a team or Manual Review.
+            <a href="mckinsey.pdf" target="_blank" rel="noopener noreferrer"
+              >McKinsey customer care report (PDF)</a
+            ><sup class="author-credit"
+              ><a href="#author-1" aria-label="Jhony Prada">1</a></sup
+            >
           </li>
           <li>
-            <strong>Wrong-mailbox rate:</strong> share of automatically routed
-            emails sent to the wrong team.
-          </li>
-          <li>
-            <strong>Automation coverage:</strong> share of incoming emails
-            routed directly to a team.
-          </li>
-          <li>
-            <strong>Staff time per inquiry:</strong> time spent reading,
-            assigning, reviewing, and correcting handoffs.
+            <a
+              href="Zurich_Technical_Complaint_Intelligence_Market_Analysis.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Zürich market analysis (PDF)</a
+            ><sup class="author-credit"
+              ><a href="#author-4" aria-label="Fernando Garcia">4</a></sup
+            >
           </li>
         </ul>
       </section>
 
-      <section aria-labelledby="proof-of-concept">
-        <h2 id="proof-of-concept">The MVP</h2>
+      <section aria-labelledby="kpis">
+        <h2 id="kpis">KPIs</h2>
         <p>
-          The worker watches the Central inbox. When an email arrives, Qwen
-          reads it and chooses a destination. If the first attachment could
-          clarify the request, Qwen can ask a tool to inspect it once before
-          deciding. If detection finds no matching email, the run ends.
+          These are proposed targets. The technical evaluation checks routing,
+          evidence use, and delivery. The pilot compares handoff time and cost
+          with the current inbox workflow.<sup class="author-credit"
+            ><a href="#author-1" aria-label="Jhony Prada">1</a>,<a
+              href="#author-2"
+              aria-label="Mathias Achermann"
+              >2</a
+            >,<a href="#author-3" aria-label="Jannik Siller">3</a>,<a
+              href="#author-4"
+              aria-label="Fernando Garcia"
+              >4</a
+            ></sup
+          >
         </p>
-        <h3>ReAct agent architecture</h3>
+        <p>
+          The evaluation framework proposes 24 runs across eight scenarios,
+          including routine routing, ambiguous emails, usable and unusable
+          attachments, and delivery of the enriched message.<sup
+            class="author-credit"
+            ><a href="#author-4" aria-label="Fernando Garcia">4</a></sup
+          >
+        </p>
+        <ul>
+          <li>At least 90% of evaluated complaints routed correctly.</li>
+          <li>At least 85% correct use of relevant attachment evidence.</li>
+          <li>
+            At least 95% successful end-to-end handoffs and zero critical unsafe
+            decisions.
+          </li>
+          <li>At least 60% of eligible complaints routed automatically.</li>
+          <li>50% lower median time from email arrival to delivery.</li>
+          <li>
+            20% lower handling cost per complaint. Measure staff time against
+            the manual baseline.
+          </li>
+        </ul>
+        <p>
+          <a
+            href="https://github.com/summonr/agentic-customer-complaint-handling/blob/main/docs/project-charter.md"
+            >KPI targets in the project charter</a
+          ><sup class="author-credit"
+            ><a href="#author-4" aria-label="Fernando Garcia">4</a></sup
+          >
+        </p>
+      </section>
+
+      <section aria-labelledby="business-case">
+        <h2 id="business-case">Business case</h2>
+        <p>
+          Faster handoffs can shorten a customers wait for the right team.
+          Accurate routing and useful attachment summaries can reduce support
+          rework and help engineers start investigating sooner.
+        </p>
+        <p>
+          At 10,000 complaints a year, the model estimates CHF 12.50 per
+          complaint for manual triage (15 minutes at CHF 50 per hour) and CHF
+          2.87 for assisted triage under the expected scenario, including human
+          review and fixed operating costs. That implies CHF 96,300 in potential
+          annual operating savings before implementation costs.
+        </p>
+        <p>
+          A pilot on one product line could compare manual and assisted handoffs
+          on anonymized cases, measuring routing quality, staff time, and cost
+          per complaint.
+        </p>
+        <ul class="document-links" role="list">
+          <li>
+            <a
+              href="Complaint_Triage_Business_Case.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Complaint triage business case (PDF)</a
+            ><sup class="author-credit"
+              ><a href="#author-4" aria-label="Fernando Garcia">4</a></sup
+            >
+          </li>
+          <li>
+            <a
+              href="Agentic_AI_Cost_Model_3_Scenarios.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Three-scenario cost model (PDF)</a
+            ><sup class="author-credit"
+              ><a href="#author-4" aria-label="Fernando Garcia">4</a></sup
+            >
+          </li>
+        </ul>
+        <p>
+          <a
+            href="https://github.com/summonr/agentic-customer-complaint-handling/blob/main/docs/project-charter.md"
+            >Business case validation in the project charter</a
+          ><sup class="author-credit"
+            ><a href="#author-4" aria-label="Fernando Garcia">4</a></sup
+          >
+        </p>
+      </section>
+
+      <section aria-labelledby="proof-of-concept">
+        <h2 id="proof-of-concept">Agentic AI proof of concept</h2>
+        <p>
+          Qwen reads each incoming email and decides whether to inspect the
+          first attachment before routing. For eligible sensor logs, TSPulse
+          returns the highest-scoring sample to Qwen. The worker forwards the
+          original email with a summary and routing reason to Billing, Orders
+          &amp; Delivery, Technical Support, or Manual Review.<sup
+            class="author-credit"
+            ><a href="#author-1" aria-label="Jhony Prada">1</a>,<a
+              href="#author-3"
+              aria-label="Jannik Siller"
+              >3</a
+            ></sup
+          >
+        </p>
+        <p>
+          <a
+            href="https://github.com/summonr/agentic-customer-complaint-handling/blob/main/docs/project-charter.md"
+            >MVP scope in the project charter</a
+          ><sup class="author-credit"
+            ><a href="#author-4" aria-label="Fernando Garcia">4</a></sup
+          >
+        </p>
+        <h3>Agent architecture (ReACT)</h3>
+        <p>
+          Jhony adapted the ReAct pattern for email triage. When Qwen asks to
+          inspect an attachment, the tool returns an observation that Qwen uses
+          to make its final routing decision.<sup class="author-credit"
+            ><a href="#author-1" aria-label="Jhony Prada">1</a></sup
+          >
+        </p>
         <figure>
           <img
             class="architecture-diagram"
             src="architecture/react-agent.svg"
-            alt="A Central email enters the ReAct loop. Qwen can request attachment inspection and use the observation, or choose a mailbox and explain the handoff."
+            alt="Qwen can inspect an attachment and use the result before choosing a destination mailbox."
           />
-          <figcaption>
-            For eligible sensor logs, TSPulse scores the readings locally and
-            returns the highest-scoring sample to Qwen. Qwen supplies the
-            problem summary and routing reason. The worker
-            adds the sender’s name and attachment status, then places the
-            summary above the original message in Billing, Orders &amp;
-            Delivery, Technical Support, or Manual Review.
-          </figcaption>
         </figure>
+        <h4>Autonomy and decision flow</h4>
+        <p>
+          The agent can choose a destination and request one inspection per
+          email. The workflow controls which actions it can take.<sup
+            class="author-credit"
+            ><a href="#author-1" aria-label="Jhony Prada">1</a>,<a
+              href="#author-3"
+              aria-label="Jannik Siller"
+              >3</a
+            ></sup
+          >
+        </p>
+        <ol>
+          <li>
+            The Python worker watches the Central inbox. LangGraph starts a run
+            when it finds an email and gives Qwen the subject, body, and first
+            attachment's filename, if present.
+          </li>
+          <li>
+            Qwen uses the main issue and the team descriptions in its prompt to
+            choose a mailbox or request attachment inspection. Pydantic
+            validates the structured response, which contains an action, a
+            problem summary, and a brief routing explanation.
+          </li>
+          <li>
+            If Qwen requests inspection, the tool fetches the first attachment
+            through Mailpit, extracts a numeric series from a supported CSV or
+            JSON file, and calls TSPulse if the series meets the service limits.
+            The tool returns the highest-scoring sample's position, value, and
+            anomaly score, or an explanation if scoring was skipped or failed.
+            Qwen uses that observation to make its final routing decision.
+          </li>
+          <li>
+            The workflow allows one inspection per email and restricts delivery
+            to the configured inboxes. The prompt directs unclear or multi-issue
+            cases to Manual Review, and invalid model output falls back to the
+            same inbox. The worker forwards the enriched email through SMTP.
+            Staff own diagnosis, resolution, and replies.
+          </li>
+        </ol>
+        <h4>Models and capabilities</h4>
+        <ul>
+          <li>
+            <strong>Qwen3 0.6B</strong> is a dense language model with about 600
+            million parameters and a published context length of 32,768 tokens.
+            The MVP runs it locally in Ollama with thinking mode disabled. It
+            uses Qwen's language understanding and generation to identify the
+            customer's main issue, select an allowed action, and write a concise
+            handoff.
+            <a href="https://huggingface.co/Qwen/Qwen3-0.6B"
+              >Qwen3 model card</a
+            >
+          </li>
+          <li>
+            <strong>IBM Granite TSPulse R1</strong> is a time-series model with
+            fewer than one million parameters. The local CPU service scores one
+            numeric series of 1,536 to 16,384 readings using
+            reconstruction-based anomaly detection. The score helps the
+            receiving team identify a sample worth inspecting. Staff determine
+            whether it indicates a fault.
+            <a
+              href="https://huggingface.co/ibm-granite/granite-timeseries-tspulse-r1"
+              >TSPulse model card</a
+            >
+          </li>
+        </ul>
+        <h4>Frameworks and services</h4>
+        <p>
+          Docker Compose runs the local stack. LangGraph controls the decision
+          and tool loop, and Ollama serves Qwen over HTTP. A FastAPI service
+          runs IBM's Granite TSFM pipeline with PyTorch on CPU. Mailpit captures
+          test emails in separate inboxes and provides the API for reading
+          messages and downloading attachments. MLflow records workflow traces
+          and evaluation scores, and the Pilot simulator sends synthetic batches
+          and shows where each message lands.<sup class="author-credit"
+            ><a href="#author-1" aria-label="Jhony Prada">1</a></sup
+          >
+        </p>
+        <ul class="document-links" role="list">
+          <li>
+            <a
+              href="https://github.com/summonr/agentic-customer-complaint-handling"
+              >MVP repository</a
+            ><sup class="author-credit"
+              ><a href="#author-1" aria-label="Jhony Prada">1</a>,<a
+                href="#author-2"
+                aria-label="Mathias Achermann"
+                >2</a
+              >,<a href="#author-3" aria-label="Jannik Siller">3</a>,<a
+                href="#author-4"
+                aria-label="Fernando Garcia"
+                >4</a
+              ></sup
+            >
+          </li>
+          <li>
+            <a href="https://arxiv.org/abs/2210.03629">Original ReAct paper</a
+            ><sup class="author-credit"
+              ><a href="#author-1" aria-label="Jhony Prada">1</a></sup
+            >
+          </li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="video">
+        <h2 id="video">Solution video</h2>
+        <p>
+          The video explains the email triage problem and shows how our solution
+          routes a complaint from the shared inbox.<sup class="author-credit"
+            ><a href="#author-2" aria-label="Mathias Achermann">2</a></sup
+          >
+        </p>
+        <p>Coming soon.</p>
+      </section>
+
+      <section aria-labelledby="findings">
+        <h2 id="findings">Findings</h2>
+        <p>
+          We evaluated the solution in three test runs covering different
+          complaint categories.<sup class="author-credit"
+            ><a href="#author-1" aria-label="Jhony Prada">1</a>,<a
+              href="#author-3"
+              aria-label="Jannik Siller"
+              >3</a
+            ></sup
+          >
+        </p>
+        <p>Coming soon.</p>
         <p>
           <a
-            href="https://github.com/summonr/agentic-customer-complaint-handling"
-            >View the MVP repository on GitHub</a
+            href="MVP_Evaluation_Framework_revised.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            >MVP evaluation framework (PDF)</a
+          ><sup class="author-credit"
+            ><a href="#author-4" aria-label="Fernando Garcia">4</a></sup
           >
         </p>
       </section>

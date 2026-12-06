@@ -27,7 +27,7 @@ Stop the stack with `docker compose down`. If startup fails, check `docker compo
 
 ### Batch admin
 
-Open the [Mail simulator](http://localhost:8501) with the stack running.
+Open the [Pilot simulator](http://localhost:8501) with the stack running.
 
 1. Choose **Config batch**. Set the interval between sends, the email count for each expected mailbox, and the percentage with attachments. For a first run, try two Technical Support emails at 50% and zero for the other mailboxes. One email will have a sensor log.
 2. Click **Apply**, then **Start**. Watch each email move from Central through Qwen to its actual destination. If Qwen inspects a sensor log, the diagram shows the request to TSPulse and the result returning to Qwen.
