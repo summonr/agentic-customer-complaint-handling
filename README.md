@@ -54,15 +54,15 @@ Before opening a pull request, run `docker compose exec app pytest -q` with the 
 
 ### Run the routing evaluation
 
-With the stack running, check whether Qwen chooses Billing for a duplicate-charge inquiry.
+With the stack running, evaluate Qwen's routing accuracy on a labeled test set.
 
 ```bash
 docker compose exec app python -m evals.evals
 ```
 
-The [evaluation runner](src/evals/evals.py) reads [data.json](src/evals/data.json). To add an email, copy the example object into the array, edit its subject and body under `inputs`, and set `expectations.team` to `billing`, `orders`, `technical`, or `review`. Qwen sees only the inputs. The command prints how many emails passed (predicted mailbox matched) and failed (mailboxes differed). Click the final **Open in your browser** link to inspect each prediction in MLflow.
+The [evaluation runner](src/evals/evals.py) reads [data.json](src/evals/data.json) which contains 31 labeled test emails. It predicts each one, compares with the expected team, and logs results to MLflow under **email-triage-routing**. The output shows overall accuracy and per-team breakdown. Click the **Inspect predictions** link to review each prediction side-by-side with ground truth in MLflow.
 
-To measure routing accuracy on the labelled complaints in [complaints.jsonl](src/verification/complaints.jsonl), run `docker compose exec app python -m verification.routing_verification`. The result is logged to MLflow under **email-triage-routing**.
+To add an email to the test set, edit [data.json](src/evals/data.json) and add an object with `inputs` (subject and body) and `expectations` (expected team). Qwen sees only the inputs.
 
 ## How it works
 
