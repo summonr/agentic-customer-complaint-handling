@@ -11,3 +11,4 @@ class TriageState(TypedDict, total=False):
     observation: str
     team: str
     forwarded_id: str
+    attachment_handled: bool

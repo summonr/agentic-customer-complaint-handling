@@ -19,7 +19,12 @@ def decide(state: TriageState) -> TriageState:
 
 def inspect_attachment(state: TriageState) -> TriageState:
     observation = tools.inspect_attachment(state["message_id"], state["attachment"])
-    return {"observation": observation}
+    # Determine success based on actual parsing result
+    attachment_handled = "No readable time series" not in observation and "failed" not in observation.lower()
+    return {
+        "observation": observation,
+        "attachment_handled": attachment_handled
+    }
 
 
 def forward(state: TriageState) -> TriageState:
@@ -31,4 +36,10 @@ def forward(state: TriageState) -> TriageState:
             "Routing reason": state["routing_reason"],
         },
     )
-    return {"team": team, "forwarded_id": forwarded_id}
+
+    result = {"team": team, "forwarded_id": forwarded_id}
+    # Pass through attachment_handled if it was determined during inspection
+    if "attachment_handled" in state:
+        result["attachment_handled"] = state["attachment_handled"]
+
+    return result
