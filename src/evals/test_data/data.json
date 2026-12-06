@@ -277,5 +277,49 @@
     "expectations": {
       "team": "review"
     }
+  },
+  {
+    "inputs": {
+      "subject": "Temperature sensor anomaly",
+      "body": "Device readings show abnormal temperature pattern. Attached sensor log for analysis.",
+      "attachment": "valid_sensor.csv"
+    },
+    "expectations": {
+      "team": "technical",
+      "attachment_handled": true
+    }
+  },
+  {
+    "inputs": {
+      "subject": "Device metrics data with performance issue",
+      "body": "System showing irregular behavior. See attached JSON data export.",
+      "attachment": "valid_data.json"
+    },
+    "expectations": {
+      "team": "technical",
+      "attachment_handled": true
+    }
+  },
+  {
+    "inputs": {
+      "subject": "Device monitoring data invalid",
+      "body": "Need to analyze device data but file may be corrupted. Attached for review.",
+      "attachment": "corrupted_data.csv"
+    },
+    "expectations": {
+      "team": "technical",
+      "attachment_handled": false
+    }
+  },
+  {
+    "inputs": {
+      "subject": "Empty sensor log file",
+      "body": "Trying to send sensor data but file appears empty. Please help diagnose.",
+      "attachment": "empty_file.csv"
+    },
+    "expectations": {
+      "team": "technical",
+      "attachment_handled": false
+    }
   }
 ]
