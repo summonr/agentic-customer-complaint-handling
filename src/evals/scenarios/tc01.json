@@ -1,0 +1,40 @@
+[
+  {
+    "id": "duplicate-charge",
+    "subject": "Charged twice",
+    "body": "My card was charged twice for one heart monitor. Please refund the duplicate charge.",
+    "expected": {
+      "mailbox": "billing",
+      "summary_terms": [
+        "duplicate",
+        "twice",
+        "double"
+      ]
+    }
+  },
+  {
+    "id": "parcel-marked-delivered-but-never-arrived",
+    "subject": "Parcel marked delivered but never arrived",
+    "body": "Tracking says the heart monitor was delivered yesterday, but nobody here received the parcel.",
+    "expected": {
+      "mailbox": "orders",
+      "summary_terms": [
+        "deliver",
+        "parcel",
+        "package"
+      ]
+    }
+  },
+  {
+    "id": "app-crashes-when-i-open-settings",
+    "subject": "App crashes when I open settings",
+    "body": "Since the update, the heart-monitor app closes whenever I open Settings. Reinstalling didn't help.",
+    "expected": {
+      "mailbox": "technical",
+      "summary_terms": [
+        "crash",
+        "settings"
+      ]
+    }
+  }
+]

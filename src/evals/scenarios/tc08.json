@@ -1,0 +1,34 @@
+[
+  {
+    "id": "missing-parcel-with-reference",
+    "subject": "Heart monitor parcel never arrived",
+    "body": "My heart monitor never arrived. The order confirmation with the delivery reference is attached.",
+    "attachment": {
+      "filename": "order_confirmation.txt",
+      "text": "Order EVAL-08\nItem: heart monitor\nQuantity: 1\n"
+    },
+    "expected": {
+      "mailbox": "orders"
+    }
+  },
+  {
+    "id": "duplicate-charge-without-attachment",
+    "subject": "Duplicate heart monitor payment",
+    "body": "I paid for one heart monitor, but my card shows two identical charges. Please refund one.",
+    "expected": {
+      "mailbox": "billing"
+    }
+  },
+  {
+    "id": "sensor-log-survives-forwarding",
+    "subject": "Heart monitor readings jump unexpectedly",
+    "body": "The heart monitor displayed a sudden jump in a bench test. Please investigate the attached heart-rate log.",
+    "expected": {
+      "mailbox": "technical"
+    },
+    "attachment": {
+      "filename": "heart_rate_sample.csv",
+      "path": "sample_emails/heart_rate_sample.csv"
+    }
+  }
+]

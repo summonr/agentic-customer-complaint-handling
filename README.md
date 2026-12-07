@@ -21,7 +21,7 @@ The agent picks up email from the Central inbox, asks a local model which team s
    docker compose exec app python -m utilities.send_email --sample
    ```
 
-   The command prints the inbox it was routed to. Open [Central](http://localhost:8025) to see the original and the team inbox listed under How it works to see the forwarded copy. To try an email with an attachment, use `--sample attachment`. To see the run trace, open [MLflow](http://localhost:5000) and select **email-triage-starter → Traces**.
+   The command prints the inbox it was routed to. Open [Central](http://localhost:8025) to see the original and the team inbox listed under How it works to see the forwarded copy. To try an email with an attachment, use `--sample attachment`. To see the run trace, open [MLflow](http://127.0.0.1:5000) and select **email-triage-starter → Traces**.
 
 Stop the stack with `docker compose down`. If startup fails, check `docker compose logs model-init tspulse app`.
 
@@ -47,22 +47,32 @@ Start the stack using Quick start. Open the repo in your editor and run the samp
    docker compose exec app python -m utilities.send_email --sample
    ```
 
-3. **Look at what happened.** Check the forwarded email in the inbox the sample command printed. For the message ID example, run `docker compose logs --tail=30 app` and look for the new line. To inspect the workflow steps, open the latest `mail_triage` trace in [MLflow](http://localhost:5000) under **email-triage-starter → Traces**.
+3. **Look at what happened.** Check the forwarded email in the inbox the sample command printed. For the message ID example, run `docker compose logs --tail=30 app` and look for the new line. To inspect the workflow steps, open the latest `mail_triage` trace in [MLflow](http://127.0.0.1:5000) under **email-triage-starter → Traces**.
 4. **Steer the next edit.** Give your coding assistant the result you saw and what you expected. For example, “The mail arrived, but I only see the ‘Routed’ line in the worker log. Find where the worker detects the message and show me what it logs there.” Then send another sample to check the next change.
 
 Before opening a pull request, run `docker compose exec app pytest -q` with the stack running.
 
-### Run the routing evaluation
+### Run the evaluations
 
-With the stack running, evaluate Qwen's routing accuracy on a labeled test set.
+With the Compose stack and worker running, run all eight framework scenarios
+or select a single scenario.
 
 ```bash
-docker compose exec app python -m evals.evals
+docker compose exec app python -m evals.evals --revision "$(git rev-parse HEAD)"
+docker compose exec app python -m evals.evals --tc TC03
 ```
 
-The [evaluation runner](src/evals/evals.py) reads [data.json](src/evals/data.json) which contains 31 labeled test emails. It predicts each one, compares with the expected team, and logs results to MLflow under **email-triage-routing**. The output shows overall accuracy and per-team breakdown. Click the **Inspect predictions** link to review each prediction side-by-side with ground truth in MLflow.
-
-To add an email to the test set, edit [data.json](src/evals/data.json) and add an object with `inputs` (subject and body) and `expectations` (expected team). Qwen sees only the inputs.
+Each [scenario module](src/evals/scenarios) defines its checks. Its matching
+JSON file holds the inputs and expected outcomes. For example, add another
+object with a unique `id` to [tc01.json](src/evals/scenarios/tc01.json) to
+test another standard complaint. The runner repeats each JSON case three times
+and sends real messages through the local Mailpit stack. MLflow shows one
+experiment per TC and one run per case repetition. Filter by the printed
+`batch_id` and `case_id` to find the runs. Each run records a
+pass/fail result, individual checks, and the delivered message reference when
+available. Timing measures observed arrival to delivery in the local stack.
+Each TC has three distinct synthetic cases. With three repetitions per case,
+a single TC sends nine emails and the full suite sends 72.
 
 ## How it works
 
@@ -106,7 +116,7 @@ Compose builds the Python environment and starts the agent, Mailpit, Ollama, and
 
 A trace shows the steps the agent took on one complaint, how long each step took, and where an error occurred. Send a sample, then open **email-triage-starter → Traces** and expand a `mail_triage` run to see `decide`, any `inspect_attachment` call, and `forward`.
 
-[Local MLflow UI](http://localhost:5000) · [MLflow tracing docs](https://mlflow.org/docs/latest/genai/tracing/)
+[Local MLflow UI](http://127.0.0.1:5000) · [MLflow tracing docs](https://mlflow.org/docs/latest/genai/tracing/)
 
 ### TSPulse attachment analysis
 

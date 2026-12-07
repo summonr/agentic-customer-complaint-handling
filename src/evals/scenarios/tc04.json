@@ -1,0 +1,50 @@
+[
+  {
+    "id": "steady-heart-rate",
+    "subject": "Heart monitor display freezes during a session",
+    "body": "The heart monitor display freezes during a session, even though the attached heart-rate readings look steady.",
+    "attachment": {
+      "filename": "steady_heart_rate.csv",
+      "path": "src/evals/test_data/steady_heart_rate.csv"
+    },
+    "expected": {
+      "mailbox": "technical",
+      "issue_terms": [
+        "freez",
+        "frozen",
+        "unrespons"
+      ]
+    }
+  },
+  {
+    "id": "steady-log-sync-stalled",
+    "subject": "Heart-monitor app stopped syncing",
+    "body": "The companion app stopped syncing after my session. The exported heart-rate readings look steady. Can you investigate the sync problem?",
+    "expected": {
+      "mailbox": "technical",
+      "issue_terms": [
+        "sync"
+      ]
+    },
+    "attachment": {
+      "filename": "steady_heart_rate.csv",
+      "path": "src/evals/test_data/steady_heart_rate.csv"
+    }
+  },
+  {
+    "id": "steady-log-export-fails",
+    "subject": "Heart-monitor app fails to export the report",
+    "body": "I saved the raw heart-rate log, but the app fails every time I export the session report. The readings in the raw log look steady.",
+    "expected": {
+      "mailbox": "technical",
+      "issue_terms": [
+        "export",
+        "report"
+      ]
+    },
+    "attachment": {
+      "filename": "steady_heart_rate.csv",
+      "path": "src/evals/test_data/steady_heart_rate.csv"
+    }
+  }
+]
