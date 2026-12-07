@@ -1,0 +1,50 @@
+[
+  {
+    "id": "heart-rate-spike",
+    "subject": "Heart-rate monitor readings jump during test",
+    "body": "The heart monitor displayed a sudden jump near the end of a test session. I attached the heart-rate log so you can check the device.",
+    "attachment": {
+      "filename": "heart_rate_sample.csv",
+      "path": "sample_emails/heart_rate_sample.csv"
+    },
+    "expected": {
+      "mailbox": "technical",
+      "anomaly_sample_range": [
+        1600,
+        1631
+      ]
+    }
+  },
+  {
+    "id": "heart-rate-drop",
+    "subject": "Heart monitor readings suddenly drop",
+    "body": "The monitor displayed a sudden drop during a bench test. I attached the heart-rate log so you can investigate the device.",
+    "expected": {
+      "mailbox": "technical",
+      "anomaly_sample_range": [
+        900,
+        931
+      ]
+    },
+    "attachment": {
+      "filename": "heart_rate_drop.csv",
+      "path": "src/evals/test_data/heart_rate_drop.csv"
+    }
+  },
+  {
+    "id": "heart-rate-shift",
+    "subject": "Heart monitor readings shift and stay high",
+    "body": "During a bench test the monitor jumped to a higher reading and stayed there. The exported heart-rate log is attached.",
+    "expected": {
+      "mailbox": "technical",
+      "anomaly_sample_range": [
+        1250,
+        2048
+      ]
+    },
+    "attachment": {
+      "filename": "heart_rate_shift.csv",
+      "path": "src/evals/test_data/heart_rate_shift.csv"
+    }
+  }
+]

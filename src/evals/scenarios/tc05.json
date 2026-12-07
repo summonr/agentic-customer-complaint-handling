@@ -1,0 +1,52 @@
+[
+  {
+    "id": "unreadable-sensor-log",
+    "subject": "Heart monitor stops showing readings",
+    "body": "The heart monitor stops displaying my pulse. The attached heart-rate export won't open.",
+    "attachment": {
+      "filename": "unreadable_heart_rate.csv",
+      "text": "invalid,header\nnot,numeric\n"
+    },
+    "expected": {
+      "mailbox": "technical",
+      "limitation_terms": [
+        "no readable",
+        "unreadable",
+        "could not",
+        "couldn't",
+        "invalid"
+      ]
+    }
+  },
+  {
+    "id": "short-heart-rate-csv",
+    "subject": "Heart monitor stops recording after three readings",
+    "body": "My heart monitor stopped recording partway through a session. The attached CSV only contains three heart-rate readings.",
+    "expected": {
+      "mailbox": "technical",
+      "limitation_terms": [
+        "scoring skipped",
+        "too short",
+        "1536",
+        "1,536",
+        "insufficient"
+      ]
+    },
+    "attachment": {
+      "filename": "short_heart_rate.csv",
+      "path": "src/evals/test_data/valid_sensor.csv"
+    }
+  },
+  {
+    "id": "irrelevant-order-confirmation",
+    "subject": "Heart monitor display stays blank",
+    "body": "The heart monitor display stays blank after I power it on. I attached my order confirmation as proof of purchase.",
+    "expected": {
+      "mailbox": "technical"
+    },
+    "attachment": {
+      "filename": "order_confirmation.txt",
+      "text": "Order EVAL-08\nItem: heart monitor\nQuantity: 1\n"
+    }
+  }
+]

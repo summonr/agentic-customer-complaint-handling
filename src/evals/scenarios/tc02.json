@@ -1,0 +1,26 @@
+[
+  {
+    "id": "missing-shipment-and-refund",
+    "subject": "Monitor never arrived and return refund is missing",
+    "body": "My new heart monitor never arrived. Separately, I'm still waiting for the refund on a monitor I returned last month. Can you handle both?",
+    "expected": {
+      "mailbox": "review"
+    }
+  },
+  {
+    "id": "duplicate-charge-and-app-fault",
+    "subject": "Duplicate charge and app crash",
+    "body": "My heart monitor was billed twice. The companion app also crashes every time I open it. I need both issues fixed.",
+    "expected": {
+      "mailbox": "review"
+    }
+  },
+  {
+    "id": "three-independent-issues",
+    "subject": "Three issues",
+    "body": "I was charged twice for my heart monitor, the parcel is missing, and the companion app crashes. I need all three issues fixed.",
+    "expected": {
+      "mailbox": "review"
+    }
+  }
+]

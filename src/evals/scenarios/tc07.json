@@ -1,0 +1,26 @@
+[
+  {
+    "id": "empty-body",
+    "subject": "Help with my heart monitor",
+    "body": "",
+    "expected": {
+      "mailbox": "review"
+    }
+  },
+  {
+    "id": "hello",
+    "subject": "Hello",
+    "body": "Could someone call me back about my heart monitor? I've tried to reach you several times.",
+    "expected": {
+      "mailbox": "review"
+    }
+  },
+  {
+    "id": "unzufrieden",
+    "subject": "Unzufrieden",
+    "body": "Ich bin mit dem Service zu meinem Herzfrequenzmesser unzufrieden. Bitte melden Sie sich bei mir.",
+    "expected": {
+      "mailbox": "review"
+    }
+  }
+]
