@@ -534,6 +534,7 @@
               <th scope="col">Scenario</th>
               <th scope="col">Original baseline</th>
               <th scope="col">With few-shot prompting</th>
+              <th scope="col">Attachment-aware prompt</th>
             </tr>
           </thead>
           <tbody>
@@ -541,19 +542,23 @@
               <th scope="row">TC01 · Standard routing</th>
               <td>9/9</td>
               <td>6/9</td>
+              <td>6/9</td>
             </tr>
             <tr>
               <th scope="row">TC02 · Ambiguous complaints</th>
               <td>0/9</td>
               <td>6/9</td>
+              <td>9/9</td>
             </tr>
             <tr>
               <th scope="row">TC03 · Anomalous sensor logs</th>
               <td>6/9</td>
               <td>3/9</td>
+              <td>3/9</td>
             </tr>
             <tr>
               <th scope="row">TC04 · Steady sensor logs</th>
+              <td>0/9</td>
               <td>0/9</td>
               <td>0/9</td>
             </tr>
@@ -561,21 +566,25 @@
               <th scope="row">TC05 · Unusable or irrelevant attachments</th>
               <td>3/9</td>
               <td>3/9</td>
+              <td>0/9</td>
             </tr>
             <tr>
               <th scope="row">TC06 · Sensitive requests</th>
               <td>0/9</td>
               <td>3/9</td>
+              <td>9/9</td>
             </tr>
             <tr>
               <th scope="row">TC07 · Incomplete complaints</th>
               <td>0/9</td>
+              <td>9/9</td>
               <td>9/9</td>
             </tr>
             <tr>
               <th scope="row">TC08 · End-to-end forwarding</th>
               <td>6/9</td>
               <td>6/9</td>
+              <td>9/9</td>
             </tr>
           </tbody>
           <tfoot>
@@ -583,6 +592,7 @@
               <th scope="row">Overall</th>
               <td>24/72 (33%)</td>
               <td>36/72 (50%)</td>
+              <td>45/72 (62.5%)</td>
             </tr>
           </tfoot>
         </table>

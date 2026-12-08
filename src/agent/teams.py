@@ -2,12 +2,12 @@
 
 # The classifier prompt uses these descriptions word for word.
 TEAMS = {
-    "billing": "the customer wants money back or disputes an amount. Double charges, wrong invoices, "
-    "missing refunds or credits, unexpected fees, charges after cancelling.",
-    "orders": "physical orders and deliveries. Late, missing, wrong or damaged items, tracking, "
-    "delivery address, returns.",
-    "technical": "a software product or device does not work. Bugs, crashes, login, error messages, "
-    "connectivity, feature requests.",
+    "billing": "ONLY payment and account issues: invoices, charges, refunds, credits, disputes, "
+    "double-charging, unexpected fees, cancellation charges. EXCLUDE delivery, bugs, features.",
+    "orders": "ONLY physical item and shipment problems: late/missing/damaged items, wrong items shipped, "
+    "tracking, delivery address changes, returns/exchanges, receiving delivery. EXCLUDE billing disputes and app bugs.",
+    "technical": "ONLY product or device problems: app crashes, bugs, broken features, login failures, "
+    "error messages, connectivity issues, performance. EXCLUDE billing and shipping problems.",
 }
 
 # Complaints the classifier can't place go to Manual Review.
