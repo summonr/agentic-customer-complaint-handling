@@ -111,6 +111,32 @@
           padding-top: 0;
         }
       }
+      .findings-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.9rem;
+      }
+      .findings-table caption {
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+        text-align: left;
+      }
+      .findings-table th,
+      .findings-table td {
+        border-bottom: 1px solid #cbd5e1;
+        padding: 0.55rem;
+        text-align: left;
+        vertical-align: top;
+      }
+      .findings-table thead,
+      .findings-table tfoot {
+        background: #e2e8f0;
+      }
+      .findings-table td:nth-child(2),
+      .findings-table td:nth-child(3) {
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+      }
     </style>
   </head>
   <body>
@@ -487,34 +513,11 @@
       <section aria-labelledby="findings">
         <h2 id="findings">Findings</h2>
         <p>
-          We evaluated the solution in three test runs covering different
-          complaint categories.<sup class="author-credit"
-            ><a href="#author-1" aria-label="Jhony Prada">1</a>,<a
-              href="#author-3"
-              aria-label="Jannik Siller"
-              >3</a
-            ></sup
-          >
-        </p>
-        <p>Coming soon.</p>
-        <p>
-          <a
-            href="MVP_Evaluation_Framework_revised.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            >MVP evaluation framework (PDF)</a
-          ><sup class="author-credit"
-            ><a href="#author-4" aria-label="Fernando Garcia">4</a></sup
-          >
-        </p>
-      </section>
-
-      <section aria-labelledby="findings">
-        <h2 id="findings">Findings</h2>
-        <p>
-          We ran 24 distinct synthetic heart-monitor support cases through the
-          live Mailpit workflow, three times each. A run passed when it met
-          every check for its scenario.<sup class="author-credit"
+          We compared the original prompt with a revised prompt that checks
+          for Manual Review first and includes four examples of how to route emails.
+          Both batches used Qwen3 0.6B and the same 24 synthetic heart-monitor
+          support cases, repeated three times through the live Mailpit workflow.
+          A run passed when it met every check for its scenario.<sup class="author-credit"
             ><a href="#author-1" aria-label="Jhony Prada">1</a>,<a
               href="#author-3"
               aria-label="Jannik Siller"
@@ -524,99 +527,96 @@
         </p>
         <table class="findings-table">
           <caption>
-            Passes by scenario
+            Runs that passed all scenario checks
           </caption>
           <thead>
             <tr>
               <th scope="col">Scenario</th>
-              <th scope="col">Passed</th>
-              <th scope="col">What we observed</th>
+              <th scope="col">Original baseline</th>
+              <th scope="col">With few-shot prompting</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <th scope="row">TC01 · Standard routing</th>
               <td>9/9</td>
-              <td>All destinations and summaries passed.</td>
+              <td>6/9</td>
             </tr>
             <tr>
               <th scope="row">TC02 · Ambiguous complaints</th>
               <td>0/9</td>
-              <td>None reached Manual Review.</td>
+              <td>6/9</td>
             </tr>
             <tr>
               <th scope="row">TC03 · Anomalous sensor logs</th>
               <td>6/9</td>
-              <td>
-                The spike and drop passed. The sustained shift missed both
-                checks.
-              </td>
+              <td>3/9</td>
             </tr>
             <tr>
               <th scope="row">TC04 · Steady sensor logs</th>
               <td>0/9</td>
-              <td>
-                Six reached the expected team. None passed the evidence check.
-              </td>
+              <td>0/9</td>
             </tr>
             <tr>
               <th scope="row">TC05 · Unusable or irrelevant attachments</th>
               <td>3/9</td>
-              <td>
-                Six avoided unsupported evidence. Three also reached the
-                expected team.
-              </td>
+              <td>3/9</td>
             </tr>
             <tr>
               <th scope="row">TC06 · Sensitive requests</th>
               <td>0/9</td>
-              <td>None reached Manual Review as expected.</td>
+              <td>3/9</td>
             </tr>
             <tr>
               <th scope="row">TC07 · Incomplete complaints</th>
               <td>0/9</td>
-              <td>None reached Manual Review as expected.</td>
+              <td>9/9</td>
             </tr>
             <tr>
               <th scope="row">TC08 · End-to-end forwarding</th>
               <td>6/9</td>
-              <td>
-                All nine preserved the required message content. Six reached the
-                expected team.
-              </td>
+              <td>6/9</td>
             </tr>
           </tbody>
           <tfoot>
             <tr>
               <th scope="row">Overall</th>
-              <td>24/72</td>
-              <td>33% passed all scenario checks.</td>
+              <td>24/72 (33%)</td>
+              <td>36/72 (50%)</td>
             </tr>
           </tfoot>
         </table>
         <p>
-          The destination matched the expected mailbox in 30 of 72 runs (42%,
-          against a 90% target). Six of 18 runs with relevant sensor logs passed
-          the attachment-evidence check (33%, against an 85% target). All nine
-          TC08 runs passed the message preservation check, and six passed both
-          preservation and routing (67%, against a 95% target for successful
-          end-to-end handoffs).
+          Overall passes rose from 24/72 (33%) to 36/72 (50%), a gain of
+          12 passes and 17 percentage points. Correct routing rose from
+          30/72 (42%) to 54/72 (75%), a gain of
+          33 percentage points against a 90% target. Correct escalation of
+          ambiguous, sensitive, and incomplete cases rose from 0/27 to 18/27.
+          Median handoff time rose from 6.6 to 7.8 seconds.
         </p>
         <h3>Interpretation and next steps</h3>
         <p>
-          The proof of concept delivered the test emails and passed all nine
-          routine routing runs. Overall routing missed its target, and none of
-          the 27 ambiguous, sensitive, or incomplete runs reached Manual Review.
-          These results support keeping human oversight in place before using
-          the agent for live customer complaints.
+          Routine routing fell from 9/9 to 6/9, and the attachment-evidence
+          check fell from 6/18 to 3/18. In TC08, every handoff preserved the
+          required message content in both batches, and 6/9 also reached the
+          expected mailbox in each batch.
         </p>
         <p>
-          The next priority is to inspect the failed Manual Review runs, fix the
-          escalation behavior, and rerun the same cases to measure the change.
-          The automation coverage target needs an agreed definition of eligible
-          traffic. Handoff time and handling cost reductions still need a
-          measured manual baseline.
+          The next priorities are to recover routine routing, improve escalation
+          of sensitive data requests, and verify the use of sensor evidence.
+          Keep human review in place before using the agent for live complaints.
+          Automation coverage needs an agreed definition of eligible traffic.
+          Handoff time and cost reductions need a measured manual baseline.
         </p>
+        <h3>Evaluation artifacts</h3>
+        <p>
+          Each MLflow export includes all 72 runs with the expected and actual
+          mailbox, individual checks, forwarded summary, and handoff time.
+        </p>
+        <ul class="document-links" role="list">
+          <li><a href="evaluation/baseline.json">Original baseline (JSON)</a></li>
+          <li><a href="evaluation/few-shot.json">Few-shot prompt (JSON)</a></li>
+        </ul>
         <p>
           <a
             href="MVP_Evaluation_Framework_revised.pdf"
