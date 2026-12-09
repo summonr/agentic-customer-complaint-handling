@@ -1,6 +1,6 @@
-# Customer Complaint Email Triage
+# Triagent
 
-The agent picks up email from the Central inbox, asks a local model which team should handle it, and forwards it to that team's inbox. Complaints the model can't place go to Manual Review.
+Triagent is a local AI agent for customer complaint emails. It reads messages from the Central inbox, chooses a team, and forwards the email with a summary. Complaints that need a person to decide go to Manual Review.
 
 ## Quick start
 
@@ -73,6 +73,12 @@ pass/fail result, individual checks, and the delivered message reference when
 available. Timing measures observed arrival to delivery in the local stack.
 Each TC has three distinct synthetic cases. With three repetitions per case,
 a single TC sends nine emails and the full suite sends 72.
+
+The [MVP evaluation framework](docs/MVP_Evaluation_Framework_revised.pdf)
+provided the initial scenarios and KPI targets. The expanded suite uses the
+same 24 cases to compare prompt versions. The [Findings](docs/index.html#findings)
+show the original baseline, the few-shot revision, and the attachment-aware
+revision.
 
 ## How it works
 
