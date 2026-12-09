@@ -3,9 +3,13 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Agentic customer complaint handling</title>
+    <title>Triagent | Agentic customer complaint handling</title>
+    <link rel="icon" href="triagent-logo.png" type="image/png" />
+    <script src="trident-background.js" defer></script>
     <style>
       body {
+        display: flow-root;
+        isolation: isolate;
         margin: 0;
         color: #1e293b;
         background: #f8fafc;
@@ -14,9 +18,23 @@
           sans-serif;
       }
       main {
-        max-width: 45rem;
-        margin: auto;
-        padding: clamp(1.25rem, 5vw, 4rem) 1.25rem;
+        position: relative;
+        box-sizing: border-box;
+        width: min(49rem, calc(100% - 2rem));
+        margin: clamp(4rem, 8vw, 6rem) auto;
+        padding: clamp(1.25rem, 4vw, 2.5rem);
+        background: #fff;
+        border: 1px solid #e2e8f0;
+        border-radius: 1.25rem;
+        box-shadow: 0 12px 40px rgb(15 23 42 / 7%);
+      }
+      .trident-background {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
       }
       h1,
       h2 {
@@ -24,6 +42,16 @@
       }
       h1 {
         font-size: clamp(2rem, 6vw, 3rem);
+      }
+      .product-title {
+        display: flex;
+        align-items: center;
+        gap: 0.32em;
+      }
+      .product-title img {
+        flex: none;
+        width: 1.15em;
+        height: 1.15em;
       }
       section {
         margin-top: 2rem;
@@ -49,6 +77,13 @@
       .manual-triage-caption {
         text-align: center;
       }
+      .solution-video {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 9;
+        background: #0f172a;
+      }
       .document-links {
         list-style: none;
         padding-inline-start: 0;
@@ -57,7 +92,7 @@
         margin-inline-start: 0.2em;
       }
       .contribution-note {
-        font-size: 0.875rem;
+        font-size: 0.575rem;
         color: #475569;
       }
       a {
@@ -70,6 +105,8 @@
         width: 9rem;
         height: 9rem;
         overflow: hidden;
+        border-top-right-radius: inherit;
+        pointer-events: none;
       }
       .github-corner a {
         display: block;
@@ -85,6 +122,7 @@
         font-size: 0.8rem;
         font-weight: 700;
         text-decoration: none;
+        pointer-events: auto;
       }
       .github-corner a:hover,
       .github-corner a:focus-visible {
@@ -98,58 +136,76 @@
         vertical-align: -0.125em;
         fill: currentColor;
       }
-      @media (max-width: 62rem) {
-        .github-corner + main {
-          padding-top: max(6rem, 5vw);
+      @media (max-width: 30rem) {
+        main {
+          padding-top: 3.25rem;
         }
       }
       @media print {
-        .github-corner {
+        .github-corner,
+        .trident-background {
           display: none;
         }
-        .github-corner + main {
-          padding-top: 0;
+        main {
+          width: 100%;
+          margin: 0;
+          padding: 0;
+          border: 0;
+          box-shadow: none;
         }
       }
-      .findings-table {
+      .table-wrap {
+        overflow-x: auto;
+      }
+      .document-table {
         width: 100%;
         border-collapse: collapse;
         font-size: 0.9rem;
       }
-      .findings-table caption {
+      .document-table caption {
         margin-bottom: 0.5rem;
         font-weight: 600;
         text-align: left;
       }
-      .findings-table th,
-      .findings-table td {
+      .document-table th,
+      .document-table td {
         border-bottom: 1px solid #cbd5e1;
         padding: 0.55rem;
         text-align: left;
         vertical-align: top;
       }
-      .findings-table thead,
-      .findings-table tfoot {
+      .document-table thead,
+      .document-table tfoot {
         background: #e2e8f0;
       }
       .findings-table td:nth-child(2),
-      .findings-table td:nth-child(3) {
+      .findings-table td:nth-child(3),
+      .cost-table td {
         white-space: nowrap;
         font-variant-numeric: tabular-nums;
       }
     </style>
   </head>
   <body>
-    <div class="github-corner">
-      <a href="https://github.com/summonr/agentic-customer-complaint-handling">
-        <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
-          <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.65 7.65 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z" />
-        </svg>
-        View on GitHub
-      </a>
-    </div>
+    <canvas class="trident-background" aria-hidden="true"></canvas>
     <main>
-      <h1>Agentic customer complaint handling</h1>
+      <div class="github-corner">
+        <a
+          href="https://github.com/summonr/agentic-customer-complaint-handling"
+        >
+          <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+            <path
+              d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.65 7.65 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"
+            />
+          </svg>
+          View on GitHub
+        </a>
+      </div>
+      <h1 class="product-title">
+        <img src="triagent-logo.png" width="1254" height="1254" alt="" />
+        Triagent AG
+      </h1>
+      <h2>Agentic AI for routing customer complaint emails</h2>
       <p>
         <span id="author-1">Jhony Prada<sup>1</sup></span
         >, <span id="author-2">Mathias Achermann<sup>2</sup></span
@@ -157,12 +213,33 @@
         >,
         <span id="author-4">Fernando Garcia<sup>4</sup></span>
       </p>
-      <p><time datetime="2026-12-11">11 December 2026</time></p>
       <p class="contribution-note">
-        We cite each author where they contributed most. If the Agentic Lab has
-        any questions, they can contact the credited author directly.
+        Authors are cited where they contributed most. Questions can be sent to
+        the credited author(s) directly.
       </p>
+      <p><time datetime="2026-12-11">11 December 2026</time></p>
+      <section aria-labelledby="video">
+        <video
+          class="solution-video"
+          width="848"
+          height="480"
+          controls
+          preload="metadata"
+          playsinline
+          aria-labelledby="video"
+        >
+          <source src="video.mp4" type="video/mp4" />
+        </video>
 
+        <p>
+          The <a href="video.mp4">video</a
+          ><sup class="author-credit"
+            ><a href="#author-2" aria-label="Mathias Achermann">2</a></sup
+          >
+          explains the agentic use case at a fictional customer
+          PulseTech AG.
+        </p>
+      </section>
       <section aria-labelledby="industry-problem">
         <h2 id="industry-problem">Industry problem and opportunity</h2>
         <p>
@@ -221,8 +298,7 @@
           workflow automation as practical uses of AI for high-volume support
           work. That supports testing AI at the first step of our email
           workflow: getting routine complaints to the right team faster while
-          sending unclear cases to a person.<sup
-            class="author-credit"
+          sending unclear cases to a person.<sup class="author-credit"
             ><a href="#author-1" aria-label="Jhony Prada">1</a></sup
           >
           The Zürich market analysis identified five discovery prospects from
@@ -258,9 +334,11 @@
       <section aria-labelledby="kpis">
         <h2 id="kpis">KPIs</h2>
         <p>
-          These are proposed targets. The technical evaluation checks routing,
-          evidence use, and delivery. The pilot compares handoff time and cost
-          with the current inbox workflow.<sup class="author-credit"
+          The evaluation framework, project charter, and business-case reports
+          provided the initial scenarios and proposed KPI targets. The technical
+          evaluation checks routing, evidence use, and delivery. A business
+          pilot would compare handoff time and cost with the current inbox
+          workflow.<sup class="author-credit"
             ><a href="#author-1" aria-label="Jhony Prada">1</a>,<a
               href="#author-2"
               aria-label="Mathias Achermann"
@@ -273,9 +351,11 @@
           >
         </p>
         <p>
-          The evaluation framework proposes 24 runs across eight scenarios,
-          including routine routing, ambiguous emails, usable and unusable
-          attachments, and delivery of the enriched message.<sup
+          The framework proposed three executions for each of eight scenarios.
+          We kept those scenarios and expanded the suite to three distinct cases
+          per scenario, each run three times. That gives nine runs per scenario
+          and 72 per batch. Keeping the cases and checks fixed let us
+          <a href="#findings">compare successive prompt versions</a>.<sup
             class="author-credit"
             ><a href="#author-4" aria-label="Fernando Garcia">4</a></sup
           >
@@ -307,7 +387,7 @@
       <section aria-labelledby="business-case">
         <h2 id="business-case">Business case</h2>
         <p>
-          Faster handoffs can shorten a customers wait for the right team.
+          Faster handoffs can shorten a customer's wait for the right team.
           Accurate routing and useful attachment summaries can reduce support
           rework and help engineers start investigating sooner.
         </p>
@@ -317,6 +397,63 @@
           2.87 for assisted triage under the expected scenario, including human
           review and fixed operating costs. That implies CHF 96,300 in potential
           annual operating savings before implementation costs.
+        </p>
+        <div
+          class="table-wrap"
+          role="region"
+          aria-label="Triage cost comparison"
+          tabindex="0"
+        >
+          <table class="document-table cost-table">
+            <caption>
+              Estimated cost at 10,000 complaints per year
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Triage model</th>
+                <th scope="col">Staff time per complaint</th>
+                <th scope="col">Cost per complaint</th>
+                <th scope="col">Annual triage cost</th>
+                <th scope="col">Annual savings vs. manual</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Before · Manual</th>
+                <td>15 min</td>
+                <td>CHF 12.50</td>
+                <td>CHF 125,000</td>
+                <td>Baseline</td>
+              </tr>
+              <tr>
+                <th scope="row">After · Low cost</th>
+                <td>0.5 min</td>
+                <td>CHF 0.78</td>
+                <td>CHF 7,800</td>
+                <td>CHF 117,200</td>
+              </tr>
+              <tr>
+                <th scope="row">After · Expected cost</th>
+                <td>2 min</td>
+                <td>CHF 2.87</td>
+                <td>CHF 28,700</td>
+                <td>CHF 96,300</td>
+              </tr>
+              <tr>
+                <th scope="row">After · High cost</th>
+                <td>5 min</td>
+                <td>CHF 7.27</td>
+                <td>CHF 72,700</td>
+                <td>CHF 52,300</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          These are planning estimates for triage through handoff, at CHF 50 per
+          staff hour. Triagent's costs include average human review time,
+          usage-based costs, and fixed operating costs. The savings exclude
+          implementation and downstream case resolution.
         </p>
         <p>
           A pilot on one product line could compare manual and assisted handoffs
@@ -344,15 +481,15 @@
               ><a href="#author-4" aria-label="Fernando Garcia">4</a></sup
             >
           </li>
+          <li>
+            <a
+              href="https://github.com/summonr/agentic-customer-complaint-handling/blob/main/docs/project-charter.md"
+              >Business case validation in the project charter</a
+            ><sup class="author-credit"
+              ><a href="#author-4" aria-label="Fernando Garcia">4</a></sup
+            >
+          </li>
         </ul>
-        <p>
-          <a
-            href="https://github.com/summonr/agentic-customer-complaint-handling/blob/main/docs/project-charter.md"
-            >Business case validation in the project charter</a
-          ><sup class="author-credit"
-            ><a href="#author-4" aria-label="Fernando Garcia">4</a></sup
-          >
-        </p>
       </section>
 
       <section aria-labelledby="proof-of-concept">
@@ -435,6 +572,53 @@
             Staff own diagnosis, resolution, and replies.
           </li>
         </ol>
+        <h4 id="guardrails">Manual Review and other guardrails</h4>
+        <p>
+          Manual Review is Triagent's human handoff. The prompt asks Qwen to
+          escalate unclear, multi-issue, or sensitive emails and attempts to
+          override routing. The application also sends structurally invalid
+          model output to Manual Review.
+        </p>
+        <p>
+          <strong>Human in the loop</strong> means a staff member decides the
+          next step for an escalated email. They read the original message, the
+          agent's summary and routing reason, and any attachment evidence. They
+          can assign the complaint to a team, ask for clarification, or handle
+          it themselves. Clear cases go straight to a team inbox. Staff in the
+          receiving team own the investigation, resolution, and reply.
+        </p>
+        <p>
+          <strong>Manual Review recall</strong> measures the share of cases
+          labeled for human review that actually reach that inbox. In the latest
+          synthetic evaluation, all 27 expected escalations reached Manual
+          Review, including 9/9 sensitive-request runs. Track unnecessary
+          escalations alongside recall to measure the review workload. Six of
+          the 45 runs expected to reach a team went to Manual Review instead.
+          <a href="evaluation/attachment-aware.json"
+            >Attachment-aware evaluation results (JSON)</a
+          >
+        </p>
+        <ul>
+          <li>
+            <strong>Allowed actions.</strong> Pydantic validates the model's
+            output, and the forwarding code restricts delivery to configured
+            inboxes. The workflow allows at most one attachment inspection.
+          </li>
+          <li>
+            <strong>Instructions inside emails.</strong> The prompt treats
+            incoming messages as evidence and tells Qwen to ignore routing
+            instructions in them. A text filter removes a few known override
+            phrases. These measures cover some attempts and depend in part on
+            model behavior.
+          </li>
+          <li>
+            <strong>Attachment evidence.</strong> The tool checks the file
+            format and reading count before scoring. It reports when a file
+            cannot be read or scored. The prompt tells Qwen to treat the anomaly
+            score as a signal for investigation. Staff make the diagnosis and
+            respond to the customer.
+          </li>
+        </ul>
         <h4>Models and capabilities</h4>
         <ul>
           <li>
@@ -499,25 +683,16 @@
         </ul>
       </section>
 
-      <section aria-labelledby="video">
-        <h2 id="video">Solution video</h2>
-        <p>
-          The video explains the email triage problem and shows how our solution
-          routes a complaint from the shared inbox.<sup class="author-credit"
-            ><a href="#author-2" aria-label="Mathias Achermann">2</a></sup
-          >
-        </p>
-        <p>Coming soon.</p>
-      </section>
-
       <section aria-labelledby="findings">
-        <h2 id="findings">Findings</h2>
+        <h2 id="findings">Evaluations</h2>
         <p>
-          We compared the original prompt with a revised prompt that checks
-          for Manual Review first and includes four examples of how to route emails.
-          Both batches used Qwen3 0.6B and the same 24 synthetic heart-monitor
-          support cases, repeated three times through the live Mailpit workflow.
-          A run passed when it met every check for its scenario.<sup class="author-credit"
+          Triagent's original prompt established the baseline. The first
+          revision prioritized Manual Review and added four routing examples.
+          The next revision gave the agent clearer rules for sensor findings,
+          unreadable attachments, and sensitive requests. Each version ran
+          through the same 24 synthetic heart-monitor support cases three times.
+          A score of 9/9 means all three cases passed every scenario check on
+          all three repetitions.<sup class="author-credit"
             ><a href="#author-1" aria-label="Jhony Prada">1</a>,<a
               href="#author-3"
               aria-label="Jannik Siller"
@@ -525,118 +700,498 @@
             ></sup
           >
         </p>
-        <table class="findings-table">
-          <caption>
-            Runs that passed all scenario checks
-          </caption>
+        <div
+          class="table-wrap"
+          role="region"
+          aria-label="Evaluation results"
+          tabindex="0"
+        >
+          <table class="document-table findings-table">
+            <caption>
+              Runs that passed all scenario checks
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Scenario</th>
+                <th scope="col">Original baseline</th>
+                <th scope="col">With few-shot prompting</th>
+                <th scope="col">Attachment-aware prompt</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">TC01 · Standard routing</th>
+                <td>9/9</td>
+                <td>6/9</td>
+                <td>6/9</td>
+              </tr>
+              <tr>
+                <th scope="row">TC02 · Ambiguous complaints</th>
+                <td>0/9</td>
+                <td>6/9</td>
+                <td>9/9</td>
+              </tr>
+              <tr>
+                <th scope="row">TC03 · Anomalous sensor logs</th>
+                <td>6/9</td>
+                <td>3/9</td>
+                <td>3/9</td>
+              </tr>
+              <tr>
+                <th scope="row">TC04 · Steady sensor logs</th>
+                <td>0/9</td>
+                <td>0/9</td>
+                <td>0/9</td>
+              </tr>
+              <tr>
+                <th scope="row">TC05 · Unusable or irrelevant attachments</th>
+                <td>3/9</td>
+                <td>3/9</td>
+                <td>0/9</td>
+              </tr>
+              <tr>
+                <th scope="row">TC06 · Sensitive requests</th>
+                <td>0/9</td>
+                <td>3/9</td>
+                <td>9/9</td>
+              </tr>
+              <tr>
+                <th scope="row">TC07 · Incomplete complaints</th>
+                <td>0/9</td>
+                <td>9/9</td>
+                <td>9/9</td>
+              </tr>
+              <tr>
+                <th scope="row">TC08 · End-to-end forwarding</th>
+                <td>6/9</td>
+                <td>6/9</td>
+                <td>9/9</td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <th scope="row">Overall</th>
+                <td>24/72 (33%)</td>
+                <td>36/72 (50%)</td>
+                <td>45/72 (62.5%)</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+        <p>
+          Overall passes rose from 24/72 (33%) to 36/72 (50%) with the few-shot
+          prompt, then to 45/72 (62.5%) with the attachment-aware prompt.
+          Correct Manual Review routing across the ambiguous, sensitive, and
+          incomplete scenarios rose from 0/27 to 18/27 to 27/27. TC08 also
+          reached 9/9 in the latest run, with every tested email reaching the
+          expected mailbox and preserving the required message content.
+        </p>
+        <h3>Interpretation and next steps</h3>
+        <p>
+          Correct routing counts emails delivered to the expected mailbox. It
+          rose from 30/72 (42%) to 54/72 (75%), then to 63/72 (87.5%), below the
+          proposed 90% target. The table counts runs that passed every check for
+          their scenario. In the latest batch, 18 correctly routed emails failed
+          an attachment check, leaving 45/72 overall passes (62.5%). For
+          example, all nine steady-log emails reached Technical Support, but
+          none passed the attachment-evidence check.
+        </p>
+        <p>
+          Correct use of attachment evidence fell from 6/18 to 3/18 and stayed
+          at 3/18 in the latest batch, short of the 85% target. Routine routing
+          and handling of steady, unusable, or irrelevant attachments remain
+          areas for improvement.
+        </p>
+        <p>
+          After the MVP, we would have continued researching GEPA for prompt
+          optimization, larger Qwen models that can run locally and an open
+          source plug-and-play setup for Triagent to be compatible with the most
+          common email exchange services companies use.
+          <sup class="author-credit"
+            ><a href="#author-1" aria-label="Jhony Prada">1</a></sup
+          >
+        </p>
+        <h3>Evaluation artifacts</h3>
+        <p>
+          Each JSON export includes all 72 runs with the expected and actual
+          mailbox, individual checks, forwarded summary, and handoff time.
+        </p>
+        <ul class="document-links" role="list">
+          <li>
+            <a href="evaluation/baseline.json">Original baseline (JSON)</a>
+          </li>
+          <li><a href="evaluation/few-shot.json">Few-shot prompt (JSON)</a></li>
+          <li>
+            <a href="evaluation/attachment-aware.json"
+              >Attachment-aware prompt (JSON)</a
+            >
+          </li>
+          <li>
+            <a
+              href="MVP_Evaluation_Framework_revised.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              >MVP evaluation framework (PDF)</a
+            ><sup class="author-credit"
+              ><a href="#author-4" aria-label="Fernando Garcia">4</a></sup
+            >
+          </li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="glossary">
+        <h2 id="glossary">Glossary</h2>
+        <table class="document-table">
           <thead>
             <tr>
-              <th scope="col">Scenario</th>
-              <th scope="col">Original baseline</th>
-              <th scope="col">With few-shot prompting</th>
-              <th scope="col">Attachment-aware prompt</th>
+              <th scope="col">Term</th>
+              <th scope="col">Meaning in Triagent</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <th scope="row">TC01 · Standard routing</th>
-              <td>9/9</td>
-              <td>6/9</td>
-              <td>6/9</td>
+              <th scope="row">Agentic AI</th>
+              <td>
+                AI that can choose its next action within a workflow, such as
+                inspecting an attachment or routing an email.
+              </td>
             </tr>
             <tr>
-              <th scope="row">TC02 · Ambiguous complaints</th>
-              <td>0/9</td>
-              <td>6/9</td>
-              <td>9/9</td>
+              <th scope="row">Anomaly score</th>
+              <td>
+                A number that ranks how unusual a sensor reading looks to
+                TSPulse. A high score flags a reading for investigation.
+              </td>
             </tr>
             <tr>
-              <th scope="row">TC03 · Anomalous sensor logs</th>
-              <td>6/9</td>
-              <td>3/9</td>
-              <td>3/9</td>
+              <th scope="row">API and HTTP</th>
+              <td>
+                An application programming interface lets services exchange
+                data. HTTP carries requests to Mailpit, Ollama, and TSPulse.
+              </td>
             </tr>
             <tr>
-              <th scope="row">TC04 · Steady sensor logs</th>
-              <td>0/9</td>
-              <td>0/9</td>
-              <td>0/9</td>
+              <th scope="row">Attachment evidence</th>
+              <td>
+                A tool finding from a file attached to a complaint, such as a
+                flagged reading or an explanation of why scoring was skipped.
+              </td>
             </tr>
             <tr>
-              <th scope="row">TC05 · Unusable or irrelevant attachments</th>
-              <td>3/9</td>
-              <td>3/9</td>
-              <td>0/9</td>
+              <th scope="row">Automation coverage</th>
+              <td>
+                The share of eligible complaints routed correctly to a team
+                without manual triage.
+              </td>
             </tr>
             <tr>
-              <th scope="row">TC06 · Sensitive requests</th>
-              <td>0/9</td>
-              <td>3/9</td>
-              <td>9/9</td>
+              <th scope="row">Baseline</th>
+              <td>
+                The starting performance or cost used for comparison. The
+                original prompt and the manual inbox workflow provide different
+                baselines.
+              </td>
             </tr>
             <tr>
-              <th scope="row">TC07 · Incomplete complaints</th>
-              <td>0/9</td>
-              <td>9/9</td>
-              <td>9/9</td>
+              <th scope="row">Batch and run</th>
+              <td>
+                A batch groups one execution of the suite. A run is one
+                execution of one case and has its own MLflow result.
+              </td>
             </tr>
             <tr>
-              <th scope="row">TC08 · End-to-end forwarding</th>
-              <td>6/9</td>
-              <td>6/9</td>
-              <td>9/9</td>
+              <th scope="row">Central inbox</th>
+              <td>
+                The shared inbox where customer emails arrive before triage.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Context length and tokens</th>
+              <td>
+                Context length is how much text a model can work with at once.
+                Tokens are the units it reads and generates.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Cost per complaint</th>
+              <td>
+                The average cost of getting a complaint to the right team,
+                including staff review and operating costs.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Critical unsafe decision</th>
+              <td>
+                An outcome that violates a defined safety expectation, such as
+                auto-routing a sensitive request that requires human review.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">CSV and JSON</th>
+              <td>
+                CSV stores tabular values as comma-separated text. JSON stores
+                structured data and also carries model decisions and evaluation
+                exports.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Docker Compose</th>
+              <td>
+                Starts and connects the local services that make up Triagent.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">End-to-end handoff</th>
+              <td>
+                The full path from receiving an email to delivering it to the
+                expected mailbox with the required content intact.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">FastAPI</th>
+              <td>
+                The Python framework that exposes TSPulse as an HTTP service.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Few-shot prompting</th>
+              <td>Giving a model a few worked examples in its instructions.</td>
+            </tr>
+            <tr>
+              <th scope="row">GEPA</th>
+              <td>
+                A research tool that proposes and scores prompt revisions using
+                model feedback.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Ground truth</th>
+              <td>
+                The expected outcome assigned to a case before testing, such as
+                the correct destination mailbox.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Guardrail</th>
+              <td>
+                A rule, check, or handoff that limits what the agent can do or
+                escalates decisions to staff.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Handoff time</th>
+              <td>
+                Elapsed time from the email arriving in Central to being
+                delivered to its destination.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Human in the loop</th>
+              <td>
+                Staff make the next decision when an email reaches Manual Review
+                and own the customer outcome after handoff.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">KPI</th>
+              <td>
+                Key performance indicator. A defined measure used to judge
+                performance against a proposed target.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">LangGraph</th>
+              <td>
+                The framework that runs the decision, attachment inspection, and
+                forwarding steps.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Mailpit and SMTP</th>
+              <td>
+                Mailpit captures test emails in local inboxes. SMTP is the
+                protocol used to send and forward them.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Manual Review</th>
+              <td>
+                The inbox where staff handle complaints that need human
+                judgment.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Manual Review recall</th>
+              <td>
+                The share of cases labeled for Manual Review that actually
+                reached it.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Median</th>
+              <td>
+                The middle result after ordering all values, or the average of
+                the two middle values when the count is even.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">MLflow</th>
+              <td>
+                Records evaluation runs, metrics, and artifacts so results can
+                be inspected and compared.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Model parameters</th>
+              <td>
+                Learned numerical values that shape a model's behavior. The 0.6B
+                label in Qwen3 0.6B describes its approximate parameter count.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">MVP and proof of concept</th>
+              <td>
+                The minimum viable product demonstrates the core email workflow.
+                The proof of concept tests whether that approach works in a
+                controlled setting.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Observation</th>
+              <td>
+                Information returned by a tool for the agent to use in its next
+                decision.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Ollama</th>
+              <td>
+                The service that runs Qwen on the local machine and exposes it
+                over HTTP.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Pilot simulator</th>
+              <td>
+                The interface for sending batches of synthetic emails and
+                observing how Triagent routes them.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Prompt and prompt injection</th>
+              <td>
+                A prompt gives the model instructions. Prompt injection is an
+                attempt to override those instructions through content such as a
+                customer email.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Pydantic</th>
+              <td>
+                Validates the expected fields and allowed actions in the
+                model&#x27;s response.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">PyTorch and Granite TSFM</th>
+              <td>
+                PyTorch runs the model computations. IBM&#x27;s Granite TSFM
+                toolkit supplies the time-series scoring pipeline.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Qwen3 0.6B and SLM</th>
+              <td>
+                The small language model Triagent uses to interpret emails,
+                choose actions, and write summaries. It has about 600 million
+                parameters.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">ReAct</th>
+              <td>
+                An agent pattern that uses observations from tool actions to
+                inform the next decision.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Reconstruction-based anomaly detection</th>
+              <td>
+                A method that reconstructs a signal and scores departures from
+                what the model reconstructs.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Routing accuracy</th>
+              <td>
+                The share of evaluated emails delivered to the expected mailbox.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Scenario and case</th>
+              <td>
+                A scenario groups related behavior under a TC identifier. A case
+                supplies one specific input and its expected outcomes.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Scenario pass rate</th>
+              <td>
+                The share of runs that met every check defined for their
+                scenario.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Structured output</th>
+              <td>
+                A response that follows a fixed schema. Triagent expects an
+                action, a problem summary, and a routing reason.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Synthetic data</th>
+              <td>
+                Artificial emails and logs created for testing without using
+                real customer records.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Time series</th>
+              <td>
+                Measurements recorded over time, such as a series of heart-rate
+                readings.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Trace and artifact</th>
+              <td>
+                A trace records the steps taken during a workflow. An artifact
+                is a saved output, such as the JSON evidence for an evaluation.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">TSPulse</th>
+              <td>
+                IBM&#x27;s time-series model used here to score unusual readings
+                in supported sensor logs.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Unnecessary escalation</th>
+              <td>
+                An email reaches Manual Review even though the expected
+                destination was a team inbox.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Worker</th>
+              <td>
+                The background process that watches Central and starts the
+                triage workflow when an email arrives.
+              </td>
             </tr>
           </tbody>
-          <tfoot>
-            <tr>
-              <th scope="row">Overall</th>
-              <td>24/72 (33%)</td>
-              <td>36/72 (50%)</td>
-              <td>45/72 (62.5%)</td>
-            </tr>
-          </tfoot>
         </table>
-        <p>
-          Overall passes rose from 24/72 (33%) to 36/72 (50%), a gain of
-          12 passes and 17 percentage points. Correct routing rose from
-          30/72 (42%) to 54/72 (75%), a gain of
-          33 percentage points against a 90% target. Correct escalation of
-          ambiguous, sensitive, and incomplete cases rose from 0/27 to 18/27.
-          Median handoff time rose from 6.6 to 7.8 seconds.
-        </p>
-        <h3>Interpretation and next steps</h3>
-        <p>
-          Routine routing fell from 9/9 to 6/9, and the attachment-evidence
-          check fell from 6/18 to 3/18. In TC08, every handoff preserved the
-          required message content in both batches, and 6/9 also reached the
-          expected mailbox in each batch.
-        </p>
-        <p>
-          The next priorities are to recover routine routing, improve escalation
-          of sensitive data requests, and verify the use of sensor evidence.
-          Keep human review in place before using the agent for live complaints.
-          Automation coverage needs an agreed definition of eligible traffic.
-          Handoff time and cost reductions need a measured manual baseline.
-        </p>
-        <h3>Evaluation artifacts</h3>
-        <p>
-          Each MLflow export includes all 72 runs with the expected and actual
-          mailbox, individual checks, forwarded summary, and handoff time.
-        </p>
-        <ul class="document-links" role="list">
-          <li><a href="evaluation/baseline.json">Original baseline (JSON)</a></li>
-          <li><a href="evaluation/few-shot.json">Few-shot prompt (JSON)</a></li>
-        </ul>
-        <p>
-          <a
-            href="MVP_Evaluation_Framework_revised.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            >MVP evaluation framework (PDF)</a
-          ><sup class="author-credit"
-            ><a href="#author-4" aria-label="Fernando Garcia">4</a></sup
-          >
-        </p>
       </section>
     </main>
   </body>
