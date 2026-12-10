@@ -180,6 +180,9 @@
       }
       .findings-table td:nth-child(2),
       .findings-table td:nth-child(3),
+      .findings-table td:nth-child(4),
+      .findings-table td:nth-child(5),
+      .findings-table td:nth-child(6),
       .cost-table td {
         white-space: nowrap;
         font-variant-numeric: tabular-nums;
@@ -716,6 +719,8 @@
                 <th scope="col">Original baseline</th>
                 <th scope="col">With few-shot prompting</th>
                 <th scope="col">Attachment-aware prompt</th>
+                <th scope="col">Issue labels with code routing</th>
+                <th scope="col">With sensitive-request labels</th>
               </tr>
             </thead>
             <tbody>
@@ -724,11 +729,15 @@
                 <td>9/9</td>
                 <td>6/9</td>
                 <td>6/9</td>
+                <td>9/9</td>
+                <td>9/9</td>
               </tr>
               <tr>
                 <th scope="row">TC02 · Ambiguous complaints</th>
                 <td>0/9</td>
                 <td>6/9</td>
+                <td>9/9</td>
+                <td>7/9</td>
                 <td>9/9</td>
               </tr>
               <tr>
@@ -736,28 +745,38 @@
                 <td>6/9</td>
                 <td>3/9</td>
                 <td>3/9</td>
+                <td>9/9</td>
+                <td>9/9</td>
               </tr>
               <tr>
                 <th scope="row">TC04 · Steady sensor logs</th>
                 <td>0/9</td>
                 <td>0/9</td>
                 <td>0/9</td>
+                <td>9/9</td>
+                <td>9/9</td>
               </tr>
               <tr>
                 <th scope="row">TC05 · Unusable or irrelevant attachments</th>
                 <td>3/9</td>
                 <td>3/9</td>
                 <td>0/9</td>
+                <td>7/9</td>
+                <td>6/9</td>
               </tr>
               <tr>
                 <th scope="row">TC06 · Sensitive requests</th>
                 <td>0/9</td>
                 <td>3/9</td>
                 <td>9/9</td>
+                <td>1/9</td>
+                <td>9/9</td>
               </tr>
               <tr>
                 <th scope="row">TC07 · Incomplete complaints</th>
                 <td>0/9</td>
+                <td>9/9</td>
+                <td>9/9</td>
                 <td>9/9</td>
                 <td>9/9</td>
               </tr>
@@ -766,6 +785,8 @@
                 <td>6/9</td>
                 <td>6/9</td>
                 <td>9/9</td>
+                <td>6/9</td>
+                <td>6/9</td>
               </tr>
             </tbody>
             <tfoot>
@@ -774,6 +795,8 @@
                 <td>24/72 (33%)</td>
                 <td>36/72 (50%)</td>
                 <td>45/72 (62.5%)</td>
+                <td>57/72 (79%)</td>
+                <td>66/72 (92%)</td>
               </tr>
             </tfoot>
           </table>

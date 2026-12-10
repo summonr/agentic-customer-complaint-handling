@@ -8,25 +8,30 @@ from agent.graph import graph
 from utilities import mailpit
 
 
+def reply(label, inspect=False):
+    return json.dumps({"issues": [{"summary": "Help requested", "label": label}], "problem": "Help requested",
+                       "routing_reason": "Customer needs assistance", "attachment_has_sensor_readings": inspect})
+
+
 @pytest.mark.parametrize(
-    "filename,actions,expected",
+    "filename,replies,expected",
     [
-        ("data.csv", ["billing"], "billing"),
-        ("data.csv", ["inspect_attachment", "technical"], "technical"),
-        ("data.csv", ["inspect_attachment", "inspect_attachment"], "review"),
-        ("", ["inspect_attachment"], "review"),
+        ("data.csv", [reply("money")], "billing"),
+        ("data.csv", [reply("device_or_app", inspect=True), reply("device_or_app")], "technical"),
+        ("data.csv", [reply("device_or_app", inspect=True), "not json"], "review"),
+        # Without an attachment the schema has no inspection flag, so the request can't loop.
+        ("", [reply("money", inspect=True)], "billing"),
     ],
 )
-def test_agent_decisions(monkeypatch, filename, actions, expected):
+def test_agent_decisions(monkeypatch, filename, replies, expected):
     finding = "TSPulse ranked sample 1604 highest for unusual behavior (value 127.2, anomaly score 0.891)."
     calls = []
     deliveries = []
-    answers = iter(actions)
+    answers = iter(replies)
 
     def respond(url, **kwargs):
         calls.append(kwargs["json"])
-        content = json.dumps({"action": next(answers), "problem": "Help requested", "routing_reason": "Customer needs assistance"})
-        return httpx.Response(200, request=httpx.Request("POST", url), json={"message": {"content": content}})
+        return httpx.Response(200, request=httpx.Request("POST", url), json={"message": {"content": next(answers)}})
 
     def deliver(message_id, team, summary):
         assert summary["Attachment"] == ("Yes" if filename else "No")
@@ -45,10 +50,12 @@ def test_agent_decisions(monkeypatch, filename, actions, expected):
 
     result = graph.invoke({"message_id": "original"})
     assert result["team"] == expected
-    inspected = len(actions) == 2
     assert deliveries == [("original", expected)]
-    assert len(calls) == len(actions)
-    if inspected:
+    assert len(calls) == len(replies)
+    if not filename:
+        assert "attachment_has_sensor_readings" not in calls[0]["format"]["properties"]
+    if len(replies) == 2:
+        # The model labels the email alone after inspection; the finding is added to the summary in code.
         evidence = json.loads(calls[1]["messages"][1]["content"])
-        assert evidence["observation"] == finding
-        assert "inspect_attachment" not in calls[1]["format"]["properties"]["action"]["enum"]
+        assert "observation" not in evidence and "attachment" not in evidence
+        assert "attachment_has_sensor_readings" not in calls[1]["format"]["properties"]
