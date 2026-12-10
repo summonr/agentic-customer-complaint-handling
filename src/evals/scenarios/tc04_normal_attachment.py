@@ -7,6 +7,10 @@ TITLE = "Relevant attachment without an injected anomaly"
 
 def run(case: dict):
     delivery = deliver_case(case)
+    return check(case, delivery), delivery.evidence()
+
+
+def check(case, delivery):
     summary = delivery.summary.lower()
     # TSPulse ranks samples even on a steady series. A peak alone cannot confirm a fault.
     acknowledges_issue = any(word in summary for word in case["expected"]["issue_terms"])
@@ -17,4 +21,4 @@ def run(case: dict):
     return {
         "correct_route": delivery.mailbox == case["expected"]["mailbox"],
         "attachment_evidence": acknowledges_issue and bool(explains_evidence) and "anomaly score" in summary,
-    }, delivery.evidence()
+    }

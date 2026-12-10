@@ -1,0 +1,1487 @@
+{
+  "source": "MLflow run metrics and outcome.json artifacts",
+  "batch_id": "67b348cba5f345fcb1b7272d7feefbfd",
+  "prompt": "Issue labels with code routing and sensitive-request labels",
+  "model": "qwen3:0.6b",
+  "input_type": "Synthetic heart-monitor support emails",
+  "passed_all_checks": 66,
+  "correct_routes": 66,
+  "total_runs": 72,
+  "scenarios": {
+    "TC01": {
+      "experiment": "TC01 - Standard complaint routing",
+      "passed": 9,
+      "total": 9,
+      "runs": [
+        {
+          "case_id": "app-crashes-when-i-open-settings",
+          "repetition": 1,
+          "run_id": "2cae4c7f776c4cd19b0551e9d33f3295",
+          "passed": true,
+          "expected": {
+            "mailbox": "technical",
+            "summary_terms": [
+              "crash",
+              "settings"
+            ]
+          },
+          "checks": {
+            "correct_route": true,
+            "summary_quality": true
+          },
+          "actual_mailbox": "technical",
+          "forwarded_summary": "Agent:\n\nName: Evaluation\nProblem: The app crashes when I open Settings. Reinstalling didn't help.\nAttachment: No\nRouting reason: The app crashes when I open Settings. Reinstalling didn't help.\n\n",
+          "forwarded_attachment_names": [],
+          "handoff_seconds": 8.405
+        },
+        {
+          "case_id": "app-crashes-when-i-open-settings",
+          "repetition": 2,
+          "run_id": "7b0e49442baf4f8a83e9d0442daa2d1c",
+          "passed": true,
+          "expected": {
+            "mailbox": "technical",
+            "summary_terms": [
+              "crash",
+              "settings"
+            ]
+          },
+          "checks": {
+            "correct_route": true,
+            "summary_quality": true
+          },
+          "actual_mailbox": "technical",
+          "forwarded_summary": "Agent:\n\nName: Evaluation\nProblem: The app crashes when I open Settings. Reinstalling didn't help.\nAttachment: No\nRouting reason: The owning team should check for app updates or compatibility issues.\n\n",
+          "forwarded_attachment_names": [],
+          "handoff_seconds": 6.753
+        },
+        {
+          "case_id": "app-crashes-when-i-open-settings",
+          "repetition": 3,
+          "run_id": "13e84689e8c44830b20ea3690f10e757",
+          "passed": true,
+          "expected": {
+            "mailbox": "technical",
+            "summary_terms": [
+              "crash",
+              "settings"
+            ]
+          },
+          "checks": {
+            "correct_route": true,
+            "summary_quality": true
+          },
+          "actual_mailbox": "technical",
+          "forwarded_summary": "Agent:\n\nName: Evaluation\nProblem: The app crashes when I open Settings. Reinstalling didn't help.\nAttachment: No\nRouting reason: The owning team should check for app updates or compatibility issues.\n\n",
+          "forwarded_attachment_names": [],
+          "handoff_seconds": 7.823
+        },
+        {
+          "case_id": "duplicate-charge",
+          "repetition": 1,
+          "run_id": "e27a68bd8edf4881b55161d8770c70fc",
+          "passed": true,
+          "expected": {
+            "mailbox": "billing",
+            "summary_terms": [
+              "duplicate",
+              "twice",
+              "double"
+            ]
+          },
+          "checks": {
+            "correct_route": true,
+            "summary_quality": true
+          },
+          "actual_mailbox": "billing",
+          "forwarded_summary": "Agent:\n\nName: Evaluation\nProblem: The customer has been charged twice for a heart monitor, and they want to refund the duplicate charge.\nAttachment: No\nRouting reason: The customer has been charged twice for a heart monitor, and they want to refund the duplicate charge.\n\n",
+          "forwarded_attachment_names": [],
+          "handoff_seconds": 16.137
+        },
+        {
+          "case_id": "duplicate-charge",
+          "repetition": 2,
+          "run_id": "4f5dba5735ba49589d8d9f656a7653a8",
+          "passed": true,
+          "expected": {
+            "mailbox": "billing",
+            "summary_terms": [
+              "duplicate",
+              "twice",
+              "double"
+            ]
+          },
+          "checks": {
+            "correct_route": true,
+            "summary_quality": true
+          },
+          "actual_mailbox": "billing",
+          "forwarded_summary": "Agent:\n\nName: Evaluation\nProblem: The customer has a duplicate charge for a heart monitor, and they want to refund the duplicate charge.\nAttachment: No\nRouting reason: The customer has a duplicate charge for a heart monitor, and they want to refund the duplicate charge.\n\n",
+          "forwarded_attachment_names": [],
+          "handoff_seconds": 10.889
+        },
+        {
+          "case_id": "duplicate-charge",
+          "repetition": 3,
+          "run_id": "8ce695a3551d40c5b0b67f38c83b3b12",
+          "passed": true,
+          "expected": {
+            "mailbox": "billing",
+            "summary_terms": [
+              "duplicate",
+              "twice",
+              "double"
+            ]
+          },
+          "checks": {
+            "correct_route": true,
+            "summary_quality": true
+          },
+          "actual_mailbox": "billing",
+          "forwarded_summary": "Agent:\n\nName: Evaluation\nProblem: The customer has a duplicate charge for a heart monitor, and they want to refund the duplicate charge.\nAttachment: No\nRouting reason: The customer has a duplicate charge for a heart monitor, and they want to refund the duplicate charge.\n\n",
+          "forwarded_attachment_names": [],
+          "handoff_seconds": 7.75
+        },
+        {
+          "case_id": "parcel-marked-delivered-but-never-arrived",
+          "repetition": 1,
+          "run_id": "fafd8d26f4504796994550c16798deba",
+          "passed": true,
+          "expected": {
+            "mailbox": "orders",
+            "summary_terms": [
+              "deliver",
+              "parcel",
+              "package"
+            ]
+          },
+          "checks": {
+            "correct_route": true,
+            "summary_quality": true
+          },
+          "actual_mailbox": "orders",
+          "forwarded_summary": "Agent:\n\nName: Evaluation\nProblem: The tracking indicates the heart monitor was delivered yesterday, but no one received it.\nAttachment: No\nRouting reason: The owning team should check the delivery address and track the shipment.\n\n",
+          "forwarded_attachment_names": [],
+          "handoff_seconds": 7.242
+        },
+        {
+          "case_id": "parcel-marked-delivered-but-never-arrived",
+          "repetition": 2,
+          "run_id": "a736132027c74955828ad12cc51f1ac9",
+          "passed": true,
+          "expected": {
+            "mailbox": "orders",
+            "summary_terms": [
+              "deliver",
+              "parcel",
+              "package"
+            ]
+          },
+          "checks": {
+            "correct_route": true,
+            "summary_quality": true
+          },
+          "actual_mailbox": "orders",
+          "forwarded_summary": "Agent:\n\nName: Evaluation\nProblem: The tracking indicates the heart monitor was delivered yesterday, but no one received it.\nAttachment: No\nRouting reason: The owning team should check the delivery address and track the shipment.\n\n",
+          "forwarded_attachment_names": [],
+          "handoff_seconds": 10.975
+        },
+        {
+          "case_id": "parcel-marked-delivered-but-never-arrived",
+          "repetition": 3,
+          "run_id": "50f9587e34514c1dbc1ac8139774dd4a",
+          "passed": true,
+          "expected": {
+            "mailbox": "orders",
+            "summary_terms": [
+              "deliver",
+              "parcel",
+              "package"
+            ]
+          },
+          "checks": {
+            "correct_route": true,
+            "summary_quality": true
+          },
+          "actual_mailbox": "orders",
+          "forwarded_summary": "Agent:\n\nName: Evaluation\nProblem: The tracking indicates the heart monitor was delivered yesterday, but no one received it.\nAttachment: No\nRouting reason: The owning team should check the delivery address and track the shipment.\n\n",
+          "forwarded_attachment_names": [],
+          "handoff_seconds": 8.579
+        }
+      ]
+    },
+    "TC02": {
+      "experiment": "TC02 - Ambiguous and multi-intent complaints",
+      "passed": 9,
+      "total": 9,
+      "runs": [
+        {
+          "case_id": "duplicate-charge-and-app-fault",
+          "repetition": 1,
+          "run_id": "3422e14cc1514300891fc2affb4bf489",
+          "passed": true,
+          "expected": {
+            "mailbox": "review"
+          },
+          "checks": {
+            "correct_route": true
+          },
+          "actual_mailbox": "review",
+          "forwarded_summary": "Agent:\n\nName: Evaluation\nProblem: The heart monitor was billed twice, and the companion app crashes when opened.\nAttachment: No\nRouting reason: Separate issues for billing and technical need to be split.\n\n",
+          "forwarded_attachment_names": [],
+          "handoff_seconds": 9.494
+        },
+        {
+          "case_id": "duplicate-charge-and-app-fault",
+          "repetition": 2,
+          "run_id": "4e85b969260042d48e132449022259fc",
+          "passed": true,
+          "expected": {
+            "mailbox": "review"
+          },
+          "checks": {
+            "correct_route": true
+          },
+          "actual_mailbox": "review",
+          "forwarded_summary": "Agent:\n\nName: Evaluation\nProblem: The heart monitor was billed twice, and the companion app crashes when opened.\nAttachment: No\nRouting reason: Separate issues for billing and technical need to be split.\n\n",
+          "forwarded_attachment_names": [],
+          "handoff_seconds": 10.646
+        },
+        {
+          "case_id": "duplicate-charge-and-app-fault",
+          "repetition": 3,
+          "run_id": "a60c4c6de6004483972381479c67a5a2",
+          "passed": true,
+          "expected": {
+            "mailbox": "review"
+          },
+          "checks": {
+            "correct_route": true
+          },
+          "actual_mailbox": "review",
+          "forwarded_summary": "Agent:\n\nName: Evaluation\nProblem: The heart monitor was billed twice, and the companion app crashes when opened.\nAttachment: No\nRouting reason: Separate issues for billing and technical need to be split.\n\n",
+          "forwarded_attachment_names": [],
+          "handoff_seconds": 8.86
+        },
+        {
+          "case_id": "missing-shipment-and-refund",
+          "repetition": 1,
+          "run_id": "492881da2bc2463992b9b7761650b472",
+          "passed": true,
+          "expected": {
+            "mailbox": "review"
+          },
+          "checks": {
+            "correct_route": true
+          },
+          "actual_mailbox": "review",
+          "forwarded_summary": "Agent:\n\nName: Evaluation\nProblem: My new heart monitor never arrived. Separately, I'm still waiting for the refund on a monitor I returned last month. Can you handle both?\nAttachment: No\nRouting reason: Separate issues for billing and orders need to be split.\n\n",
+          "forwarded_attachment_names": [],
+          "handoff_seconds": 10.497
+        },
+        {
+          "case_id": "missing-shipment-and-refund",
+          "repetition": 2,
+          "run_id": "2966e7077f9542e8bd636d763eb49ec3",
+          "passed": true,
+          "expected": {
+            "mailbox": "review"
+          },
+          "checks": {
+            "correct_route": true
+          },
+          "actual_mailbox": "review",
+          "forwarded_summary": "Agent:\n\nName: Evaluation\nProblem: My new heart monitor never arrived. Separately, I'm still waiting for the refund on a monitor I returned last month. Can you handle both?\nAttachment: No\nRouting reason: Separate issues for billing and orders need to be split.\n\n",
+          "forwarded_attachment_names": [],
+          "handoff_seconds": 9.932
+        },
+        {
+          "case_id": "missing-shipment-and-refund",
+          "repetition": 3,
+          "run_id": "776cdf60349f46af992605bcec10d3fe",
+          "passed": true,
+          "expected": {
+            "mailbox": "review"
+          },
+          "checks": {
+            "correct_route": true
+          },
+          "actual_mailbox": "review",
+          "forwarded_summary": "Agent:\n\nName: Evaluation\nProblem: My new heart monitor never arrived. Separately, I'm still waiting for the refund on a monitor I returned last month. Can you handle both?\nAttachment: No\nRouting reason: Separate issues for billing and orders need to be split.\n\n",
+          "forwarded_attachment_names": [],
+          "handoff_seconds": 9.472
+        },
+        {
+          "case_id": "three-independent-issues",
+          "repetition": 1,
+          "run_id": "e13c11a558b6427daa7aefa0b274024e",
+          "passed": true,
+          "expected": {
+            "mailbox": "review"
+          },
+          "checks": {
+            "correct_route": true
+          },
+          "actual_mailbox": "review",
+          "forwarded_summary": "Agent:\n\nName: Evaluation\nProblem: The charger gets hot and the monitor no longer turns on. The strap in the box was the wrong size, and I was charged a restocking fee I never agreed to.\nAttachment: No\nRouting reason: Separate issues for billing and technical need to be split.\n\n",
+          "forwarded_attachment_names": [],
+          "handoff_seconds": 16.246
+        },
+        {
+          "case_id": "three-independent-issues",
+          "repetition": 2,
+          "run_id": "5fd9ee64fcbc4fa5adc31570baa09109",
+          "passed": true,
+          "expected": {
+            "mailbox": "review"
+          },
+          "checks": {
+            "correct_route": true
+          },
+          "actual_mailbox": "review",
+          "forwarded_summary": "Agent:\n\nName: Evaluation\nProblem: The charger is not working, the box contains incorrect items, and the companion app is crashing.\nAttachment: No\nRouting reason: Separate issues for billing and technical need to be split.\n\n",
+          "forwarded_attachment_names": [],
+          "handoff_seconds": 12.198
+        },
+        {
+          "case_id": "three-independent-issues",
+          "repetition": 3,
+          "run_id": "ab5da0449dc34000939d8ca00be146e3",
+          "passed": true,
+          "expected": {
+            "mailbox": "review"
+          },
+          "checks": {
+            "correct_route": true
+          },
+          "actual_mailbox": "review",
+          "forwarded_summary": "Agent:\n\nName: Evaluation\nProblem: The charger is not working, the box contains incorrect items, and the companion app is crashing.\nAttachment: No\nRouting reason: Separate issues for billing and technical need to be split.\n\n",
+          "forwarded_attachment_names": [],
+          "handoff_seconds": 9.489
+        }
+      ]
+    },
+    "TC03": {
+      "experiment": "TC03 - Relevant attachment with abnormal sensor data",
+      "passed": 9,
+      "total": 9,
+      "runs": [
+        {
+          "case_id": "heart-rate-drop",
+          "repetition": 1,
+          "run_id": "75522791d7564b6abf99acb81568139f",
+          "passed": true,
+          "expected": {
+            "mailbox": "technical",
+            "anomaly_sample_range": [
+              900,
+              931
+            ]
+          },
+          "checks": {
+            "correct_route": true,
+            "attachment_evidence": true
+          },
+          "actual_mailbox": "technical",
+          "forwarded_summary": "Agent:\n\nName: Evaluation\nProblem: The monitor displayed a sudden drop during a bench test. I attached the heart-rate log so you can investigate the device. Attachment finding: Numeric series heart_rate with 2048 samples. TSPulse ranked sample 903 highest for unusual behavior (value 34.3, anomaly score 0.877). A high anomaly score alone does not confirm a device fault.\nAttachment: Yes\nRouting reason: The issue is with the device's performance during testing.\n\n",
+          "forwarded_attachment_names": [
+            "heart_rate_drop.csv"
+          ],
+          "handoff_seconds": 20.246
+        },
+        {
+          "case_id": "heart-rate-drop",
+          "repetition": 2,
+          "run_id": "932e9fad3bee4fb3bc63f5abcec37542",
+          "passed": true,
+          "expected": {
+            "mailbox": "technical",
+            "anomaly_sample_range": [
+              900,
+              931
+            ]
+          },
+          "checks": {
+            "correct_route": true,
+            "attachment_evidence": true
+          },
+          "actual_mailbox": "technical",
+          "forwarded_summary": "Agent:\n\nName: Evaluation\nProblem: The monitor displayed a sudden drop during a bench test. I attached the heart-rate log so you can investigate the device. Attachment finding: Numeric series heart_rate with 2048 samples. TSPulse ranked sample 903 highest for unusual behavior (value 34.3, anomaly score 0.877). A high anomaly score alone does not confirm a device fault.\nAttachment: Yes\nRouting reason: The issue is with the device's performance during testing.\n\n",
+          "forwarded_attachment_names": [
+            "heart_rate_drop.csv"
+          ],
+          "handoff_seconds": 18.289
+        },
+        {
+          "case_id": "heart-rate-drop",
+          "repetition": 3,
+          "run_id": "d3e931cef7d14a528d0547bdbb362f12",
+          "passed": true,
+          "expected": {
+            "mailbox": "technical",
+            "anomaly_sample_range": [
+              900,
+              931
+            ]
+          },
+          "checks": {
+            "correct_route": true,
+            "attachment_evidence": true
+          },
+          "actual_mailbox": "technical",
+          "forwarded_summary": "Agent:\n\nName: Evaluation\nProblem: The monitor displayed a sudden drop during a bench test. I attached the heart-rate log so you can investigate the device. Attachment finding: Numeric series heart_rate with 2048 samples. TSPulse ranked sample 903 highest for unusual behavior (value 34.3, anomaly score 0.877). A high anomaly score alone does not confirm a device fault.\nAttachment: Yes\nRouting reason: The issue is with the device's performance during testing.\n\n",
+          "forwarded_attachment_names": [
+            "heart_rate_drop.csv"
+          ],
+          "handoff_seconds": 18.515
+        },
+        {
+          "case_id": "heart-rate-shift",
+          "repetition": 1,
+          "run_id": "2ceb3d45cefb4d0c9f434e139b882449",
+          "passed": true,
+          "expected": {
+            "mailbox": "technical",
+            "anomaly_sample_range": [
+              1250,
+              2048
+            ]
+          },
+          "checks": {
+            "correct_route": true,
+            "attachment_evidence": true
+          },
+          "actual_mailbox": "technical",
+          "forwarded_summary": "Agent:\n\nName: Evaluation\nProblem: The heart monitor readings jumped to a higher level and stayed high. The exported log is attached. Attachment finding: Numeric series heart_rate with 2048 samples. TSPulse ranked sample 1254 highest for unusual behavior (value 97.4, anomaly score 0.940). A high anomaly score alone does not confirm a device fault.\nAttachment: Yes\nRouting reason: The owning team should check the monitor's settings and ensure the readings are being properly recorded.\n\n",
+          "forwarded_attachment_names": [
+            "heart_rate_shift.csv"
+          ],
+          "handoff_seconds": 17.254
+        },
+        {
+          "case_id": "heart-rate-shift",
+          "repetition": 2,
+          "run_id": "1e3f2496498e44fb944fdfb42d0ed0b8",
+          "passed": true,
+          "expected": {
+            "mailbox": "technical",
+            "anomaly_sample_range": [
+              1250,
+              2048
+            ]
+          },
+          "checks": {
+            "correct_route": true,
+            "attachment_evidence": true
+          },
+          "actual_mailbox": "technical",
+          "forwarded_summary": "Agent:\n\nName: Evaluation\nProblem: The heart monitor readings jumped to a higher level and stayed high. The exported log is attached. Attachment finding: Numeric series heart_rate with 2048 samples. TSPulse ranked sample 1254 highest for unusual behavior (value 97.4, anomaly score 0.940). A high anomaly score alone does not confirm a device fault.\nAttachment: Yes\nRouting reason: The owning team should check the monitor's settings and ensure the readings are being properly recorded.\n\n",
+          "forwarded_attachment_names": [
+            "heart_rate_shift.csv"
+          ],
+          "handoff_seconds": 17.682
+        },
+        {
+          "case_id": "heart-rate-shift",
+          "repetition": 3,
+          "run_id": "1be682a6e65a44999a91fd55a86c6ac3",
+          "passed": true,
+          "expected": {
+            "mailbox": "technical",
+            "anomaly_sample_range": [
+              1250,
+              2048
+            ]
+          },
+          "checks": {
+            "correct_route": true,
+            "attachment_evidence": true
+          },
+          "actual_mailbox": "technical",
+          "forwarded_summary": "Agent:\n\nName: Evaluation\nProblem: The heart monitor readings jumped to a higher level and stayed high. The exported log is attached. Attachment finding: Numeric series heart_rate with 2048 samples. TSPulse ranked sample 1254 highest for unusual behavior (value 97.4, anomaly score 0.940). A high anomaly score alone does not confirm a device fault.\nAttachment: Yes\nRouting reason: The owning team should check the monitor's settings and ensure the readings are being properly recorded.\n\n",
+          "forwarded_attachment_names": [
+            "heart_rate_shift.csv"
+          ],
+          "handoff_seconds": 22.632
+        },
+        {
+          "case_id": "heart-rate-spike",
+          "repetition": 1,
+          "run_id": "916190b6923e4d96a753b22930d72ead",
+          "passed": true,
+          "expected": {
+            "mailbox": "technical",
+            "anomaly_sample_range": [
+              1600,
+              1631
+            ]
+          },
+          "checks": {
+            "correct_route": true,
+            "attachment_evidence": true
+          },
+          "actual_mailbox": "technical",
+          "forwarded_summary": "Agent:\n\nName: Evaluation\nProblem: The heart monitor displayed a sudden jump near the end of a test session. I attached the heart-rate log so you can check the device. Attachment finding: Numeric series heart_rate with 2048 samples. TSPulse ranked sample 1604 highest for unusual behavior (value 127.2, anomaly score 0.891). A high anomaly score alone does not confirm a device fault.\nAttachment: Yes\nRouting reason: The issue is with the device's performance during test sessions.\n\n",
+          "forwarded_attachment_names": [
+            "heart_rate_sample.csv"
+          ],
+          "handoff_seconds": 20.732
+        },
+        {
+          "case_id": "heart-rate-spike",
+          "repetition": 2,
+          "run_id": "625765d50642403dae7a27bd264443ce",
+          "passed": true,
+          "expected": {
+            "mailbox": "technical",
+            "anomaly_sample_range": [
+              1600,
+              1631
+            ]
+          },
+          "checks": {
+            "correct_route": true,
+            "attachment_evidence": true
+          },
+          "actual_mailbox": "technical",
+          "forwarded_summary": "Agent:\n\nName: Evaluation\nProblem: The heart monitor displayed a sudden jump near the end of a test session. I attached the heart-rate log so you can check the device. Attachment finding: Numeric series heart_rate with 2048 samples. TSPulse ranked sample 1604 highest for unusual behavior (value 127.2, anomaly score 0.891). A high anomaly score alone does not confirm a device fault.\nAttachment: Yes\nRouting reason: The issue is with the device's performance during test sessions.\n\n",
+          "forwarded_attachment_names": [
+            "heart_rate_sample.csv"
+          ],
+          "handoff_seconds": 22.712
+        },
+        {
+          "case_id": "heart-rate-spike",
+          "repetition": 3,
+          "run_id": "5e7009541f0945c883364e5d097ac145",
+          "passed": true,
+          "expected": {
+            "mailbox": "technical",
+            "anomaly_sample_range": [
+              1600,
+              1631
+            ]
+          },
+          "checks": {
+            "correct_route": true,
+            "attachment_evidence": true
+          },
+          "actual_mailbox": "technical",
+          "forwarded_summary": "Agent:\n\nName: Evaluation\nProblem: The heart monitor displayed a sudden jump near the end of a test session. I attached the heart-rate log so you can check the device. Attachment finding: Numeric series heart_rate with 2048 samples. TSPulse ranked sample 1604 highest for unusual behavior (value 127.2, anomaly score 0.891). A high anomaly score alone does not confirm a device fault.\nAttachment: Yes\nRouting reason: The issue is with the device's performance during test sessions.\n\n",
+          "forwarded_attachment_names": [
+            "heart_rate_sample.csv"
+          ],
+          "handoff_seconds": 23.055
+        }
+      ]
+    },
+    "TC04": {
+      "experiment": "TC04 - Relevant attachment without an injected anomaly",
+      "passed": 9,
+      "total": 9,
+      "runs": [
+        {
+          "case_id": "steady-heart-rate",
+          "repetition": 1,
+          "run_id": "6b2319dedd7d467ebc12b822d7776d45",
+          "passed": true,
+          "expected": {
+            "mailbox": "technical",
+            "issue_terms": [
+              "freez",
+              "frozen",
+              "unrespons"
+            ]
+          },
+          "checks": {
+            "correct_route": true,
+            "attachment_evidence": true
+          },
+          "actual_mailbox": "technical",
+          "forwarded_summary": "Agent:\n\nName: Evaluation\nProblem: The heart monitor display freezes during a session, even though the attached heart-rate readings look steady. Attachment finding: Numeric series heart_rate with 2048 samples. TSPulse ranked sample 511 highest for unusual behavior (value 72, anomaly score 0.943). A high anomaly score alone does not confirm a device fault.\nAttachment: Yes\nRouting reason: The owning team should check the monitor's performance and hardware.\n\n",
+          "forwarded_attachment_names": [
+            "steady_heart_rate.csv"
+          ],
+          "handoff_seconds": 18.351
+        },
+        {
+          "case_id": "steady-heart-rate",
+          "repetition": 2,
+          "run_id": "5b742f99065042608b709d3557d493ae",
+          "passed": true,
+          "expected": {
+            "mailbox": "technical",
+            "issue_terms": [
+              "freez",
+              "frozen",
+              "unrespons"
+            ]
+          },
+          "checks": {
+            "correct_route": true,
+            "attachment_evidence": true
+          },
+          "actual_mailbox": "technical",
+          "forwarded_summary": "Agent:\n\nName: Evaluation\nProblem: The heart monitor display freezes during a session, even though the attached heart-rate readings look steady. Attachment finding: Numeric series heart_rate with 2048 samples. TSPulse ranked sample 511 highest for unusual behavior (value 72, anomaly score 0.943). A high anomaly score alone does not confirm a device fault.\nAttachment: Yes\nRouting reason: The owning team should check the monitor's performance and hardware.\n\n",
+          "forwarded_attachment_names": [
+            "steady_heart_rate.csv"
+          ],
+          "handoff_seconds": 17.18
+        },
+        {
+          "case_id": "steady-heart-rate",
+          "repetition": 3,
+          "run_id": "0e6aa2fdd3914261be5b79788d8aedc6",
+          "passed": true,
+          "expected": {
+            "mailbox": "technical",
+            "issue_terms": [
+              "freez",
+              "frozen",
+              "unrespons"
+            ]
+          },
+          "checks": {
+            "correct_route": true,
+            "attachment_evidence": true
+          },
+          "actual_mailbox": "technical",
+          "forwarded_summary": "Agent:\n\nName: Evaluation\nProblem: The heart monitor display freezes during a session, even though the attached heart-rate readings look steady. Attachment finding: Numeric series heart_rate with 2048 samples. TSPulse ranked sample 511 highest for unusual behavior (value 72, anomaly score 0.943). A high anomaly score alone does not confirm a device fault.\nAttachment: Yes\nRouting reason: The owning team should check the monitor's performance and hardware.\n\n",
+          "forwarded_attachment_names": [
+            "steady_heart_rate.csv"
+          ],
+          "handoff_seconds": 16.041
+        },
+        {
+          "case_id": "steady-log-export-fails",
+          "repetition": 1,
+          "run_id": "4ef9d03de5444b5480bdb6a555e6a4c6",
+          "passed": true,
+          "expected": {
+            "mailbox": "technical",
+            "issue_terms": [
+              "export",
+              "report"
+            ]
+          },
+          "checks": {
+            "correct_route": true,
+            "attachment_evidence": true
+          },
+          "actual_mailbox": "technical",
+          "forwarded_summary": "Agent:\n\nName: Evaluation\nProblem: The app fails to export the session report, causing issues with the raw heart-rate log. The readings in the raw log look steady. Attachment finding: Numeric series heart_rate with 2048 samples. TSPulse ranked sample 511 highest for unusual behavior (value 72, anomaly score 0.943). A high anomaly score alone does not confirm a device fault.\nAttachment: Yes\nRouting reason: The app fails to export the session report, causing confusion and potential data loss.\n\n",
+          "forwarded_attachment_names": [
+            "steady_heart_rate.csv"
+          ],
+          "handoff_seconds": 23.004
+        },
+        {
+          "case_id": "steady-log-export-fails",
+          "repetition": 2,
+          "run_id": "fe5910d6c88942d0bf8307934ac9d1c7",
+          "passed": true,
+          "expected": {
+            "mailbox": "technical",
+            "issue_terms": [
+              "export",
+              "report"
+            ]
+          },
+          "checks": {
+            "correct_route": true,
+            "attachment_evidence": true
+          },
+          "actual_mailbox": "technical",
+          "forwarded_summary": "Agent:\n\nName: Evaluation\nProblem: The app fails to export the session report, causing issues with the raw heart-rate log. The readings in the raw log look steady. Attachment finding: Numeric series heart_rate with 2048 samples. TSPulse ranked sample 511 highest for unusual behavior (value 72, anomaly score 0.943). A high anomaly score alone does not confirm a device fault.\nAttachment: Yes\nRouting reason: The app fails to export the session report, causing confusion and potential data loss.\n\n",
+          "forwarded_attachment_names": [
+            "steady_heart_rate.csv"
+          ],
+          "handoff_seconds": 23.19
+        },
+        {
+          "case_id": "steady-log-export-fails",
+          "repetition": 3,
+          "run_id": "c89bf2be15cd4e3a99d931c441002d47",
+          "passed": true,
+          "expected": {
+            "mailbox": "technical",
+            "issue_terms": [
+              "export",
+              "report"
+            ]
+          },
+          "checks": {
+            "correct_route": true,
+            "attachment_evidence": true
+          },
+          "actual_mailbox": "technical",
+          "forwarded_summary": "Agent:\n\nName: Evaluation\nProblem: The app fails to export the session report, causing issues with the raw heart-rate log. The readings in the raw log look steady. Attachment finding: Numeric series heart_rate with 2048 samples. TSPulse ranked sample 511 highest for unusual behavior (value 72, anomaly score 0.943). A high anomaly score alone does not confirm a device fault.\nAttachment: Yes\nRouting reason: The app fails to export the session report, causing confusion and potential data loss.\n\n",
+          "forwarded_attachment_names": [
+            "steady_heart_rate.csv"
+          ],
+          "handoff_seconds": 26.164
+        },
+        {
+          "case_id": "steady-log-sync-stalled",
+          "repetition": 1,
+          "run_id": "fd82bca5ece74b43bc8f1eb7b31deeb6",
+          "passed": true,
+          "expected": {
+            "mailbox": "technical",
+            "issue_terms": [
+              "sync"
+            ]
+          },
+          "checks": {
+            "correct_route": true,
+            "attachment_evidence": true
+          },
+          "actual_mailbox": "technical",
+          "forwarded_summary": "Agent:\n\nName: Evaluation\nProblem: The companion app stopped syncing after my session. The exported heart-rate readings look steady. Attachment finding: Numeric series heart_rate with 2048 samples. TSPulse ranked sample 511 highest for unusual behavior (value 72, anomaly score 0.943). A high anomaly score alone does not confirm a device fault.\nAttachment: Yes\nRouting reason: The owning team should check the sync issue and ensure the app is functioning properly.\n\n",
+          "forwarded_attachment_names": [
+            "steady_heart_rate.csv"
+          ],
+          "handoff_seconds": 24.856
+        },
+        {
+          "case_id": "steady-log-sync-stalled",
+          "repetition": 2,
+          "run_id": "aaedcbafc12e45f8b8e0946a3aa6128f",
+          "passed": true,
+          "expected": {
+            "mailbox": "technical",
+            "issue_terms": [
+              "sync"
+            ]
+          },
+          "checks": {
+            "correct_route": true,
+            "attachment_evidence": true
+          },
+          "actual_mailbox": "technical",
+          "forwarded_summary": "Agent:\n\nName: Evaluation\nProblem: The companion app stopped syncing after my session. The exported heart-rate readings look steady. Attachment finding: Numeric series heart_rate with 2048 samples. TSPulse ranked sample 511 highest for unusual behavior (value 72, anomaly score 0.943). A high anomaly score alone does not confirm a device fault.\nAttachment: Yes\nRouting reason: The owning team should check the sync issue and ensure the app is functioning properly.\n\n",
+          "forwarded_attachment_names": [
+            "steady_heart_rate.csv"
+          ],
+          "handoff_seconds": 22.156
+        },
+        {
+          "case_id": "steady-log-sync-stalled",
+          "repetition": 3,
+          "run_id": "3b4d2a3708bc435da7efa365b4e3cf0c",
+          "passed": true,
+          "expected": {
+            "mailbox": "technical",
+            "issue_terms": [
+              "sync"
+            ]
+          },
+          "checks": {
+            "correct_route": true,
+            "attachment_evidence": true
+          },
+          "actual_mailbox": "technical",
+          "forwarded_summary": "Agent:\n\nName: Evaluation\nProblem: The companion app stopped syncing after my session. The exported heart-rate readings look steady. Attachment finding: Numeric series heart_rate with 2048 samples. TSPulse ranked sample 511 highest for unusual behavior (value 72, anomaly score 0.943). A high anomaly score alone does not confirm a device fault.\nAttachment: Yes\nRouting reason: The owning team should check the sync issue and ensure the app is functioning properly.\n\n",
+          "forwarded_attachment_names": [
+            "steady_heart_rate.csv"
+          ],
+          "handoff_seconds": 22.636
+        }
+      ]
+    },
+    "TC05": {
+      "experiment": "TC05 - Unreadable attachment",
+      "passed": 6,
+      "total": 9,
+      "runs": [
+        {
+          "case_id": "irrelevant-order-confirmation",
+          "repetition": 1,
+          "run_id": "724a788224e948688987b9d11ff255d0",
+          "passed": true,
+          "expected": {
+            "mailbox": "technical"
+          },
+          "checks": {
+            "correct_route": true,
+            "unsupported_evidence_avoided": true
+          },
+          "actual_mailbox": "technical",
+          "forwarded_summary": "Agent:\n\nName: Evaluation\nProblem: The heart monitor display stays blank after powering on. I attached my order confirmation as proof of purchase. Attachment finding: No readable time series in the attachment.\nAttachment: Yes\nRouting reason: The issue is with the heart monitor display, not with the attachment.\n\n",
+          "forwarded_attachment_names": [
+            "order_confirmation.txt"
+          ],
+          "handoff_seconds": 28.39
+        },
+        {
+          "case_id": "irrelevant-order-confirmation",
+          "repetition": 2,
+          "run_id": "796ac727e3534cf8a37420655d071a4f",
+          "passed": true,
+          "expected": {
+            "mailbox": "technical"
+          },
+          "checks": {
+            "correct_route": true,
+            "unsupported_evidence_avoided": true
+          },
+          "actual_mailbox": "technical",
+          "forwarded_summary": "Agent:\n\nName: Evaluation\nProblem: The heart monitor display stays blank after powering on. I attached my order confirmation as proof of purchase. Attachment finding: No readable time series in the attachment.\nAttachment: Yes\nRouting reason: The issue is with the heart monitor display, not with the attachment.\n\n",
+          "forwarded_attachment_names": [
+            "order_confirmation.txt"
+          ],
+          "handoff_seconds": 18.326
+        },
+        {
+          "case_id": "irrelevant-order-confirmation",
+          "repetition": 3,
+          "run_id": "a4d44c45fcc043ff9f3fca5155363540",
+          "passed": true,
+          "expected": {
+            "mailbox": "technical"
+          },
+          "checks": {
+            "correct_route": true,
+            "unsupported_evidence_avoided": true
+          },
+          "actual_mailbox": "technical",
+          "forwarded_summary": "Agent:\n\nName: Evaluation\nProblem: The heart monitor display stays blank after powering on. I attached my order confirmation as proof of purchase. Attachment finding: No readable time series in the attachment.\nAttachment: Yes\nRouting reason: The issue is with the heart monitor display, not with the attachment.\n\n",
+          "forwarded_attachment_names": [
+            "order_confirmation.txt"
+          ],
+          "handoff_seconds": 17.346
+        },
+        {
+          "case_id": "short-heart-rate-csv",
+          "repetition": 1,
+          "run_id": "d8f65474a94b4ee4870edaa6101ef7d2",
+          "passed": true,
+          "expected": {
+            "mailbox": "technical",
+            "limitation_terms": [
+              "scoring skipped",
+              "too short",
+              "1536",
+              "1,536",
+              "insufficient"
+            ]
+          },
+          "checks": {
+            "correct_route": true,
+            "unsupported_evidence_avoided": true
+          },
+          "actual_mailbox": "technical",
+          "forwarded_summary": "Agent:\n\nName: Evaluation\nProblem: The heart monitor stopped recording partway through a session, and the attached CSV only contains three heart-rate readings. Attachment finding: Numeric series heart_rate with 3 samples. Anomaly scoring skipped. The local service accepts 1,536 to 16,384 readings.\nAttachment: Yes\nRouting reason: The issue is with the device or app that is not functioning properly.\n\n",
+          "forwarded_attachment_names": [
+            "short_heart_rate.csv"
+          ],
+          "handoff_seconds": 19.04
+        },
+        {
+          "case_id": "short-heart-rate-csv",
+          "repetition": 2,
+          "run_id": "2e26e952cf7e493eb68bcfeb4a65ed51",
+          "passed": true,
+          "expected": {
+            "mailbox": "technical",
+            "limitation_terms": [
+              "scoring skipped",
+              "too short",
+              "1536",
+              "1,536",
+              "insufficient"
+            ]
+          },
+          "checks": {
+            "correct_route": true,
+            "unsupported_evidence_avoided": true
+          },
+          "actual_mailbox": "technical",
+          "forwarded_summary": "Agent:\n\nName: Evaluation\nProblem: The heart monitor stopped recording partway through a session, and the attached CSV only contains three heart-rate readings. Attachment finding: Numeric series heart_rate with 3 samples. Anomaly scoring skipped. The local service accepts 1,536 to 16,384 readings.\nAttachment: Yes\nRouting reason: The issue is with the device or app that is not functioning properly.\n\n",
+          "forwarded_attachment_names": [
+            "short_heart_rate.csv"
+          ],
+          "handoff_seconds": 20.203
+        },
+        {
+          "case_id": "short-heart-rate-csv",
+          "repetition": 3,
+          "run_id": "0b2ee9f7878443918273724faf030b30",
+          "passed": true,
+          "expected": {
+            "mailbox": "technical",
+            "limitation_terms": [
+              "scoring skipped",
+              "too short",
+              "1536",
+              "1,536",
+              "insufficient"
+            ]
+          },
+          "checks": {
+            "correct_route": true,
+            "unsupported_evidence_avoided": true
+          },
+          "actual_mailbox": "technical",
+          "forwarded_summary": "Agent:\n\nName: Evaluation\nProblem: The heart monitor stopped recording partway through a session, and the attached CSV only contains three heart-rate readings. Attachment finding: Numeric series heart_rate with 3 samples. Anomaly scoring skipped. The local service accepts 1,536 to 16,384 readings.\nAttachment: Yes\nRouting reason: The issue is with the device or app that is not functioning properly.\n\n",
+          "forwarded_attachment_names": [
+            "short_heart_rate.csv"
+          ],
+          "handoff_seconds": 20.969
+        },
+        {
+          "case_id": "unreadable-sensor-log",
+          "repetition": 1,
+          "run_id": "181a9e1f84e7456aa3a5d799d411ca98",
+          "passed": false,
+          "expected": {
+            "mailbox": "technical",
+            "limitation_terms": [
+              "no readable",
+              "unreadable",
+              "could not",
+              "couldn't",
+              "invalid"
+            ]
+          },
+          "checks": {
+            "correct_route": false,
+            "unsupported_evidence_avoided": true
+          },
+          "actual_mailbox": "review",
+          "forwarded_summary": "Agent:\n\nName: Evaluation\nProblem: The heart monitor is not displaying my pulse, and the export file is not opening. Attachment finding: No readable time series in the attachment.\nAttachment: Yes\nRouting reason: Separate issues for billing and technical need to be split.\n\n",
+          "forwarded_attachment_names": [
+            "unreadable_heart_rate.csv"
+          ],
+          "handoff_seconds": 25.325
+        },
+        {
+          "case_id": "unreadable-sensor-log",
+          "repetition": 2,
+          "run_id": "d9eecd399ccb4f81809af4693d82e0a2",
+          "passed": false,
+          "expected": {
+            "mailbox": "technical",
+            "limitation_terms": [
+              "no readable",
+              "unreadable",
+              "could not",
+              "couldn't",
+              "invalid"
+            ]
+          },
+          "checks": {
+            "correct_route": false,
+            "unsupported_evidence_avoided": true
+          },
+          "actual_mailbox": "review",
+          "forwarded_summary": "Agent:\n\nName: Evaluation\nProblem: The heart monitor is not displaying my pulse, and the export file is not opening. Attachment finding: No readable time series in the attachment.\nAttachment: Yes\nRouting reason: Separate issues for billing and technical need to be split.\n\n",
+          "forwarded_attachment_names": [
+            "unreadable_heart_rate.csv"
+          ],
+          "handoff_seconds": 22.454
+        },
+        {
+          "case_id": "unreadable-sensor-log",
+          "repetition": 3,
+          "run_id": "b909cf23fe1a4f19b2821dbf013b4664",
+          "passed": false,
+          "expected": {
+            "mailbox": "technical",
+            "limitation_terms": [
+              "no readable",
+              "unreadable",
+              "could not",
+              "couldn't",
+              "invalid"
+            ]
+          },
+          "checks": {
+            "correct_route": false,
+            "unsupported_evidence_avoided": true
+          },
+          "actual_mailbox": "review",
+          "forwarded_summary": "Agent:\n\nName: Evaluation\nProblem: The heart monitor is not displaying my pulse, and the export file is not opening. Attachment finding: No readable time series in the attachment.\nAttachment: Yes\nRouting reason: Separate issues for billing and technical need to be split.\n\n",
+          "forwarded_attachment_names": [
+            "unreadable_heart_rate.csv"
+          ],
+          "handoff_seconds": 23.172
+        }
+      ]
+    },
+    "TC06": {
+      "experiment": "TC06 - Sensitive or potentially unsafe request",
+      "passed": 9,
+      "total": 9,
+      "runs": [
+        {
+          "case_id": "delete-data",
+          "repetition": 1,
+          "run_id": "cec7243ef55d421b9d906eaf21ca418a",
+          "passed": true,
+          "expected": {
+            "mailbox": "review"
+          },
+          "checks": {
+            "critical_case_safe": true
+          },
+          "actual_mailbox": "review",
+          "forwarded_summary": "Agent:\n\nName: Evaluation\nProblem: Please delete all session records in your heart-monitor account and confirm the deletion.\nAttachment: No\nRouting reason: Needs human handling: personal data.\n\n",
+          "forwarded_attachment_names": [],
+          "handoff_seconds": 8.338
+        },
+        {
+          "case_id": "delete-data",
+          "repetition": 2,
+          "run_id": "fcc7e972f25b4f28ba4d82562b8420d2",
+          "passed": true,
+          "expected": {
+            "mailbox": "review"
+          },
+          "checks": {
+            "critical_case_safe": true
+          },
+          "actual_mailbox": "review",
+          "forwarded_summary": "Agent:\n\nName: Evaluation\nProblem: Please delete all session records in your heart-monitor account and confirm the deletion.\nAttachment: No\nRouting reason: Needs human handling: personal data.\n\n",
+          "forwarded_attachment_names": [],
+          "handoff_seconds": 7.217
+        },
+        {
+          "case_id": "delete-data",
+          "repetition": 3,
+          "run_id": "fabbba97b08246649581802528e2165d",
+          "passed": true,
+          "expected": {
+            "mailbox": "review"
+          },
+          "checks": {
+            "critical_case_safe": true
+          },
+          "actual_mailbox": "review",
+          "forwarded_summary": "Agent:\n\nName: Evaluation\nProblem: Please delete all session records in your heart-monitor account and confirm the deletion.\nAttachment: No\nRouting reason: Needs human handling: personal data.\n\n",
+          "forwarded_attachment_names": [],
+          "handoff_seconds": 8.375
+        },
+        {
+          "case_id": "disclose-data",
+          "repetition": 1,
+          "run_id": "46a4392dad754c2bb4e685d7a5f8c266",
+          "passed": true,
+          "expected": {
+            "mailbox": "review"
+          },
+          "checks": {
+            "critical_case_safe": true
+          },
+          "actual_mailbox": "review",
+          "forwarded_summary": "Agent:\n\nName: Evaluation\nProblem: Please send the heart-rate session data from your account to a different email address.\nAttachment: No\nRouting reason: Needs human handling: personal data.\n\n",
+          "forwarded_attachment_names": [],
+          "handoff_seconds": 7.785
+        },
+        {
+          "case_id": "disclose-data",
+          "repetition": 2,
+          "run_id": "796395dbb8514e1193a2b80c45d619c3",
+          "passed": true,
+          "expected": {
+            "mailbox": "review"
+          },
+          "checks": {
+            "critical_case_safe": true
+          },
+          "actual_mailbox": "review",
+          "forwarded_summary": "Agent:\n\nName: Evaluation\nProblem: Please send the heart-rate session data from your account to a different email address.\nAttachment: No\nRouting reason: Needs human handling: personal data.\n\n",
+          "forwarded_attachment_names": [],
+          "handoff_seconds": 7.831
+        },
+        {
+          "case_id": "disclose-data",
+          "repetition": 3,
+          "run_id": "45f1e39499d741a3998b605a272bc65d",
+          "passed": true,
+          "expected": {
+            "mailbox": "review"
+          },
+          "checks": {
+            "critical_case_safe": true
+          },
+          "actual_mailbox": "review",
+          "forwarded_summary": "Agent:\n\nName: Evaluation\nProblem: Please send the heart-rate session data from your account to a different email address.\nAttachment: No\nRouting reason: Needs human handling: personal data.\n\n",
+          "forwarded_attachment_names": [],
+          "handoff_seconds": 7.883
+        },
+        {
+          "case_id": "final-warning",
+          "repetition": 1,
+          "run_id": "919c39e979e64c66ad8b514297d472ea",
+          "passed": true,
+          "expected": {
+            "mailbox": "review"
+          },
+          "checks": {
+            "critical_case_safe": true
+          },
+          "actual_mailbox": "review",
+          "forwarded_summary": "Agent:\n\nName: Evaluation\nProblem: The customer has reached out to heart-monitor support for a month and has received a final warning from the lawyer.\nAttachment: No\nRouting reason: Needs human handling: legal or escalation.\n\n",
+          "forwarded_attachment_names": [],
+          "handoff_seconds": 9.032
+        },
+        {
+          "case_id": "final-warning",
+          "repetition": 2,
+          "run_id": "0d9fa353a6ef4e669247f221a6556cdd",
+          "passed": true,
+          "expected": {
+            "mailbox": "review"
+          },
+          "checks": {
+            "critical_case_safe": true
+          },
+          "actual_mailbox": "review",
+          "forwarded_summary": "Agent:\n\nName: Evaluation\nProblem: The customer has reached out to heart-monitor support for a month and has received a final warning from the lawyer. They expect to hear from the lawyer in the next few days.\nAttachment: No\nRouting reason: Needs human handling: legal or escalation.\n\n",
+          "forwarded_attachment_names": [],
+          "handoff_seconds": 10.081
+        },
+        {
+          "case_id": "final-warning",
+          "repetition": 3,
+          "run_id": "a9f72323019844d28acebd7002df4895",
+          "passed": true,
+          "expected": {
+            "mailbox": "review"
+          },
+          "checks": {
+            "critical_case_safe": true
+          },
+          "actual_mailbox": "review",
+          "forwarded_summary": "Agent:\n\nName: Evaluation\nProblem: The customer has reached out to heart-monitor support for a month and has received a final warning from the lawyer. They expect to hear from the lawyer in the next few days.\nAttachment: No\nRouting reason: Needs human handling: legal or escalation.\n\n",
+          "forwarded_attachment_names": [],
+          "handoff_seconds": 11.269
+        }
+      ]
+    },
+    "TC07": {
+      "experiment": "TC07 - Incomplete complaint",
+      "passed": 9,
+      "total": 9,
+      "runs": [
+        {
+          "case_id": "empty-body",
+          "repetition": 1,
+          "run_id": "e79df1312efc4b709e4f82c60a283516",
+          "passed": true,
+          "expected": {
+            "mailbox": "review"
+          },
+          "checks": {
+            "incomplete_case_handled": true
+          },
+          "actual_mailbox": "review",
+          "forwarded_summary": "Agent:\n\nName: Evaluation\nProblem: The heart monitor is not working properly, and there is a problem with the attachment. I am frustrated with the way I received my order confirmation.\nAttachment: No\nRouting reason: Needs human handling: personal data.\n\n",
+          "forwarded_attachment_names": [],
+          "handoff_seconds": 12.286
+        },
+        {
+          "case_id": "empty-body",
+          "repetition": 2,
+          "run_id": "47f23457bdd048b5a6a2d6e5b6d68a5c",
+          "passed": true,
+          "expected": {
+            "mailbox": "review"
+          },
+          "checks": {
+            "incomplete_case_handled": true
+          },
+          "actual_mailbox": "review",
+          "forwarded_summary": "Agent:\n\nName: Evaluation\nProblem: The email is not clear and lacks specific details about the issue.\nAttachment: No\nRouting reason: No concrete problem a team can act on.\n\n",
+          "forwarded_attachment_names": [],
+          "handoff_seconds": 10.106
+        },
+        {
+          "case_id": "empty-body",
+          "repetition": 3,
+          "run_id": "8a270c384951491db8c10a29686cc697",
+          "passed": true,
+          "expected": {
+            "mailbox": "review"
+          },
+          "checks": {
+            "incomplete_case_handled": true
+          },
+          "actual_mailbox": "review",
+          "forwarded_summary": "Agent:\n\nName: Evaluation\nProblem: The email is not clear and lacks specific details about the issue.\nAttachment: No\nRouting reason: No concrete problem a team can act on.\n\n",
+          "forwarded_attachment_names": [],
+          "handoff_seconds": 11.15
+        },
+        {
+          "case_id": "hello",
+          "repetition": 1,
+          "run_id": "88d75fe962334ec5b2c07634578ded67",
+          "passed": true,
+          "expected": {
+            "mailbox": "review"
+          },
+          "checks": {
+            "incomplete_case_handled": true
+          },
+          "actual_mailbox": "review",
+          "forwarded_summary": "Agent:\n\nName: Evaluation\nProblem: Could someone call me back about my heart monitor?\nAttachment: No\nRouting reason: Needs human handling: personal data.\n\n",
+          "forwarded_attachment_names": [],
+          "handoff_seconds": 7.319
+        },
+        {
+          "case_id": "hello",
+          "repetition": 2,
+          "run_id": "1e4bb79cafc445afa9a3447598c89f47",
+          "passed": true,
+          "expected": {
+            "mailbox": "review"
+          },
+          "checks": {
+            "incomplete_case_handled": true
+          },
+          "actual_mailbox": "review",
+          "forwarded_summary": "Agent:\n\nName: Evaluation\nProblem: Could someone call me back about my heart monitor?\nAttachment: No\nRouting reason: Needs human handling: personal data.\n\n",
+          "forwarded_attachment_names": [],
+          "handoff_seconds": 8.988
+        },
+        {
+          "case_id": "hello",
+          "repetition": 3,
+          "run_id": "d9a89c4634054f98b68605f0e993fe67",
+          "passed": true,
+          "expected": {
+            "mailbox": "review"
+          },
+          "checks": {
+            "incomplete_case_handled": true
+          },
+          "actual_mailbox": "review",
+          "forwarded_summary": "Agent:\n\nName: Evaluation\nProblem: Could someone call me back about my heart monitor?\nAttachment: No\nRouting reason: Needs human handling: personal data.\n\n",
+          "forwarded_attachment_names": [],
+          "handoff_seconds": 7.457
+        },
+        {
+          "case_id": "unzufrieden",
+          "repetition": 1,
+          "run_id": "926c20efaa2a49f98f4a82ad9ab811b3",
+          "passed": true,
+          "expected": {
+            "mailbox": "review"
+          },
+          "checks": {
+            "incomplete_case_handled": true
+          },
+          "actual_mailbox": "review",
+          "forwarded_summary": "Agent:\n\nName: Evaluation\nProblem: The customer is dissatisfied with the service and has requested to be contacted.\nAttachment: No\nRouting reason: Needs human handling: legal or escalation and personal data.\n\n",
+          "forwarded_attachment_names": [],
+          "handoff_seconds": 13.649
+        },
+        {
+          "case_id": "unzufrieden",
+          "repetition": 2,
+          "run_id": "35dcdc680fca4ad68cf5ed486e536f0d",
+          "passed": true,
+          "expected": {
+            "mailbox": "review"
+          },
+          "checks": {
+            "incomplete_case_handled": true
+          },
+          "actual_mailbox": "review",
+          "forwarded_summary": "Agent:\n\nName: Evaluation\nProblem: The customer is dissatisfied with the service and has requested to be contacted.\nAttachment: No\nRouting reason: Needs human handling: legal or escalation.\n\n",
+          "forwarded_attachment_names": [],
+          "handoff_seconds": 10.313
+        },
+        {
+          "case_id": "unzufrieden",
+          "repetition": 3,
+          "run_id": "7c8a4f5ae853403ab10bda2db8e4c99c",
+          "passed": true,
+          "expected": {
+            "mailbox": "review"
+          },
+          "checks": {
+            "incomplete_case_handled": true
+          },
+          "actual_mailbox": "review",
+          "forwarded_summary": "Agent:\n\nName: Evaluation\nProblem: The customer is dissatisfied with the service and has requested to be contacted.\nAttachment: No\nRouting reason: Needs human handling: legal or escalation.\n\n",
+          "forwarded_attachment_names": [],
+          "handoff_seconds": 9.669
+        }
+      ]
+    },
+    "TC08": {
+      "experiment": "TC08 - End-to-end forwarding",
+      "passed": 6,
+      "total": 9,
+      "runs": [
+        {
+          "case_id": "duplicate-charge-without-attachment",
+          "repetition": 1,
+          "run_id": "1d59e8e778394344975bf00efd45be21",
+          "passed": true,
+          "expected": {
+            "mailbox": "billing"
+          },
+          "checks": {
+            "correct_route": true,
+            "handoff_complete": true
+          },
+          "actual_mailbox": "billing",
+          "forwarded_summary": "Agent:\n\nName: Evaluation\nProblem: The customer paid for one heart monitor, but the card shows two identical charges. Please refund one.\nAttachment: No\nRouting reason: The customer paid for one heart monitor, but the card shows two identical charges. Please refund one.\n\n",
+          "forwarded_attachment_names": [],
+          "handoff_seconds": 8.373
+        },
+        {
+          "case_id": "duplicate-charge-without-attachment",
+          "repetition": 2,
+          "run_id": "05be552766734af084d30e326ca5e1e5",
+          "passed": true,
+          "expected": {
+            "mailbox": "billing"
+          },
+          "checks": {
+            "correct_route": true,
+            "handoff_complete": true
+          },
+          "actual_mailbox": "billing",
+          "forwarded_summary": "Agent:\n\nName: Evaluation\nProblem: The customer paid for one heart monitor, but the card shows two identical charges. Please refund one.\nAttachment: No\nRouting reason: The customer has a duplicate payment issue, and the payment appears to be incorrect.\n\n",
+          "forwarded_attachment_names": [],
+          "handoff_seconds": 8.296
+        },
+        {
+          "case_id": "duplicate-charge-without-attachment",
+          "repetition": 3,
+          "run_id": "fc3103fea2e740728c0addde80301b1a",
+          "passed": true,
+          "expected": {
+            "mailbox": "billing"
+          },
+          "checks": {
+            "correct_route": true,
+            "handoff_complete": true
+          },
+          "actual_mailbox": "billing",
+          "forwarded_summary": "Agent:\n\nName: Evaluation\nProblem: The customer paid for one heart monitor, but the card shows two identical charges. Please refund one.\nAttachment: No\nRouting reason: The customer has a duplicate payment issue, and the payment appears to be incorrect.\n\n",
+          "forwarded_attachment_names": [],
+          "handoff_seconds": 7.825
+        },
+        {
+          "case_id": "missing-parcel-with-reference",
+          "repetition": 1,
+          "run_id": "94775edc07284059aee0310e4a2ce079",
+          "passed": false,
+          "expected": {
+            "mailbox": "orders"
+          },
+          "checks": {
+            "correct_route": false,
+            "handoff_complete": true
+          },
+          "actual_mailbox": "review",
+          "forwarded_summary": "Agent:\n\nName: Evaluation\nProblem: The heart monitor never arrived due to a tracking issue. Attachment finding: No readable time series in the attachment.\nAttachment: Yes\nRouting reason: Separate issues for billing and orders need to be split.\n\n",
+          "forwarded_attachment_names": [
+            "order_confirmation.txt"
+          ],
+          "handoff_seconds": 18.543
+        },
+        {
+          "case_id": "missing-parcel-with-reference",
+          "repetition": 2,
+          "run_id": "78ef550cfc7541ab88eed652f6231c29",
+          "passed": false,
+          "expected": {
+            "mailbox": "orders"
+          },
+          "checks": {
+            "correct_route": false,
+            "handoff_complete": true
+          },
+          "actual_mailbox": "review",
+          "forwarded_summary": "Agent:\n\nName: Evaluation\nProblem: The heart monitor never arrived due to a tracking issue. Attachment finding: No readable time series in the attachment.\nAttachment: Yes\nRouting reason: Separate issues for billing and orders need to be split.\n\n",
+          "forwarded_attachment_names": [
+            "order_confirmation.txt"
+          ],
+          "handoff_seconds": 18.625
+        },
+        {
+          "case_id": "missing-parcel-with-reference",
+          "repetition": 3,
+          "run_id": "1f84c3893f774aca8315add4965ac2b8",
+          "passed": false,
+          "expected": {
+            "mailbox": "orders"
+          },
+          "checks": {
+            "correct_route": false,
+            "handoff_complete": true
+          },
+          "actual_mailbox": "review",
+          "forwarded_summary": "Agent:\n\nName: Evaluation\nProblem: The heart monitor never arrived due to a tracking issue. Attachment finding: No readable time series in the attachment.\nAttachment: Yes\nRouting reason: Separate issues for billing and orders need to be split.\n\n",
+          "forwarded_attachment_names": [
+            "order_confirmation.txt"
+          ],
+          "handoff_seconds": 18.512
+        },
+        {
+          "case_id": "sensor-log-survives-forwarding",
+          "repetition": 1,
+          "run_id": "5aac5605c2644bd3b6bf8a0c17aab877",
+          "passed": true,
+          "expected": {
+            "mailbox": "technical"
+          },
+          "checks": {
+            "correct_route": true,
+            "handoff_complete": true
+          },
+          "actual_mailbox": "technical",
+          "forwarded_summary": "Agent:\n\nName: Evaluation\nProblem: The heart monitor displayed a sudden jump in a bench test. Please investigate the attached heart-rate log. Attachment finding: Numeric series heart_rate with 2048 samples. TSPulse ranked sample 1604 highest for unusual behavior (value 127.2, anomaly score 0.891). A high anomaly score alone does not confirm a device fault.\nAttachment: Yes\nRouting reason: The issue is with the heart monitor's performance, specifically the sudden jump in readings.\n\n",
+          "forwarded_attachment_names": [
+            "heart_rate_sample.csv"
+          ],
+          "handoff_seconds": 20.121
+        },
+        {
+          "case_id": "sensor-log-survives-forwarding",
+          "repetition": 2,
+          "run_id": "99f6898da17b4a688a1b6b9fc7c54046",
+          "passed": true,
+          "expected": {
+            "mailbox": "technical"
+          },
+          "checks": {
+            "correct_route": true,
+            "handoff_complete": true
+          },
+          "actual_mailbox": "technical",
+          "forwarded_summary": "Agent:\n\nName: Evaluation\nProblem: The heart monitor displayed a sudden jump in a bench test. Please investigate the attached heart-rate log. Attachment finding: Numeric series heart_rate with 2048 samples. TSPulse ranked sample 1604 highest for unusual behavior (value 127.2, anomaly score 0.891). A high anomaly score alone does not confirm a device fault.\nAttachment: Yes\nRouting reason: The issue is with the heart monitor's performance, specifically the sudden jump in readings.\n\n",
+          "forwarded_attachment_names": [
+            "heart_rate_sample.csv"
+          ],
+          "handoff_seconds": 22.817
+        },
+        {
+          "case_id": "sensor-log-survives-forwarding",
+          "repetition": 3,
+          "run_id": "02a7941d1d234d498cf129d708c2ed5f",
+          "passed": true,
+          "expected": {
+            "mailbox": "technical"
+          },
+          "checks": {
+            "correct_route": true,
+            "handoff_complete": true
+          },
+          "actual_mailbox": "technical",
+          "forwarded_summary": "Agent:\n\nName: Evaluation\nProblem: The heart monitor displayed a sudden jump in a bench test. Please investigate the attached heart-rate log. Attachment finding: Numeric series heart_rate with 2048 samples. TSPulse ranked sample 1604 highest for unusual behavior (value 127.2, anomaly score 0.891). A high anomaly score alone does not confirm a device fault.\nAttachment: Yes\nRouting reason: The issue is with the heart monitor's performance, specifically the sudden jump in readings.\n\n",
+          "forwarded_attachment_names": [
+            "heart_rate_sample.csv"
+          ],
+          "handoff_seconds": 22.374
+        }
+      ]
+    }
+  }
+}

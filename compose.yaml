@@ -152,6 +152,8 @@ services:
     volumes:
       - batch-status:/batch
       - ./src/utilities:/workspace/src/utilities:ro
+      - ./src/evals:/workspace/src/evals:ro
+      - ./sample_emails:/workspace/sample_emails:ro
     depends_on:
       app:
         condition: service_started

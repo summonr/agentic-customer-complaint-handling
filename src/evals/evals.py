@@ -1,13 +1,13 @@
 """Run each framework scenario three times and record its checks in MLflow."""
 
 import argparse
-import json
 from importlib import import_module
 from itertools import product
-from pathlib import Path
 from uuid import uuid4
 
 import mlflow
+
+from evals.scenarios import load_cases
 
 SCENARIOS = {
     "TC01": "tc01_standard_routing",
@@ -21,15 +21,6 @@ SCENARIOS = {
 }
 
 REPETITIONS = 3
-CASE_DIR = Path(__file__).with_name("scenarios")
-
-
-def load_cases(tc_id: str) -> list[dict]:
-    cases = json.loads((CASE_DIR / f"{tc_id.lower()}.json").read_text(encoding="utf-8"))
-    case_ids = [case["id"] for case in cases]
-    if not case_ids or len(case_ids) != len(set(case_ids)):
-        raise ValueError(f"{tc_id} needs at least one case and unique case IDs.")
-    return cases
 
 
 def record_case(check_case, case: dict) -> tuple[bool, str]:
