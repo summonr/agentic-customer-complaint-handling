@@ -51,7 +51,10 @@ def deliver(subject: str, body: str, attachment: tuple[str, bytes] | None = None
     arrived = monotonic()
     mailbox, delivered = mailpit.wait_for_routing(message_id, timeout=330)
     elapsed = monotonic() - arrived
-    mailpit_id = delivered["ID"]
+    return read_delivery(mailbox, delivered["ID"], message_id, elapsed)
+
+
+def read_delivery(mailbox: str, mailpit_id: str, message_id: str, elapsed: float) -> Delivery:
     raw = mailpit.request(mailbox, "GET", f"{mailpit.message_path(mailpit_id)}/raw").content
     forwarded = BytesParser(policy=default).parsebytes(raw)
     plain = forwarded.get_body(preferencelist=("plain",))

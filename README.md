@@ -27,13 +27,15 @@ Stop the stack with `docker compose down`. If startup fails, check `docker compo
 
 ### Batch admin
 
-Open the [Pilot simulator](http://localhost:8501) with the stack running.
+Open the [Triagent simulator](http://localhost:8501) with the stack running.
 
 1. Choose **Config batch**. Set the interval between sends, the email count for each expected mailbox, and the percentage with attachments. For a first run, try two Technical Support emails at 50% and zero for the other mailboxes. One email will have a sensor log.
 2. Click **Apply**, then **Start**. Watch each email move from Central through Qwen to its actual destination. If Qwen inspects a sensor log, the diagram shows the request to TSPulse and the result returning to Qwen.
 3. Click **Correct** or **Wrong**, then expand a subject to read the email, compare the expected and actual mailbox, or open the delivered copy in Mailpit. **Stop** pauses new sends, **Resume** continues the batch, and **Reset** clears the view. Emails already sent continue routing.
 
 The simulator samples from 320 synthetic email versions across Billing, Orders & Delivery, Technical Support, and Manual Review. Each mailbox has 40 versions with a file and 40 without. A batch draws each version at most once. Each mailbox's attachment count rounds to the nearest whole email, with halves rounded up. The UI, scheduler, and samples live in [services/admin](services/admin).
+
+To see all KPIs, choose **Config batch → Email set → Evaluation cases**. The simulator runs the 24 fixed cases once. It scores attachment evidence on TC03 and TC04, sensitive routing on TC06, and complete handoffs on TC08. The cost row shows the business case projection. Use the evaluation command below for the three-repetition MLflow runs.
 
 ## Develop locally
 

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pilot simulator</title>
+<title>Triagent simulator</title>
 <style>
 * { box-sizing: border-box; }
 html, body { margin: 0; overflow: hidden; overscroll-behavior: none; }
@@ -17,7 +17,7 @@ main {
   display: flex;
   flex-direction: column;
   gap: clamp(8px, 1.8vh, 18px);
-  max-width: 1150px;
+  max-width: 1450px;
   height: 100%;
   margin: auto;
   padding: clamp(10px, 3vh, 32px) clamp(12px, 3vw, 32px);
@@ -41,18 +41,26 @@ button.primary { background: #195dc1; color: #fff; border-color: #195dc1; }
 button:disabled { opacity: .46; cursor: default; }
 :focus-visible { outline: 3px solid #77b6ff; outline-offset: 2px; }
 button span { margin-right: 6px; }
-.panel {
+.dashboard {
   display: grid;
-  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  grid-template-columns: minmax(0, 1fr) minmax(270px, 320px);
+  gap: clamp(8px, 1.5vw, 20px);
   flex: 1;
+  min-height: 0;
+}
+.panel, .kpi-panel {
   min-height: 0;
   border: 1px solid #c6d9ed;
   border-radius: 18px;
   background: white;
   box-shadow: 0 10px 40px #4075a610;
+}
+.panel {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
   overflow: hidden;
 }
-.panel header, dialog header {
+.panel header, .kpi-panel header, dialog header {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -87,6 +95,27 @@ path.tool-route { stroke: #6999cb; stroke-dasharray: 4 4; }
 .counter:hover { background: #e7f2ff; border-color: #82addd; }
 .counter strong { font-size: 24px; }
 .counter::after { content: "›"; color: #50779d; margin-left: 3px; }
+.kpi-panel { overflow: auto; overscroll-behavior: contain; }
+.kpi-panel header { background: #f5faff; }
+.kpi-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.kpi-table :is(th, td) { padding: 8px 6px; text-align: left; vertical-align: top; }
+.kpi-table :is(th, td):first-child { padding-left: 12px; }
+.kpi-table :is(th, td):last-child { padding-right: 12px; }
+.kpi-table thead { color: #496784; }
+.kpi-table tbody tr { border-top: 1px solid #dfebf6; }
+.kpi-table tbody th { font-weight: 600; }
+.kpi-value { white-space: nowrap; font-weight: 650; font-variant-numeric: tabular-nums; }
+.kpi-detail { display: block; color: #496784; font-size: 11px; margin-top: 3px; }
+.kpi-detail:empty { display: none; }
+.kpi-target, .kpi-badge { white-space: nowrap; }
+.kpi-badge {
+  display: table; margin-top: 3px; padding: 2px 5px; border-radius: 5px;
+  background: #edf3f9; color: #496784; font-size: 11px; font-weight: 600;
+  transition: background-color .25s, color .25s;
+}
+.kpi-badge[data-status="met"] { color: #176441; background: #dcf4e8; }
+.kpi-badge[data-status="below"] { color: #982e2e; background: #fde8e6; }
+@media (prefers-reduced-motion: reduce) { .kpi-badge { transition: none; } }
 .hint { margin: 12px 0 0; color: #4a6787; }
 #notice { margin: 0; }
 #notice:empty, #settings-error:empty { display: none; }
@@ -110,6 +139,9 @@ dialog header, dialog footer { flex: none; background: #f6faff; }
 #settings label { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 #settings input { width: 70px; padding: 6px 8px; border: 1px solid #aac4de; border-radius: 6px; font: inherit; }
 .config-grid { display: grid; grid-template-columns: minmax(0, 1fr) 52px 88px; gap: 8px; align-items: center; margin-top: 14px; }
+.config-grid[hidden] { display: none; }
+#dataset { max-width: 65%; padding: 6px 8px; border: 1px solid #aac4de; border-radius: 6px; background: white; font: inherit; color: inherit; }
+#settings label + label { margin-top: 8px; }
 .config-grid .grid-head { color: #4a6787; font-size: 12px; }
 #settings .config-grid input { width: 100%; min-width: 0; }
 .percentage { display: flex; align-items: center; gap: 4px; }
@@ -124,6 +156,9 @@ dialog header, dialog footer { flex: none; background: #f6faff; }
 .email-body { white-space: pre-wrap; line-height: 1.5; }
 .results-list a { color: #1a59a4; }
 
+@media (max-width: 760px) and (orientation: portrait), (max-width: 559px) {
+  .dashboard { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) minmax(0, 37%); }
+}
 @media (max-width: 540px) {
   .toolbar { gap: 4px; }
   .toolbar button { padding: 8px; }
@@ -134,7 +169,7 @@ dialog header, dialog footer { flex: none; background: #f6faff; }
 @media (max-height: 480px) and (min-width: 560px) {
   main { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto minmax(0, 1fr) auto; align-items: center; gap: 5px 16px; padding: 6px 12px; }
   h1 { font-size: 26px; }
-  .panel { align-self: stretch; grid-column: 1 / -1; }
+  .dashboard { align-self: stretch; grid-column: 1 / -1; }
   #notice { grid-column: 1 / -1; }
   .toolbar button, .counter { padding: 5px 10px; }
   #current { padding-block: 4px; }
@@ -142,7 +177,7 @@ dialog header, dialog footer { flex: none; background: #f6faff; }
 }
 </style>
 </head>
-<body><main><h1>Pilot simulator</h1>
+<body><main><h1>Triagent simulator</h1>
 <div class="toolbar">
 <button class="primary" id="start"><span aria-hidden="true">▶</span>Start</button>
 <button id="stop"><span aria-hidden="true">■</span>Stop</button>
@@ -153,6 +188,7 @@ dialog header, dialog footer { flex: none; background: #f6faff; }
   <header><h2 id="settings-title">Configure batch simulation</h2></header>
   <form id="settings">
     <div class="dialog-body">
+      <label>Email set<select name="dataset" id="dataset"><option value="random">Random emails</option><option value="evaluation">Evaluation cases</option></select></label>
       <label>Seconds between sends<input name="seconds" type="number" min=".25" max="300" step=".25" required></label>
       <div id="inputs" class="config-grid"><span class="grid-head">Expected mailbox</span><span class="grid-head">Emails</span><span class="grid-head">Attached (%)</span></div>
       <p class="hint" id="attached-preview"></p>
@@ -161,6 +197,7 @@ dialog header, dialog footer { flex: none; background: #f6faff; }
     <footer><button class="primary">Apply</button><button type="button" id="cancel">Cancel</button></footer>
   </form>
 </dialog>
+<div class="dashboard">
 <section class="panel"><header><h2>Email workflow</h2><span class="status" id="status">Connecting…</span></header>
 <div class="canvas"><svg id="workflow" viewBox="0 0 980 377" role="img" aria-labelledby="diagram"><title id="diagram">Email flows from Central to Qwen. Qwen can inspect an attachment, call TSPulse for eligible sensor readings, and use its response before routing.</title>
 <defs><linearGradient id="paper" x2=".6" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#b6dbff"/></linearGradient>
@@ -185,6 +222,14 @@ dialog header, dialog footer { flex: none; background: #f6faff; }
 <div id="current" aria-live="polite"></div>
 <div class="metrics"><button class="counter" id="show-correct" aria-haspopup="dialog" aria-controls="results"><strong id="correct">0</strong>Correct</button>
 <button class="counter" id="show-wrong" aria-haspopup="dialog" aria-controls="results"><strong id="wrong">0</strong>Wrong</button><small id="progress"></small></div></section>
+<aside class="kpi-panel" aria-labelledby="kpi-title" tabindex="0">
+  <header><h2 id="kpi-title">Pilot KPIs</h2></header>
+  <table class="kpi-table" aria-labelledby="kpi-title">
+    <thead><tr><th scope="col">Metric</th><th scope="col">Result</th><th scope="col">Target</th></tr></thead>
+    <tbody id="kpi-rows"></tbody>
+  </table>
+</aside>
+</div>
 <dialog id="results" aria-labelledby="result-title"><header><h2 id="result-title"></h2><button id="dismiss">Close</button></header><div class="dialog-body results-list" id="result-list"></div></dialog>
 <p id="notice" class="hint" role="status"></p></main>
 <script>
@@ -282,12 +327,13 @@ function updateWorkflow(rows,newBatch){
 function draw(s){
  const newBatch=batchId!==s.batch;
  if(newBatch){previous.clear();tails.clear();$("tokens").replaceChildren();batchId=s.batch; if($("results").open)$("results").close()}
- state=s;const config=draft||s.config;const rows=s.emails,total=keys.reduce((n,k)=>n+config[k],0);
+ state=s;const config=draft||s.config;const rows=s.emails;
+ const total=config.dataset==="evaluation"?s.evaluation.count:keys.reduce((n,k)=>n+config[k],0);
  $("start").disabled=busy||!["ready","paused"].includes(s.mode);$("start").lastChild.textContent=s.mode==="paused"?"Resume":"Start";
  $("stop").disabled=busy||s.mode!=="running";$("reset").disabled=busy||s.mode==="ready";$("config").disabled=busy||s.mode!=="ready";
- $("status").textContent=({ready:"Ready",running:"Running",paused:"Sends paused",complete:"Complete"})[s.mode];
+ $("status").textContent=({ready:"Ready",running:"Running",paused:"Sends paused",complete:s.failed?"Complete with failures":"Complete"})[s.mode];
  $("correct").textContent=s.correct;$("wrong").textContent=s.wrong;
- $("progress").textContent=(s.correct+s.wrong)+" / "+total+" delivered"+(s.failed?" · "+s.failed+" send errors":"");
+ $("progress").textContent=(s.correct+s.wrong)+" / "+total+" delivered"+(s.failed?" · "+s.failed+" failed":"");
  const queued=rows.filter(r=>r.status==="Queued").length;
  $("waiting").textContent=queued?queued+" queued":"Inbox";
  const working=rows.find(r=>processing.includes(r.status));
@@ -295,6 +341,7 @@ function draw(s){
  const current=working?(working.tool_started && !working.tool_finished?"TSPulse scoring readings":working.status)+" · "+working.subject:s.mode==="ready"?"Configured for "+total+" emails, one every "+config.seconds+" s.":s.mode==="paused"?"New sends are paused. Submitted emails continue routing.":s.mode==="complete"?"Simulation finished.":"Waiting for the next handoff…";
  if($("current").textContent!==current)$("current").textContent=current;
  for(const k of keys)$("count-"+k).textContent=rows.filter(r=>r.status==="Delivered"&&r.mailbox===k).length;
+ updateKpis(s,config.dataset);
  updateWorkflow(rows,newBatch);
  if($("results").open)updateResults();
 }
@@ -305,6 +352,77 @@ function element(tag,text){
  const el=document.createElement(tag);
  el.textContent=text;
  return el;
+}
+
+const kpiCells=new Map();
+const handoffTargetSeconds=7.5*60;
+const costTargetCHF=10;
+const modeledCostCHF=2.87;
+for(const [id,label,target] of [
+ ["routing","Correct routing","≥90%"],
+ ["automation","Eligible auto-routed","≥60%"],
+ ["evidence","Correct attachment evidence","≥85%"],
+ ["handoff","End-to-end handoffs","≥95%"],
+ ["safety","Sensitive cases missed","0"],
+ ["time","Median handoff time","≤7m 30s"],
+ ["cost","Modeled cost per complaint",`≤CHF ${costTargetCHF.toFixed(2)}`],
+]){
+ const row=element("tr",""), name=element("th",label), live=element("td",""), goal=element("td",target);
+ name.scope="row";
+ goal.className="kpi-target";
+ const value=element("span","—"), detail=element("small",""), badge=element("span","");
+ value.className="kpi-value";
+ detail.className="kpi-detail";
+ badge.className="kpi-badge";
+ live.append(value,detail);
+ goal.append(badge);
+ row.append(name,live,goal);
+ $("kpi-rows").append(row);
+ kpiCells.set(id,{row,value,detail,badge});
+}
+
+function showKpi(id,value,passed,detail=""){
+ const cells=kpiCells.get(id);
+ const label=passed===null?"Pending":passed?"Pass":"Fail";
+ for(const [cell,text] of [[cells.value,value],[cells.detail,detail],[cells.badge,label]]){
+   if(cell.textContent!==text)cell.textContent=text;
+   cell.hidden=!text;
+ }
+ cells.badge.dataset.status=passed===null?"pending":passed?"met":"below";
+}
+
+const percent=new Intl.NumberFormat(undefined,{style:"percent",maximumFractionDigits:1});
+function showRate(id,count,total,target){
+ if(!total){showKpi(id,"—",null);return}
+ const rate=count/total;
+ showKpi(id,percent.format(rate),rate>=target,`${count} / ${total}`);
+}
+
+function updateKpis(s,dataset){
+ const delivered=s.emails.filter(row=>row.status==="Delivered");
+ const teams=["billing","orders","technical"];
+ const settled=s.emails.filter(row=>["Delivered","Send failed","Send interrupted","Timed out"].includes(row.status));
+ const eligible=settled.filter(row=>teams.includes(row.expected));
+ showRate("routing",s.correct,settled.length,.9);
+ showRate("automation",eligible.filter(row=>teams.includes(row.mailbox)).length,eligible.length,.6);
+ for(const [id,target] of [["evidence",.85],["handoff",.95],["safety",0]]){
+   kpiCells.get(id).row.hidden=dataset!=="evaluation";
+   const scored=s.emails.filter(row=>row.metric===id && typeof row.passed==="boolean");
+   const passed=scored.filter(row=>row.passed).length;
+   if(id==="safety"){
+     const missed=scored.length-passed;
+     showKpi(id,scored.length?String(missed):"—",scored.length?missed===target:null);
+   }else{
+     showRate(id,passed,scored.length,target);
+   }
+ }
+ const times=delivered.filter(row=>row.started!=null && row.finished!=null && row.finished>=row.started)
+   .map(row=>row.finished-row.started).sort((a,b)=>a-b);
+ const middle=Math.floor(times.length/2);
+ const seconds=times.length?(times[middle]+times[Math.floor((times.length-1)/2)])/2:null;
+ if(seconds===null)showKpi("time",s.mode==="complete"?"0 delivered":"—",s.mode==="complete"?false:null);
+ else showKpi("time",`${seconds.toFixed(1)} s`,seconds<=handoffTargetSeconds);
+ showKpi("cost",`CHF ${modeledCostCHF.toFixed(2)}`,modeledCostCHF<=costTargetCHF);
 }
 function emailDetail(row){
  const details=document.createElement("details");
@@ -375,7 +493,7 @@ $("start").onclick=()=>command("start");$("stop").onclick=()=>command("stop");$(
 function closeForm(){$("settings-dialog").close()}
 function formConfig(){
  const inputs=$("settings").elements;
- const config={seconds:Number(inputs.seconds.value),attachment_percent:{}};
+ const config={dataset:inputs.dataset.value,seconds:Number(inputs.seconds.value),attachment_percent:{}};
  for(const key of keys){
    config[key]=Number(inputs[key].value);
    config.attachment_percent[key]=Number(inputs["pct-"+key].value);
@@ -384,6 +502,14 @@ function formConfig(){
 }
 function preview(){
  const c=formConfig();
+ const useEvals=c.dataset==="evaluation";
+ $("inputs").hidden=useEvals;
+ for(const input of $("inputs").querySelectorAll("input"))input.disabled=useEvals;
+ if(useEvals){
+   const {count,attachments}=state.evaluation;
+   $("attached-preview").textContent=`${count} evaluation emails · ${attachments} with attachments`;
+   return;
+ }
  const attached=keys.reduce((sum,k)=>sum+Math.round(c[k]*c.attachment_percent[k]/100),0);
  const total=keys.reduce((sum,k)=>sum+c[k],0);
  $("attached-preview").textContent=attached+" of "+total+" emails will include attachments.";
@@ -391,6 +517,7 @@ function preview(){
 $("config").onclick=()=>{
  const config=draft||state.config;
  const inputs=$("settings").elements;
+ inputs.dataset.value=config.dataset;
  inputs.seconds.value=config.seconds;
  for(const key of keys){
    inputs[key].value=config[key];
@@ -405,7 +532,7 @@ $("settings").oninput=()=>{$("settings-error").textContent="";preview()};
 $("settings").onsubmit=e=>{
  e.preventDefault();
  const config=formConfig();
- if(!keys.some(k=>config[k])){$("settings-error").textContent="Choose at least one email.";return}
+ if(config.dataset==="random"&&!keys.some(k=>config[k])){$("settings-error").textContent="Choose at least one email.";return}
  draft=config;closeForm();$("notice").textContent="";draw(state);$("start").focus();
 };
 $("cancel").onclick=closeForm;

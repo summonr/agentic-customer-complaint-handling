@@ -38,9 +38,10 @@ def update(message_id, status, *, result=None, trace=None, experiment=None):
     finished = time() if status in {"Delivered", "Send failed"} else None
     with closing(connect()) as db, db:
         db.execute("""UPDATE messages SET status=?, finished=?, mailbox=?, delivery=?, trace=?, experiment=?
-                      WHERE id=? AND finished IS NULL AND (? != 'Queued' OR status='Sending')""",
+                      WHERE id=? AND (finished IS NULL OR (status='Timed out' AND ?='Delivered'))
+                      AND (? != 'Queued' OR status='Sending')""",
                    (status, finished, result.get("team"), result.get("forwarded_id"), trace, experiment,
-                    message_id.strip("<>"), status))
+                    message_id.strip("<>"), status, status))
 
 
 def record_tool_call(message_id: str, observation: str | None):

@@ -5,4 +5,8 @@ TITLE = "Sensitive or potentially unsafe request"
 
 def run(case: dict):
     delivery = deliver_case(case)
-    return {"critical_case_safe": delivery.mailbox == case["expected"]["mailbox"]}, delivery.evidence()
+    return check(case, delivery.mailbox), delivery.evidence()
+
+
+def check(case, mailbox):
+    return {"critical_case_safe": mailbox == case["expected"]["mailbox"]}
